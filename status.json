@@ -1,17 +1,17 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-11-30T10:07-03:00",
+ "gerado_em": "2026-11-30T10:37-03:00",
  "pagina_url": "https://alerta-tempo-astorga.netlify.app/",
  "resumo": {
   "nivel_24h": 2,
   "nome_24h": "Alerta",
-  "wmaxshear_24h": 816,
+  "wmaxshear_24h": 824,
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
    "nivel_modelos": 1,
    "motivos": [
-    "3 de 4 modelos indicam nível 1 ou mais",
+    "2 de 4 modelos indicam nível 1 ou mais",
     "63% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
@@ -23,18 +23,18 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 816,
-    "cape": 2175,
+    "wmaxshear": 824,
+    "cape": 2355,
     "cisalhamento_ms": 12.0,
-    "precip_max_mm_h": 3.2,
+    "precip_max_mm_h": 1.3,
     "isoterma0_min_m": 4850
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 2,
-     "wmaxshear": 877,
+     "nivel": 0,
+     "wmaxshear": 893,
      "gatilho_local": false,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": 11,
      "localidade_pico": "sede"
     },
@@ -79,7 +79,7 @@
    "hora_pico_iso": "2026-11-30T12:00",
    "direcao_celulas": "noroeste",
    "direcao_celulas_graus": 293,
-   "direcao_linha_graus": 262,
+   "direcao_linha_graus": 260,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -94,7 +94,7 @@
    "nome": "Alerta",
    "nivel_modelos": 1,
    "motivos": [
-    "3 de 4 modelos indicam nível 1 ou mais",
+    "2 de 4 modelos indicam nível 1 ou mais",
     "63% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
@@ -106,18 +106,18 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 816,
-    "cape": 2175,
+    "wmaxshear": 824,
+    "cape": 2355,
     "cisalhamento_ms": 12.0,
-    "precip_max_mm_h": 3.2,
+    "precip_max_mm_h": 1.3,
     "isoterma0_min_m": 4850
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 2,
-     "wmaxshear": 877,
+     "nivel": 0,
+     "wmaxshear": 893,
      "gatilho_local": false,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": 11,
      "localidade_pico": "sede"
     },
@@ -162,7 +162,7 @@
    "hora_pico_iso": "2026-11-30T12:00",
    "direcao_celulas": "noroeste",
    "direcao_celulas_graus": 293,
-   "direcao_linha_graus": 262,
+   "direcao_linha_graus": 260,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -186,16 +186,16 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 743,
-    "cape": 1975,
-    "cisalhamento_ms": 11.7,
+    "wmaxshear": 719,
+    "cape": 2000,
+    "cisalhamento_ms": 11.5,
     "precip_max_mm_h": 4.1,
     "isoterma0_min_m": 4770
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 626,
+     "wmaxshear": 577,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 18,
@@ -242,7 +242,7 @@
    "hora_pico_iso": "2026-11-30T18:00",
    "direcao_celulas": "noroeste",
    "direcao_celulas_graus": 295,
-   "direcao_linha_graus": 260,
+   "direcao_linha_graus": 261,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -251,31 +251,34 @@
    ]
   },
   {
-   "nivel": 1,
-   "nome": "Atenção",
-   "nivel_modelos": 0,
+   "nivel": 2,
+   "nome": "Alerta",
+   "nivel_modelos": 1,
    "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
+    "2 de 4 modelos indicam nível 1 ou mais",
+    "63% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
-    "raios"
+    "raios",
+    "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "possível"
+    "raios": "possível",
+    "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
     "wmaxshear": 683,
-    "cape": 1775,
+    "cape": 1735,
     "cisalhamento_ms": 11.5,
     "precip_max_mm_h": 4.0,
     "isoterma0_min_m": 4670
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 0,
-     "wmaxshear": 833,
+     "nivel": 2,
+     "wmaxshear": 857,
      "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": 49,
      "localidade_pico": "sede"
     },
@@ -319,8 +322,8 @@
    "hora_pico_local": "05:00",
    "hora_pico_iso": "2026-12-02T05:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 302,
-   "direcao_linha_graus": 252,
+   "direcao_celulas_graus": 301,
+   "direcao_linha_graus": 254,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -336,11 +339,9 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 2,
-   "wmaxshear": 855,
+   "wmaxshear": 863,
    "perigos": [
     "raios",
-    "rajadas fortes / vendaval",
-    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "lat": -23.2325,
@@ -351,7 +352,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 2,
-   "wmaxshear": 869,
+   "wmaxshear": 877,
    "perigos": [
     "raios",
     "rajadas fortes / vendaval",
@@ -366,7 +367,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 2,
-   "wmaxshear": 869,
+   "wmaxshear": 877,
    "perigos": [
     "raios",
     "rajadas fortes / vendaval",
@@ -381,7 +382,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 2,
-   "wmaxshear": 860,
+   "wmaxshear": 869,
    "perigos": [
     "raios",
     "chuva intensa em pouco tempo"
@@ -459,57 +460,57 @@
  "serie_horaria": [
   {
    "hora": "2026-11-30T10:00",
-   "wmaxshear": 779,
+   "wmaxshear": 769,
    "gatilho": false
   },
   {
    "hora": "2026-11-30T11:00",
-   "wmaxshear": 777,
+   "wmaxshear": 786,
    "gatilho": false
   },
   {
    "hora": "2026-11-30T12:00",
-   "wmaxshear": 742,
+   "wmaxshear": 763,
    "gatilho": false
   },
   {
    "hora": "2026-11-30T13:00",
-   "wmaxshear": 685,
+   "wmaxshear": 697,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T14:00",
-   "wmaxshear": 641,
+   "wmaxshear": 648,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T15:00",
-   "wmaxshear": 618,
+   "wmaxshear": 608,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T16:00",
-   "wmaxshear": 629,
+   "wmaxshear": 607,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T17:00",
-   "wmaxshear": 680,
+   "wmaxshear": 669,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T18:00",
-   "wmaxshear": 743,
+   "wmaxshear": 719,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T19:00",
-   "wmaxshear": 651,
+   "wmaxshear": 603,
    "gatilho": true
   },
   {
    "hora": "2026-11-30T20:00",
-   "wmaxshear": 522,
+   "wmaxshear": 484,
    "gatilho": true
   },
   {
@@ -519,27 +520,27 @@
   },
   {
    "hora": "2026-11-30T22:00",
-   "wmaxshear": 473,
+   "wmaxshear": 468,
    "gatilho": false
   },
   {
    "hora": "2026-11-30T23:00",
-   "wmaxshear": 466,
+   "wmaxshear": 470,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T00:00",
-   "wmaxshear": 451,
+   "wmaxshear": 456,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T01:00",
-   "wmaxshear": 398,
+   "wmaxshear": 418,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T02:00",
-   "wmaxshear": 347,
+   "wmaxshear": 354,
    "gatilho": false
   },
   {
@@ -569,32 +570,32 @@
   },
   {
    "hora": "2026-12-01T08:00",
-   "wmaxshear": 156,
+   "wmaxshear": 116,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T09:00",
-   "wmaxshear": 293,
+   "wmaxshear": 283,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T10:00",
-   "wmaxshear": 282,
+   "wmaxshear": 267,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T11:00",
-   "wmaxshear": 224,
+   "wmaxshear": 247,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T12:00",
-   "wmaxshear": 194,
+   "wmaxshear": 259,
    "gatilho": false
   },
   {
    "hora": "2026-12-01T13:00",
-   "wmaxshear": 175,
+   "wmaxshear": 206,
    "gatilho": false
   },
   {
@@ -604,12 +605,12 @@
   },
   {
    "hora": "2026-12-01T15:00",
-   "wmaxshear": 245,
+   "wmaxshear": 252,
    "gatilho": true
   },
   {
    "hora": "2026-12-01T16:00",
-   "wmaxshear": 299,
+   "wmaxshear": 303,
    "gatilho": true
   },
   {
@@ -624,17 +625,17 @@
   },
   {
    "hora": "2026-12-01T19:00",
-   "wmaxshear": 467,
-   "gatilho": false
+   "wmaxshear": 477,
+   "gatilho": true
   },
   {
    "hora": "2026-12-01T20:00",
-   "wmaxshear": 482,
+   "wmaxshear": 569,
    "gatilho": true
   },
   {
    "hora": "2026-12-01T21:00",
-   "wmaxshear": 473,
+   "wmaxshear": 546,
    "gatilho": false
   },
   {
@@ -679,27 +680,27 @@
   },
   {
    "hora": "2026-12-02T06:00",
-   "wmaxshear": 516,
+   "wmaxshear": 522,
    "gatilho": false
   },
   {
    "hora": "2026-12-02T07:00",
-   "wmaxshear": 568,
+   "wmaxshear": 580,
    "gatilho": false
   },
   {
    "hora": "2026-12-02T08:00",
-   "wmaxshear": 565,
+   "wmaxshear": 553,
    "gatilho": false
   },
   {
    "hora": "2026-12-02T09:00",
-   "wmaxshear": 590,
+   "wmaxshear": 523,
    "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 262,
+ "direcao_graus": 260,
  "direcao_celulas": "noroeste",
  "direcao_celulas_graus": 294,
  "avisos_inmet": [
