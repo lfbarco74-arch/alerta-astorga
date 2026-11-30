@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-11-30T15:37-03:00",
+ "gerado_em": "2026-11-30T16:07-03:00",
  "pagina_url": "https://alerta-tempo-astorga.netlify.app/",
  "resumo": {
   "nivel_24h": 1,
@@ -62,7 +62,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.21568627450980393,
+    "p_alerta": 0.1568627450980392,
     "p_severo": 0.0
    },
    "inmet": {
@@ -70,12 +70,12 @@
     "id": "56547"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-11-30T15:00",
-   "fim": "2026-11-30T20:00",
+   "inicio": "2026-11-30T16:00",
+   "fim": "2026-11-30T21:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-11-30T18:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 278,
+   "direcao_celulas_graus": 275,
    "direcao_linha_graus": 258,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -143,7 +143,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.21568627450980393,
+    "p_alerta": 0.1568627450980392,
     "p_severo": 0.0
    },
    "inmet": {
@@ -151,12 +151,12 @@
     "id": "56547"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-11-30T15:00",
-   "fim": "2026-11-30T20:00",
+   "inicio": "2026-11-30T16:00",
+   "fim": "2026-11-30T21:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-11-30T18:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 278,
+   "direcao_celulas_graus": 275,
    "direcao_linha_graus": 258,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -230,12 +230,12 @@
     "id": "56547"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-11-30T21:00",
-   "fim": "2026-12-01T14:00",
+   "inicio": "2026-11-30T22:00",
+   "fim": "2026-12-01T15:00",
    "hora_pico_local": "05:00",
    "hora_pico_iso": "2026-12-01T05:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 295,
+   "direcao_celulas_graus": 297,
    "direcao_linha_graus": 254,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -250,7 +250,7 @@
    "nivel_modelos": 1,
    "motivos": [
     "3 de 4 modelos indicam nível 1 ou mais",
-    "82% dos 51 cenários do ECMWF com ambiente de alerta"
+    "84% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
     "raios",
@@ -303,20 +303,20 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.8235294117647058,
-    "p_severo": 0.058823529411764705
+    "p_alerta": 0.8431372549019608,
+    "p_severo": 0.0784313725490196
    },
    "inmet": {
     "severidade": "Moderate",
     "id": "56545"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-01T15:00",
-   "fim": "2026-12-02T14:00",
+   "inicio": "2026-12-01T16:00",
+   "fim": "2026-12-02T15:00",
    "hora_pico_local": "01:00",
    "hora_pico_iso": "2026-12-02T01:00",
-   "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 293,
+   "direcao_celulas": "oeste",
+   "direcao_celulas_graus": 292,
    "direcao_linha_graus": 257,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -435,11 +435,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-11-30T15:00",
-   "wmaxshear": 456,
-   "gatilho": true
-  },
   {
    "hora": "2026-11-30T16:00",
    "wmaxshear": 460,
@@ -673,6 +668,11 @@
   {
    "hora": "2026-12-02T14:00",
    "wmaxshear": 470,
+   "gatilho": true
+  },
+  {
+   "hora": "2026-12-02T15:00",
+   "wmaxshear": 482,
    "gatilho": true
   }
  ],
