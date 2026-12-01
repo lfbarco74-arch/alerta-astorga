@@ -1,175 +1,25 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-01T11:07-03:00",
+ "gerado_em": "2026-12-01T11:37-03:00",
  "pagina_url": "https://alerta-tempo-astorga.netlify.app/",
  "resumo": {
-  "nivel_24h": 1,
-  "nome_24h": "Atenção",
-  "wmaxshear_24h": 312,
+  "nivel_24h": 2,
+  "nome_24h": "Alerta",
+  "wmaxshear_24h": 491,
   "janela_pior": {
-   "nivel": 1,
-   "nome": "Atenção",
+   "nivel": 2,
+   "nome": "Alerta",
    "nivel_modelos": 0,
    "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
-   ],
-   "perigos": [],
-   "perigos_nivel": {},
-   "ingredientes": {
-    "wmaxshear": 312,
-    "cape": 1420,
-    "cisalhamento_ms": 5.6,
-    "precip_max_mm_h": 0.4,
-    "isoterma0_min_m": 4700
-   },
-   "por_modelo": {
-    "ecmwf_ifs025": {
-     "nivel": 0,
-     "wmaxshear": 304,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 10,
-     "localidade_pico": "sede"
-    },
-    "gem_seamless": {
-     "nivel": 0,
-     "wmaxshear": 324,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 10,
-     "localidade_pico": "icara"
-    },
-    "gfs_seamless": {
-     "nivel": 0,
-     "wmaxshear": 319,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 15,
-     "localidade_pico": "santazelia"
-    },
-    "icon_seamless": {
-     "nivel": 0,
-     "wmaxshear": 178,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 15,
-     "localidade_pico": "icara"
-    }
-   },
-   "prob_ensemble": {
-    "membros": 51,
-    "p_alerta": 0.0,
-    "p_severo": 0.0
-   },
-   "inmet": {
-    "severidade": "Moderate",
-    "id": "56561"
-   },
-   "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-01T10:00",
-   "fim": "2026-12-01T15:00",
-   "hora_pico_local": "12:00",
-   "hora_pico_iso": "2026-12-01T12:00",
-   "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 304,
-   "direcao_linha_graus": 261,
-   "direcao_chegada": "oeste",
-   "ar_frio": null,
-   "pontos_regionais": [
-    "anel000",
-    "anel270",
-    "anel315"
-   ]
-  }
- },
- "janelas": [
-  {
-   "nivel": 1,
-   "nome": "Atenção",
-   "nivel_modelos": 0,
-   "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
-   ],
-   "perigos": [],
-   "perigos_nivel": {},
-   "ingredientes": {
-    "wmaxshear": 312,
-    "cape": 1420,
-    "cisalhamento_ms": 5.6,
-    "precip_max_mm_h": 0.4,
-    "isoterma0_min_m": 4700
-   },
-   "por_modelo": {
-    "ecmwf_ifs025": {
-     "nivel": 0,
-     "wmaxshear": 304,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 10,
-     "localidade_pico": "sede"
-    },
-    "gem_seamless": {
-     "nivel": 0,
-     "wmaxshear": 324,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 10,
-     "localidade_pico": "icara"
-    },
-    "gfs_seamless": {
-     "nivel": 0,
-     "wmaxshear": 319,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 15,
-     "localidade_pico": "santazelia"
-    },
-    "icon_seamless": {
-     "nivel": 0,
-     "wmaxshear": 178,
-     "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 15,
-     "localidade_pico": "icara"
-    }
-   },
-   "prob_ensemble": {
-    "membros": 51,
-    "p_alerta": 0.0,
-    "p_severo": 0.0
-   },
-   "inmet": {
-    "severidade": "Moderate",
-    "id": "56561"
-   },
-   "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-01T10:00",
-   "fim": "2026-12-01T15:00",
-   "hora_pico_local": "12:00",
-   "hora_pico_iso": "2026-12-01T12:00",
-   "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 304,
-   "direcao_linha_graus": 261,
-   "direcao_chegada": "oeste",
-   "ar_frio": null,
-   "pontos_regionais": [
-    "anel000",
-    "anel270",
-    "anel315"
-   ]
-  },
-  {
-   "nivel": 1,
-   "nome": "Atenção",
-   "nivel_modelos": 0,
-   "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
+    "Aviso oficial do INMET: Perigo (laranja)"
    ],
    "perigos": [
-    "raios"
+    "raios",
+    "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "possível"
+    "raios": "possível",
+    "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
     "wmaxshear": 491,
@@ -180,10 +30,10 @@
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 0,
+     "nivel": 1,
      "wmaxshear": 652,
-     "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_local": true,
+     "gatilho_regional": true,
      "hora_pico": 33,
      "localidade_pico": "sede"
     },
@@ -218,16 +68,173 @@
     "p_severo": 0.0196078431372549
    },
    "inmet": {
-    "severidade": "Moderate",
-    "id": "56561"
+    "severidade": "Severe",
+    "id": "56568"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-01T16:00",
-   "fim": "2026-12-02T09:00",
+   "inicio": "2026-12-01T17:00",
+   "fim": "2026-12-02T10:00",
    "hora_pico_local": "19:00",
    "hora_pico_iso": "2026-12-01T19:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 292,
+   "direcao_celulas_graus": 291,
+   "direcao_linha_graus": 263,
+   "direcao_chegada": "oeste",
+   "ar_frio": null,
+   "pontos_regionais": [
+    "anel270",
+    "anel315"
+   ]
+  }
+ },
+ "janelas": [
+  {
+   "nivel": 1,
+   "nome": "Atenção",
+   "nivel_modelos": 0,
+   "motivos": [
+    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
+   ],
+   "perigos": [],
+   "perigos_nivel": {},
+   "ingredientes": {
+    "wmaxshear": 285,
+    "cape": 1540,
+    "cisalhamento_ms": 4.9,
+    "precip_max_mm_h": 1.3,
+    "isoterma0_min_m": 4700
+   },
+   "por_modelo": {
+    "ecmwf_ifs025": {
+     "nivel": 0,
+     "wmaxshear": 277,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 11,
+     "localidade_pico": "sede"
+    },
+    "gem_seamless": {
+     "nivel": 0,
+     "wmaxshear": 293,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 11,
+     "localidade_pico": "santazelia"
+    },
+    "gfs_seamless": {
+     "nivel": 0,
+     "wmaxshear": 338,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 16,
+     "localidade_pico": "tupinamba"
+    },
+    "icon_seamless": {
+     "nivel": 0,
+     "wmaxshear": 181,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 16,
+     "localidade_pico": "tupinamba"
+    }
+   },
+   "prob_ensemble": {
+    "membros": 51,
+    "p_alerta": 0.0,
+    "p_severo": 0.0
+   },
+   "inmet": {
+    "severidade": "Moderate",
+    "id": "56561"
+   },
+   "rotulo": "Próximas 6 horas",
+   "inicio": "2026-12-01T11:00",
+   "fim": "2026-12-01T16:00",
+   "hora_pico_local": "13:00",
+   "hora_pico_iso": "2026-12-01T13:00",
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 302,
+   "direcao_linha_graus": 264,
+   "direcao_chegada": "oeste",
+   "ar_frio": null,
+   "pontos_regionais": [
+    "anel000",
+    "anel270",
+    "anel315"
+   ]
+  },
+  {
+   "nivel": 2,
+   "nome": "Alerta",
+   "nivel_modelos": 0,
+   "motivos": [
+    "Aviso oficial do INMET: Perigo (laranja)"
+   ],
+   "perigos": [
+    "raios",
+    "chuva intensa em pouco tempo"
+   ],
+   "perigos_nivel": {
+    "raios": "possível",
+    "chuva intensa em pouco tempo": "possível"
+   },
+   "ingredientes": {
+    "wmaxshear": 491,
+    "cape": 2145,
+    "cisalhamento_ms": 8.0,
+    "precip_max_mm_h": 1.3,
+    "isoterma0_min_m": 4640
+   },
+   "por_modelo": {
+    "ecmwf_ifs025": {
+     "nivel": 1,
+     "wmaxshear": 652,
+     "gatilho_local": true,
+     "gatilho_regional": true,
+     "hora_pico": 33,
+     "localidade_pico": "sede"
+    },
+    "gem_seamless": {
+     "nivel": 0,
+     "wmaxshear": 595,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 19,
+     "localidade_pico": "santazelia"
+    },
+    "gfs_seamless": {
+     "nivel": 0,
+     "wmaxshear": 388,
+     "gatilho_local": false,
+     "gatilho_regional": true,
+     "hora_pico": 19,
+     "localidade_pico": "santazelia"
+    },
+    "icon_seamless": {
+     "nivel": 0,
+     "wmaxshear": 376,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 20,
+     "localidade_pico": "tupinamba"
+    }
+   },
+   "prob_ensemble": {
+    "membros": 51,
+    "p_alerta": 0.49019607843137253,
+    "p_severo": 0.0196078431372549
+   },
+   "inmet": {
+    "severidade": "Severe",
+    "id": "56568"
+   },
+   "rotulo": "De 6 a 24 horas",
+   "inicio": "2026-12-01T17:00",
+   "fim": "2026-12-02T10:00",
+   "hora_pico_local": "19:00",
+   "hora_pico_iso": "2026-12-01T19:00",
+   "direcao_celulas": "oeste",
+   "direcao_celulas_graus": 291,
    "direcao_linha_graus": 263,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -237,22 +244,25 @@
    ]
   },
   {
-   "nivel": 1,
-   "nome": "Atenção",
+   "nivel": 2,
+   "nome": "Alerta",
    "nivel_modelos": 1,
    "motivos": [
-    "4 de 4 modelos indicam nível 1 ou mais"
+    "4 de 4 modelos indicam nível 1 ou mais",
+    "Aviso oficial do INMET: Perigo (laranja)"
    ],
    "perigos": [
-    "raios"
+    "raios",
+    "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "provável"
+    "raios": "provável",
+    "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 635,
-    "cape": 980,
-    "cisalhamento_ms": 14.1,
+    "wmaxshear": 653,
+    "cape": 1165,
+    "cisalhamento_ms": 14.0,
     "precip_max_mm_h": 8.1,
     "isoterma0_min_m": 4620
    },
@@ -260,17 +270,17 @@
     "ecmwf_ifs025": {
      "nivel": 1,
      "wmaxshear": 720,
-     "gatilho_local": true,
+     "gatilho_local": false,
      "gatilho_regional": true,
      "hora_pico": 42,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 1,
-     "wmaxshear": 683,
+     "wmaxshear": 770,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 57,
+     "hora_pico": 58,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -292,20 +302,20 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.43137254901960786,
+    "p_alerta": 0.4117647058823529,
     "p_severo": 0.0196078431372549
    },
    "inmet": {
-    "severidade": "Moderate",
-    "id": "56563"
+    "severidade": "Severe",
+    "id": "56568"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-02T10:00",
-   "fim": "2026-12-03T09:00",
+   "inicio": "2026-12-02T11:00",
+   "fim": "2026-12-03T10:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-02T18:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 262,
+   "direcao_celulas_graus": 261,
    "direcao_linha_graus": 260,
    "direcao_chegada": "oeste",
    "ar_frio": {
@@ -418,7 +428,7 @@
    "lat": -23.2325,
    "lon": -52.2538,
    "a_montante": true,
-   "tempestade_simulada": false
+   "tempestade_simulada": true
   },
   {
    "id": "anel315",
@@ -430,11 +440,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-01T10:00",
-   "wmaxshear": 286,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-01T11:00",
    "wmaxshear": 237,
@@ -669,12 +674,17 @@
    "hora": "2026-12-03T09:00",
    "wmaxshear": 262,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-03T10:00",
+   "wmaxshear": 271,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 261,
+ "direcao_graus": 263,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 295,
+ "direcao_celulas_graus": 294,
  "avisos_inmet": [
   {
    "id": "56561",
@@ -695,6 +705,16 @@
    "fim": "2026-12-01T23:59:00-03:00",
    "descricao": "INMET publica aviso iniciando em: 01/12/2026 09:16. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
    "link": "https://avisos.inmet.gov.br/56556"
+  },
+  {
+   "id": "56568",
+   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
+   "evento": "Tempestade",
+   "severidade": "Severe",
+   "inicio": "2026-12-02T00:00:00-03:00",
+   "fim": "2026-12-02T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 02/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
+   "link": "https://avisos.inmet.gov.br/56568"
   },
   {
    "id": "56563",
@@ -728,6 +748,124 @@
   }
  ],
  "avisos_estado": [
+  {
+   "id": "56568",
+   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
+   "evento": "Tempestade",
+   "severidade": "Severe",
+   "inicio": "2026-12-02T00:00:00-03:00",
+   "fim": "2026-12-02T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 02/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
+   "link": "https://avisos.inmet.gov.br/56568",
+   "poligonos": [
+    [
+     [
+      -18.48,
+      -54.492
+     ],
+     [
+      -18.896,
+      -56.558
+     ],
+     [
+      -19.891,
+      -57.942
+     ],
+     [
+      -20.961,
+      -57.854
+     ],
+     [
+      -21.902,
+      -57.766
+     ],
+     [
+      -22.228,
+      -56.646
+     ],
+     [
+      -22.309,
+      -55.92
+     ],
+     [
+      -22.736,
+      -55.657
+     ],
+     [
+      -23.302,
+      -55.459
+     ],
+     [
+      -23.785,
+      -55.217
+     ],
+     [
+      -23.846,
+      -54.558
+     ],
+     [
+      -24.127,
+      -54.25
+     ],
+     [
+      -24.607,
+      -54.316
+     ],
+     [
+      -25.086,
+      -54.031
+     ],
+     [
+      -25.304,
+      -53.569
+     ],
+     [
+      -25.602,
+      -52.185
+     ],
+     [
+      -25.562,
+      -50.889
+     ],
+     [
+      -25.215,
+      -49.318
+     ],
+     [
+      -24.837,
+      -48.263
+     ],
+     [
+      -24.157,
+      -47.274
+     ],
+     [
+      -23.564,
+      -46.549
+     ],
+     [
+      -22.756,
+      -46.241
+     ],
+     [
+      -21.002,
+      -46.626
+     ],
+     [
+      -20.056,
+      -47.571
+     ],
+     [
+      -19.041,
+      -49.526
+     ],
+     [
+      -18.48,
+      -54.492
+     ]
+    ]
+   ]
+  },
   {
    "id": "56565",
    "titulo": "Aviso de Chuvas Intensas. Severidade Grau: Perigo Potencial",
@@ -5519,12 +5657,9 @@
   "pontos": 8,
   "abertura_graus": 60
  },
- "erros": [
-  "modelos: ecmwf_ifs025: falha ao acessar https://api.open-meteo.com/v1/forecast?latitude=-23.2325%2C-23.1756%2C-23.1711%2C-23.2839%...: HTTP Error 503: Service Unavailable; gfs_seamless: falha ao acessar https://api.open-meteo.com/v1/forecast?latitude=-23.2325%2C-23.1756%2C-23.1711%2C-23.2839%...: HTTP Error 503: Service Unavailable; icon_seamless: falha ao acessar https://api.open-meteo.com/v1/forecast?latitude=-23.2325%2C-23.1756%2C-23.1711%2C-23.2839%...: HTTP Error 503: Service Unavailable; gem_seamless: falha ao acessar https://api.open-meteo.com/v1/forecast?latitude=-23.2325%2C-23.1756%2C-23.1711%2C-23.2839%...: HTTP Error 503: Service Unavailable"
- ],
+ "erros": [],
  "fontes": [
   "Open-Meteo (CC-BY 4.0): ECMWF IFS, GFS, ICON, GEM e ensemble ECMWF",
   "INMET — avisos meteorológicos (RSS/CAP)"
- ],
- "modelos_de": "2026-12-01T10:37-03:00"
+ ]
 }
