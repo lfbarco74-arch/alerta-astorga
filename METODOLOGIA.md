@@ -144,3 +144,6 @@ O painel passou a se apresentar como **portal de relatos com potencial de tempes
 - Simepar e imprensa regional: registros dos eventos de 02/11 e 07/11/2026.
 - Taszarek et al. (2020), *Severe Convective Storms across Europe and the United States, Part II* — WMAXSHEAR como composto de instabilidade e cisalhamento.
 - Estudo de discriminantes CAPE × cisalhamento para tempestades severas no Brasil (NSF PAR 10510960).
+
+## Registro de manutenção
+- 01/12/2026 — Revisão mensal. Motor saudável: última rodada às 19h07 (Brasília), 48 rodadas/dia desde 23/11 (470 rodadas desde o início em 20/11; lacunas só nos dois primeiros dias, antes da segunda grade de agendamento). Falhas: INMET fora do ar por ~11 h em 28/11 (23 rodadas com timeout; voltou sozinho); Open-Meteo com 21 rodadas com falha (429/503/timeout esporádicos), das quais 7 sem nenhum modelo — tratadas pela regra de manter o último dado bom. Nenhuma mudança de API, formato ou licença. 19 testes OK. Actions atualizadas: checkout v4→v7, setup-python v5→v7, upload-artifact v4→v7. Limiares sem alteração (só 8 relatos no período, poucos para calibrar).
