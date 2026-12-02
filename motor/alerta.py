@@ -216,8 +216,9 @@ def rodar(enviar_telegram: bool = True) -> dict:
     # 2) avisos INMET
     avisos, avisos_estado = [], []
     try:
-        estado.pop("cache_inmet", None)  # formato antigo
-        cache_inmet = estado.setdefault("cache_inmet_v2", {})
+        for velho in ("cache_inmet", "cache_inmet_v2"):  # formatos antigos (v2 só via o Paraná)
+            estado.pop(velho, None)
+        cache_inmet = estado.setdefault("cache_inmet_v3", {})
         avisos, avisos_estado = fontes.avisos_inmet(CFG["ibge_municipio"], cache_inmet)
         avisos = sorted((a for a in avisos if _vigente(a, agora)), key=lambda a: a["inicio"])
         avisos_estado = [a for a in avisos_estado if _vigente(a, agora)]

@@ -87,5 +87,21 @@
     "boletim_diario_hora": 6,
     "nivel1_silencioso": true,
     "reenvio_se_pico_aumentar": 1.25
+  },
+  "grade": {
+    "modelo": "ecmwf_ifs025",
+    "passo_graus": 0.5,
+    "raio_km": 40,
+    "blocos": 4,
+    "horas_bloco": 6,
+    "refazer_apos_min": 170,
+    "pontos_por_consulta": 60,
+    "area": {
+      "lat_min": -27.0,
+      "lat_max": -17.0,
+      "lon_min": -58.5,
+      "lon_max": -47.5
+    },
+    "comentario": "Mapa do portal: um modelo, gatilho local, blocos de 6 h nas próximas 24 h, refeito a cada ~3 h. Pontos a até 40 km de alguma sede de município do PR ou do MS."
   }
 }

@@ -180,12 +180,13 @@ def _poligonos(cap, max_pontos: int = 400) -> list[list[list[float]]]:
     return saida
 
 
-def avisos_inmet(cod_ibge: str, cache: dict | None = None, filtro_area: str = "Paran",
-                 estado: str = "Paraná") -> tuple[list[dict], list[dict]]:
+def avisos_inmet(cod_ibge: str, cache: dict | None = None,
+                 filtro_area: tuple[str, ...] = ("Paran", "Mato Grosso do Sul"),
+                 estado: tuple[str, ...] = ("Paraná", "Mato Grosso do Sul")) -> tuple[list[dict], list[dict]]:
     """Avisos ativos do INMET.
 
-    Retorna (avisos que incluem o município pelo código IBGE, avisos do estado com as áreas desenhadas).
-    Para poupar o servidor do INMET, só abre o CAP de avisos cuja área cita o Paraná e guarda em
+    Retorna (avisos que incluem o município pelo código IBGE, avisos do PR e do MS com as áreas desenhadas).
+    Para poupar o servidor do INMET, só abre o CAP de avisos cuja área cita o PR ou o MS e guarda em
     `cache` ({id: None ou {"aviso", "inclui", "poligonos"}}) o que já foi verificado.
     """
     cache = {} if cache is None else cache
@@ -200,7 +201,7 @@ def avisos_inmet(cod_ibge: str, cache: dict | None = None, filtro_area: str = "P
         aid = link.rstrip("/").split("/")[-1]
         vistos.add(aid)
         if aid not in cache:
-            if filtro_area and filtro_area not in desc:
+            if filtro_area and not any(f in desc for f in filtro_area):
                 cache[aid] = None
                 continue
             try:
@@ -215,7 +216,7 @@ def avisos_inmet(cod_ibge: str, cache: dict | None = None, filtro_area: str = "P
                         municipios = _txt(par, "value")
                     elif nome == "Estados":
                         estados = _txt(par, "value")
-            if estado and estado not in estados:
+            if estado and not any(e in estados for e in estado):
                 cache[aid] = None
                 continue
             cache[aid] = {

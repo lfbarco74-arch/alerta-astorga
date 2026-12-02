@@ -46,7 +46,7 @@ jobs:
             git fetch --depth 1 origin dados
             git worktree add _pub FETCH_HEAD
             git -C _pub checkout -B dados
-            for f in estado.json ensemble_cache.json historico.csv; do
+            for f in estado.json ensemble_cache.json historico.csv grade.json; do
               [ -f "_pub/$f" ] && cp "_pub/$f" "data/$f" || true
             done
             for d in arquivo relatos; do
@@ -89,11 +89,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m motor.alerta
 
+      - name: Grade de potencial PR/MS (mapa do portal; refeita a cada ~3 h)
+        if: steps.guarda.outputs.pular != 'true'
+        continue-on-error: true
+        run: python -m motor.grade
+
       - name: Publicar dados no branch dados
         if: steps.guarda.outputs.pular != 'true'
         run: |
           cp docs/data/status.json _pub/status.json
-          for f in estado.json ensemble_cache.json historico.csv; do
+          for f in estado.json ensemble_cache.json historico.csv grade.json; do
             [ -f "data/$f" ] && cp "data/$f" "_pub/$f" || true
           done
           for d in arquivo relatos; do
