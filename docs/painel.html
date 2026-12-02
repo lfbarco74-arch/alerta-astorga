@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise detalhada — Relato do Tempo (PR e MS)</title>
+<meta name="description" content="Análise detalhada do potencial de tempestade para qualquer cidade do Paraná e do Mato Grosso do Sul: modelos, ingredientes, avisos do INMET. Projeto pessoal, não oficial."><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root{
+    --bg:#f4f2ee; --card:#fffdf9; --ink:#1d1b18; --muted:#6b665e; --line:#e3ded5;
+    --n0:#2f8f5b; --n1:#d9a400; --n2:#e06a12; --n3:#c62828;
+    --n0bg:#e7f3ec; --n1bg:#fbf3d6; --n2bg:#fde9da; --n3bg:#fbe0e0;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141311; --card:#1d1c19; --ink:#f1ede6; --muted:#a39d93; --line:#2f2d29;
+      --n0bg:#16291f; --n1bg:#2e2710; --n2bg:#331f10; --n3bg:#341515; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+  h2{font-size:1rem;margin:0 0 10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .muted{color:var(--muted)} .small{font-size:.85rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+  .hero{border-width:2px;padding:20px}
+  .hero .nivel{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .hero .quando{font-size:1.05rem;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;background:var(--bg)}
+  .l0{--c:var(--n0);--cb:var(--n0bg)} .l1{--c:var(--n1);--cb:var(--n1bg)}
+  .l2{--c:var(--n2);--cb:var(--n2bg)} .l3{--c:var(--n3);--cb:var(--n3bg)}
+  .lvl{border-color:var(--c);background:var(--cb)} .lvl .nivel{color:var(--c)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:middle}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.grid3,.grid2{grid-template-columns:1fr}}
+  .jan{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--card)}
+  .jan b{display:block}
+  .arrow{display:inline-block;transition:transform .3s;font-size:1.4rem;line-height:1}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  #grafico svg{width:100%;height:auto;display:block}
+  #mapa{height:min(560px,62vh);min-height:340px;border-radius:10px;border:1px solid var(--line);overflow:hidden;position:relative}
+  .legenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--muted)}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .sw.anel{background:transparent;border:2px solid #8a8a8a}
+  .sw.anel.mont{border-color:#e06a12}
+  .leaflet-container{font:inherit}
+  #mapa .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted)}
+  .aviso{border-left:5px solid var(--c);padding:8px 12px;margin:8px 0;background:var(--cb);border-radius:8px}
+  .hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{border:1.5px solid var(--c);background:var(--cb);color:var(--c);font-weight:700;border-radius:999px;padding:2px 12px;font-size:.9rem}
+  .topo{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start;margin-bottom:14px}
+  .topo .card{margin-bottom:0} .lado{display:flex;flex-direction:column;gap:14px}
+  .mapa-card{padding:12px}
+  .jans{display:flex;flex-direction:column;gap:8px}
+  .cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .cab h2{margin:0}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{background:transparent;color:var(--ink);border:0;padding:5px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--ink);color:var(--bg);font-weight:600}
+  @media (max-width:900px){.topo{grid-template-columns:1fr}}
+  .maptabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  #windy{position:relative}
+  #windy iframe{width:100%;height:min(560px,62vh);min-height:340px;border:0;border-radius:10px;display:block}
+  .wchips{margin-bottom:8px;flex-wrap:wrap}
+  .ponto{border-width:2px}
+  .ponto .nivel{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--c)}
+  .ponto .quando{margin-top:2px}
+  .ponto-topo{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .ponto-nome{font-weight:700;font-size:1.05rem;margin:2px 0 4px}
+  button.link{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline;padding:0}
+  .leaflet-container{cursor:crosshair}
+  .busca{position:relative;flex:1 1 220px;max-width:340px}
+  .busca input{width:100%;font:inherit;font-size:.92rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .busca ul{position:absolute;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px 0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;z-index:1500;box-shadow:0 6px 18px rgba(0,0,0,.15);max-height:300px;overflow:auto}
+  .busca li{padding:7px 12px;cursor:pointer;font-size:.92rem}
+  .busca li.ativo,.busca li:hover{background:var(--line)}
+  .busca li.vazio{color:var(--muted);cursor:default}
+  .rot-mapa{background:none;border:0;box-shadow:none;font-size:.78rem;font-weight:700;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 3px var(--card)}
+  .leaflet-tooltip.rot-mapa:before{display:none}
+  [hidden]{display:none !important}
+  .btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:default}
+  .relato-topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .relato-topo h3{margin:0;font-size:1.1rem}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:2000;overflow:auto}
+  .modal-caixa{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:18px;max-width:560px;width:100%;border:1px solid var(--line)}
+  .modal fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:8px 12px}
+  .modal legend{font-size:.85rem;color:var(--muted);padding:0 4px}
+  .opt{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
+  .grade-ev{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:520px){.grade-ev{grid-template-columns:1fr}}
+  .linha-rel{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;align-items:start;padding:5px 0}
+  .linha-rel+.linha-rel{border-top:1px dashed var(--line)}
+  .rot-rel{font-size:.9rem;padding-top:4px}
+  .dica-rel{grid-column:2;min-height:0}
+  .dica-rel:empty{display:none}
+  @media (max-width:520px){.linha-rel{grid-template-columns:1fr}.dica-rel{grid-column:1}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips label{position:relative;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:.86rem;user-select:none}
+  .chips input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+  .chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chips label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+  .modal select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .relato-acoes{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .relato-ico{font-size:20px;line-height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+
+  .chip small{margin-left:6px;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .chip.poss{border-style:dashed;background:transparent}
+  .alerta-dados{background:var(--n2bg);border:1px solid var(--n2);padding:10px 12px;border-radius:10px;margin-bottom:14px;display:none}
+  details summary{cursor:pointer;font-weight:600}
+  a{color:inherit}
+  footer{font-size:.8rem;color:var(--muted);margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="small" style="margin:0 0 4px"><a href="/">← voltar ao mapa de relatos</a></p>
+    <h1>Análise detalhada — Paraná e Mato Grosso do Sul</h1>
+    <div class="hdr"><span class="small muted">Astorga (piloto):</span> <span class="pill lvl l0" id="pill">—</span><span class="muted small" id="atualizado">carregando…</span></div>
+  </header>
+
+  <div class="alerta-dados" id="velho"></div>
+
+  <div class="topo">
+    <section class="card mapa-card">
+    <div class="maptabs">
+      <div class="seg" role="tablist" aria-label="Tipo de mapa">
+        <button type="button" data-t="risco" class="on">Mapa de risco</button>
+        <button type="button" data-t="windy">Windy</button>
+      </div>
+      <div class="busca" id="busca-caixa">
+        <input type="search" id="busca" placeholder="Buscar cidade do PR ou do MS…" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-label="Buscar cidade do Paraná ou do Mato Grosso do Sul">
+        <ul id="busca-lista" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <p class="small muted" id="dica" style="margin:0 0 8px">Busque uma cidade ou toque em qualquer ponto do PR ou do MS para ver a previsão daquele local (horários de Brasília).</p>
+    <div id="mapa"></div>
+    <div id="windy" hidden>
+      <div class="seg wchips" role="group" aria-label="Camada do Windy">
+        <button type="button" data-o="wind" class="on">Vento</button>
+        <button type="button" data-o="gust">Rajadas</button>
+        <button type="button" data-o="rain">Chuva</button>
+        <button type="button" data-o="cape">Instabilidade (CAPE)</button>
+        <button type="button" data-o="radar">Radar</button>
+      </div>
+      <iframe id="windy-frame" title="Mapa Windy" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="legenda small">
+      <span class="muted">Potencial de tempestade:</span>
+      <span><span class="sw" style="background:var(--n0)"></span>Baixo</span>
+      <span><span class="sw" style="background:var(--n1)"></span>Moderado</span>
+      <span><span class="sw" style="background:var(--n2)"></span>Alto</span>
+      <span><span class="sw" style="background:var(--n3)"></span>Muito alto</span>
+      <span>➜ por onde a linha de tempestades tende a chegar</span>
+      <span>💬 relatos de quem está no local (6 h)</span>
+    </div>
+    <p class="small muted" style="margin:6px 0 0">A seta mostra por onde a linha de tempestades tende a chegar (vetor de Corfidi: combina o vento de 1,5 a 9 km de altura e a borda de ar frio que a linha empurra à frente). As nuvens isoladas andam com o vento a ~3 km, que pode vir de outro lado. Aproxime o mapa de Astorga para ver os pontos que o alerta monitora (cidade, distritos e o anel regional de 60 km). Radar: última imagem disponível (10 a 20 min de atraso), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>. Contorno do município: IBGE. Lista de cidades da busca: códigos e coordenadas do IBGE (<a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a>, licença MIT).</p>
+    </section>
+
+    <aside class="lado">
+      <section class="card relato-card">
+        <div class="relato-topo">
+          <div><b>Como está o tempo aí?</b><div class="small muted" id="relatos-resumo">Conte o que está acontecendo onde você está. Os relatos aparecem no mapa por 6 horas.</div></div>
+          <button type="button" class="btn" id="abrir-relato">Relatar</button>
+        </div>
+      </section>
+
+      <section class="card ponto lvl l0" id="ponto" hidden>
+        <div class="ponto-topo"><span class="small muted">Previsão para o ponto escolhido</span>
+          <button type="button" class="link" id="ponto-fechar">Fechar e voltar para Astorga ✕</button></div>
+        <div class="ponto-nome" id="ponto-nome">—</div>
+        <div class="nivel" id="ponto-nivel">Analisando…</div>
+        <div class="quando" id="ponto-quando"></div>
+        <div class="chips" id="ponto-perigos"></div>
+        <div class="small muted" id="ponto-motivos"></div>
+        <div class="jans" id="ponto-janelas" style="margin-top:10px"></div>
+        <div class="small muted" id="ponto-nota" style="margin-top:8px"></div>
+      </section>
+      <section class="card hero lvl" id="hero">
+        <div class="small muted">Potencial de tempestade · Astorga (cidade piloto) · <button type="button" class="link" id="hero-mapa">ver no mapa</button></div>
+        <div class="nivel" id="hero-nivel">—</div>
+        <div class="quando" id="hero-quando"></div>
+        <div class="chips" id="hero-perigos"></div>
+        <div class="small muted" id="hero-motivos"></div>
+        <div class="small" id="hero-direcao" style="margin-top:8px"></div>
+      </section>
+      <section class="card" id="sec-janelas">
+        <h2>Linha do tempo · Astorga</h2>
+        <div class="jans" id="janelas"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card">
+    <div class="cab">
+      <h2 id="graf-titulo">Potencial de tempestade — próximas 24 horas</h2>
+      <div class="seg" role="group" aria-label="Período do gráfico">
+        <button type="button" data-h="12">12 h</button>
+        <button type="button" data-h="24" class="on">24 h</button>
+        <button type="button" data-h="48">48 h</button>
+      </div>
+    </div>
+    <div id="grafico"></div>
+    <p class="small muted" style="margin:6px 0 0">Barras: potencial de tempestade severa (energia × cisalhamento do vento). Cor forte e ⚡ = algum modelo simula tempestade no local ou na região de onde ela viria. Passe o dedo ou o mouse sobre as barras para ver a hora.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="locais-titulo">Cidade e zona rural (próximas 24 h)</h2>
+    <table id="locais"><thead><tr><th>Local</th><th>Sinal dos modelos</th><th>O que pode acontecer</th></tr></thead><tbody></tbody></table>
+    <p class="small muted" style="margin:8px 0 0" id="locais-nota">Os modelos enxergam o município em blocos de 9 a 28 km. Por isso cidade e distritos costumam ter o mesmo sinal; o que muda é o tipo de impacto.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="inmet-titulo">Avisos oficiais do INMET · Astorga</h2>
+    <div id="inmet" class="small"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Para os curiosos: os ingredientes</summary>
+      <div id="ingredientes" class="small" style="margin-top:10px"></div>
+    </details>
+  </section>
+
+  <section class="card small">
+    <details>
+      <summary>Como funciona e quais são os limites</summary>
+      <p>A cada 30 minutos, o sistema consulta quatro modelos de previsão (ECMWF, GFS, ICON e GEM), os 51 cenários do ensemble do ECMWF e os avisos do INMET. Ele mede dois ingredientes em Astorga: a <b>energia disponível</b> para tempestades (CAPE) e a <b>diferença de vento entre o solo e 5 km de altura</b> (cisalhamento), que organiza tempestades capazes de vendaval e granizo. Depois verifica se algum modelo simula tempestade em Astorga ou na região de onde o vento as traria.</p>
+      <p><b>Potencial de tempestade:</b> <span class="l0"><span class="dot"></span>baixo</span> · <span class="l1"><span class="dot"></span>moderado</span> (ambiente instável) · <span class="l2"><span class="dot"></span>alto</span> (tempestades fortes possíveis) · <span class="l3"><span class="dot"></span>muito alto</span> (ambiente para vendaval, granizo e tempestades violentas). É uma leitura das condições previstas, não um alerta: alertas oficiais vêm da Defesa Civil (SMS 40199) e do INMET. Um aviso do INMET para Astorga nunca é rebaixado pelo cálculo.</p>
+      <p><b>Relatos:</b> cada relato usa a localização do aparelho (GPS), arredondada a cerca de 1 km. Para cada relato, o portal olha os demais num raio de 5 km e 1 hora antes ou depois, conta quantos aparelhos diferentes relataram e mede a concordância: a parcela dos relatos que fica a até um grau da resposta típica (por exemplo, "vento forte"). Com menos de 3 aparelhos, não há concordância a medir.</p>
+      <p><b>Limites honestos:</b> isto é previsão de <i>condições</i>, não rastreamento de cada tempestade. Os modelos não enxergam um downburst de 2 km. O sistema diz "hoje à noite há ambiente para vendaval", não "a tempestade chega às 3h12". Para isso, acompanhe o radar acima e os alertas oficiais.</p>
+      <p>Calibrado nos eventos de 02/11/2026 e 07/11/2026. Os limiares serão revistos a cada evento.</p>
+    </details>
+  </section>
+
+  <section class="card small lvl l2">
+    <b>Este é um projeto pessoal, sem caráter oficial.</b> Para alertas oficiais da Defesa Civil, envie um SMS com o CEP da sua casa para <b>40199</b>. Em risco imediato, ligue <b>199</b> (Defesa Civil) ou <b>193</b> (Bombeiros).
+  </section>
+
+  <div class="modal" id="modal-relato" hidden role="dialog" aria-modal="true" aria-labelledby="relato-titulo">
+    <form class="modal-caixa" id="form-relato" novalidate>
+      <div class="relato-topo"><h3 id="relato-titulo">Como está o tempo aí?</h3>
+        <button type="button" class="link" id="fechar-relato" aria-label="Fechar">Fechar ✕</button></div>
+      <p class="small muted" style="margin-top:0">Anônimo, sem cadastro. Para valer como evidência, o relato usa a localização do seu aparelho; ela é arredondada a cerca de 1 km antes de sair do celular e aparece no mapa por 6 horas.</p>
+
+      <fieldset><legend>Onde (localização do aparelho)</legend>
+        <div class="small" id="onde-status">Obtendo sua localização…</div>
+        <button type="button" class="link small" id="tentar-gps" hidden>Tentar de novo</button>
+      </fieldset>
+
+      <fieldset><legend>Quando</legend>
+        <select name="minutos_atras">
+          <option value="0">Agora</option><option value="30">Há 30 minutos</option>
+          <option value="60">Há 1 hora</option><option value="120">Há 2 horas</option>
+        </select>
+      </fieldset>
+
+      <fieldset><legend>Como está agora (marque só o que você observou; toque de novo para desmarcar)</legend>
+        <div class="linha-rel"><span class="rot-rel">☁️ Céu</span>
+          <div class="chips" data-grupo="ceu">
+            <label><input type="radio" name="ceu" value="limpo">Limpo</label>
+            <label><input type="radio" name="ceu" value="parcial">Poucas nuvens</label>
+            <label><input type="radio" name="ceu" value="nublado">Nublado</label>
+            <label><input type="radio" name="ceu" value="neblina">Neblina</label>
+          </div></div>
+        <div class="linha-rel"><span class="rot-rel">💨 Vento</span>
+          <div class="chips" data-grupo="vento">
+            <label><input type="radio" name="vento" value="0">Calmo</label>
+            <label><input type="radio" name="vento" value="1">Fraco</label>
+            <label><input type="radio" name="vento" value="2">Moderado</label>
+            <label><input type="radio" name="vento" value="3">Forte</label>
+            <label><input type="radio" name="vento" value="4">Vendaval</label>
+          </div><div class="dica-rel small muted" id="dica-vento"></div></div>
+        <div class="linha-rel"><span class="rot-rel">🌧️ Chuva</span>
+          <div class="chips" data-grupo="chuva">
+            <label><input type="radio" name="chuva" value="0">Sem chuva</label>
+            <label><input type="radio" name="chuva" value="1">Garoa</label>
+            <label><input type="radio" name="chuva" value="2">Fraca</label>
+            <label><input type="radio" name="chuva" value="3">Moderada</label>
+            <label><input type="radio" name="chuva" value="4">Forte</label>
+            <label><input type="radio" name="chuva" value="5">Muito forte</label>
+          </div><div class="dica-rel small muted" id="dica-chuva"></div></div>
+        <div class="linha-rel"><span class="rot-rel">🧊 Granizo</span>
+          <div class="chips" data-grupo="granizo">
+            <label><input type="radio" name="granizo" value="0">Não</label>
+            <label><input type="radio" name="granizo" value="1">Pequeno (ervilha)</label>
+            <label><input type="radio" name="granizo" value="2">Médio (bola de gude)</label>
+            <label><input type="radio" name="granizo" value="3">Grande (noz ou maior)</label>
+          </div></div>
+        <div class="linha-rel"><span class="rot-rel">⚡ Trovoada</span>
+          <div class="chips" data-grupo="raios">
+            <label><input type="radio" name="raios" value="0">Não</label>
+            <label><input type="radio" name="raios" value="1">Trovões ao longe</label>
+            <label><input type="radio" name="raios" value="2">Raios perto</label>
+          </div><div class="dica-rel small muted" id="dica-raios"></div></div>
+      </fieldset>
+
+      <fieldset><legend>Consequências (se houver)</legend>
+        <div class="grade-ev">
+          <label class="opt"><input type="checkbox" name="efeito" value="esfriou"> 🌡️ Esfriou de repente</label>
+          <label class="opt"><input type="checkbox" name="efeito" value="alagamento"> 🌊 Alagamento</label>
+          <label class="opt"><input type="checkbox" name="efeito" value="galhos"> 🌳 Galhos ou árvores caídos</label>
+          <label class="opt"><input type="checkbox" name="efeito" value="estragos"> 🏚️ Destelhamento ou outro estrago</label>
+          <label class="opt"><input type="checkbox" name="efeito" value="sem_energia"> 🔌 Falta de energia</label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Se veio um temporal: de onde ele chegou? (opcional)</legend>
+        <select name="de_onde">
+          <option value="">Não sei / não se aplica</option>
+          <option value="N">Norte</option><option value="NE">Nordeste</option><option value="E">Leste</option><option value="SE">Sudeste</option>
+          <option value="S">Sul</option><option value="SW">Sudoeste</option><option value="W">Oeste</option><option value="NW">Noroeste</option>
+        </select>
+      </fieldset>
+
+      <input type="text" name="site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="relato-acoes">
+        <span class="small" id="relato-msg"></span>
+        <button type="submit" class="btn" id="enviar-relato">Enviar relato</button>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    Dados de previsão: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (licença CC-BY 4.0), a partir de ECMWF, NOAA GFS, DWD ICON e ECCC GEM.
+    Avisos: <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>. Radar: RainViewer.
+    Uso pessoal e não comercial.
+  </footer>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="indice.js"></script>
+<script>
+const NOMES = ["Potencial baixo","Potencial moderado","Potencial alto","Potencial muito alto"];
+const IMPACTO = {
+  urbano: "Queda de árvores e galhos, destelhamento, falta de energia, alagamentos rápidos.",
+  rural: "Granizo em lavouras e estufas, vento em barracões e aviários, raios em áreas abertas."
+};
+const SETA_GRAUS = d => (d + 180) % 360; // seta aponta para onde a tempestade vai
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls = n => "l" + Math.max(0, Math.min(3, n|0));
+
+function fmtHora(iso){ const d = new Date(iso); return d.toLocaleString("pt-BR",{weekday:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}); }
+
+const DADOS = "https://raw.githubusercontent.com/lfbarco74-arch/alerta-astorga/dados/status.json";
+async function carregar(){
+  let s = null;
+  for (const url of [DADOS + "?t=" + Date.now(), "data/status.json?t=" + Date.now()]){
+    try{ const r = await fetch(url, {cache:"no-store"}); if (r.ok){ s = await r.json(); break; } }catch(e){}
+  }
+  if (!s){ $("atualizado").textContent = "não foi possível carregar os dados"; return; }
+  if (s.exemplo){ $("velho").style.display = "block"; $("velho").innerHTML = "<b>Dados de exemplo</b> (simulação do evento de 02/11/2026). O painel real aparece assim que o motor fizer a primeira rodada."; }
+  render(s);
+}
+
+/* ---------- ciclo do alerta: horários absolutos, janelas vencidas, pico que já passou ---------- */
+const local = iso => new Date(iso.length === 16 ? iso + ":00-03:00" : iso);   // "AAAA-MM-DDTHH:MM" de Brasília
+const hh = d => d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo"}).replace(":00", "h");
+const diaSem = d => d.toLocaleDateString("pt-BR", {weekday:"short", timeZone:"America/Sao_Paulo"});
+const mesmoDia = (a, b) => a.toLocaleDateString("pt-BR", {timeZone:"America/Sao_Paulo"}) === b.toLocaleDateString("pt-BR", {timeZone:"America/Sao_Paulo"});
+function faixa(w){
+  const agora = new Date(), ini = local(w.inicio), fim = new Date(local(w.fim).getTime() + 3600e3);
+  const f = (mesmoDia(fim, agora) ? "" : diaSem(fim) + " ") + hh(fim);
+  if (ini <= agora) return `Agora até ${f}`;
+  return `${mesmoDia(ini, agora) ? "" : diaSem(ini) + " "}${hh(ini)} até ${f}`;
+}
+const vigente = w => new Date(local(w.fim).getTime() + 3600e3) > new Date();
+function notaPico(w){
+  if (!w.hora_pico_iso) return w.hora_pico_local ? ` · pico perto das ${w.hora_pico_local}` : "";
+  const p = local(w.hora_pico_iso);
+  return p.getTime() + 3600e3 < Date.now() ? ` · o pico previsto (${hh(p)}) já passou` : ` · pico perto das ${hh(p)}`;
+}
+function chips(w){
+  const niv = w.perigos_nivel || {};
+  return (w.perigos || []).map(p => `<span class="chip ${niv[p] === "possível" ? "poss" : "prov"}">${esc(p)}${niv[p] ? `<small>${niv[p]}</small>` : ""}</span>`).join("");
+}
+/* direção: a linha (vetor de Corfidi) é por onde o temporal chega; as células andam com o vento a ~3 km */
+function textoDirecao(grausLinha, celulas, nivel){
+  if (grausLinha == null || nivel <= 0) return "";
+  const linha = Indice.rosa(grausLinha);
+  const extra = celulas && celulas !== linha ? ` As nuvens, individualmente, andam de ${esc(celulas)}.` : "";
+  return `<span class="arrow" style="transform:rotate(${SETA_GRAUS(grausLinha)}deg)">↑</span> Se as tempestades se formarem, a linha tende a chegar pelo <b>${esc(linha)}</b>.${extra}`;
+}
+const arFrioVigente = w => w && w.ar_frio && new Date(w.ar_frio.hora_iso + ":00-03:00").getTime() > Date.now() - 3600e3;
+function textoArFrio(janelas){
+  const w = janelas.find(arFrioVigente); if (!w) return "";
+  const a = w.ar_frio;
+  return `<div style="margin-top:6px">🌡️ <b>Queda brusca de temperatura</b> prevista perto das ${esc(a.hora_local.slice(0,2))}h (cerca de ${String(a.queda_c).replace(".", ",")} °C em 1 hora${a.vento_depois && a.vento_depois !== "—" ? `, vento virando para ${esc(a.vento_depois)}` : ""}): sinal de frente de rajada ou de frente fria.</div>`;
+}
+
+function piorVigente(janelas){
+  const vig = janelas.filter(vigente), j24 = vig.length > 1 ? vig.slice(0, -1) : vig;
+  if (!j24.length) return null;
+  const max = Math.max(...j24.map(j => j.nivel));
+  return j24.find(j => j.nivel === max);
+}
+
+function render(s){
+  const gerado = new Date(s.gerado_em);
+  const minutos = Math.round((Date.now() - gerado) / 60000);
+  $("atualizado").textContent = "Atualizado " + fmtHora(s.gerado_em) + (minutos >= 0 ? ` (há ${minutos} min)` : "");
+  if (minutos > 90 && !s.exemplo){ $("velho").style.display = "block"; $("velho").textContent = `Atenção: os dados estão desatualizados (última rodada há ${Math.round(minutos/60)} h). Confira o radar e os avisos oficiais.`; }
+  if (s.modelos_de && !s.exemplo){
+    $("velho").style.display = "block";
+    $("velho").textContent = `Os modelos de previsão não responderam na última rodada (limite do serviço gratuito). Os níveis abaixo são da rodada de ${fmtHora(s.modelos_de)}; os avisos do INMET estão atualizados.`;
+  } else if (s.erros && s.erros.length && !s.exemplo){
+    $("velho").style.display = "block";
+    $("velho").textContent = "Parte das fontes falhou na última rodada; o painel usou as que responderam.";
+  } else { $("velho").style.display = "none"; }
+
+  const j = piorVigente(s.janelas || []) || s.resumo.janela_pior || {};
+  const nivel = j.nivel ?? s.resumo.nivel_24h, nome = NOMES[nivel] || "—";
+  const hero = $("hero"); hero.className = "card hero lvl " + cls(nivel);
+  const pill = $("pill"); pill.className = "pill lvl " + cls(nivel); pill.textContent = nome;
+  $("hero-nivel").textContent = nome;
+  $("hero-quando").textContent = nivel > 0 && j.inicio
+    ? `${faixa(j)}${notaPico(j)}`
+    : "Potencial baixo de tempestade severa nas próximas horas.";
+  $("hero-perigos").innerHTML = chips(j);
+  $("hero-motivos").textContent = (j.motivos||[]).join(" · ");
+  $("hero-direcao").innerHTML = textoDirecao(j.direcao_linha_graus ?? s.direcao_graus, j.direcao_celulas ?? s.direcao_celulas, nivel)
+    + textoArFrio((s.janelas || []).filter(vigente));
+
+  $("janelas").innerHTML = (s.janelas||[]).filter(vigente).map(w => `
+    <div class="jan ${cls(w.nivel)}">
+      <span class="small muted">${esc(faixa(w))}</span>
+      <b><span class="dot"></span>${esc(NOMES[w.nivel])}</b>
+      <span class="small">${w.nivel > 0 && w.perigos.length ? w.perigos.map(p => esc(p) + ((w.perigos_nivel||{})[p] === "possível" ? " (possível)" : "")).join(", ") : "&nbsp;"}</span>
+      ${arFrioVigente(w) ? `<span class="small">🌡️ queda brusca de temperatura perto das ${esc(w.ar_frio.hora_local.slice(0,2))}h</span>` : ""}
+    </div>`).join("") || '<p class="small muted">Aguardando a próxima rodada.</p>';
+
+  STATUS = s;
+  if (!PONTO){ SERIE = s.serie_horaria || []; ROTULO_SERIE = "Astorga"; grafico(); }
+  mapa(s);
+
+  renderDetalhes();
+}
+
+/* ---------- blocos que mudam conforme o local em foco (Astorga ou cidade/ponto escolhido) ---------- */
+let PONTO_RES = null, PONTO_FALHOU = false;   // última análise de ponto: {janelas, avisos}; ou falha
+const NOME_MODELO = m => m.replace("_seamless","").replace("ecmwf_ifs025","ECMWF").toUpperCase();
+const COR_AV = {Moderate:"l1", Severe:"l2", Extreme:"l3"}, PESO_AV = {Moderate:1, Severe:2, Extreme:3};
+const cartaoAviso = a => `
+    <div class="aviso ${COR_AV[a.severidade]||"l1"}">
+      <b>${esc(a.titulo)}</b><br>
+      ${fmtHora(a.inicio)} até ${fmtHora(a.fim)}<br>
+      ${esc(a.descricao)}<br>
+      <a href="${esc(a.link)}" target="_blank" rel="noopener">Ver aviso oficial</a>
+    </div>`;
+function listaAvisos(lista, onde){
+  const av = (lista || []).filter(a => new Date(a.fim) >= Date.now())
+    .sort((a,b) => (PESO_AV[b.severidade]||0) - (PESO_AV[a.severidade]||0) || new Date(a.inicio) - new Date(b.inicio));
+  return !av.length ? `Nenhum aviso do INMET ativo para ${esc(onde)}.`
+    : av.slice(0,2).map(cartaoAviso).join("") + (av.length > 2
+      ? `<details style="margin-top:6px"><summary>Mais ${av.length - 2} aviso(s) vigente(s) para ${esc(onde)}</summary>${av.slice(2).map(cartaoAviso).join("")}</details>` : "");
+}
+function textoIngredientes(janelas, onde){
+  return (janelas||[]).map(w => {
+    const i = w.ingredientes || {}, pe = w.prob_ensemble;
+    const mods = Object.entries(w.por_modelo||{}).map(([m,v]) => `${NOME_MODELO(m)}: ${NOMES[v.nivel]}`).join(" · ");
+    return `<p><b>${esc(w.rotulo)}</b><br>
+      CAPE ${i.cape ?? "—"} J/kg · cisalhamento ${i.cisalhamento_ms ?? "—"} m/s · índice ${i.wmaxshear ?? "—"}
+      ${pe ? ` · ensemble: ${Math.round(pe.p_alerta*100)}% dos ${pe.membros} cenários com potencial alto` : ""}<br>
+      <span class="muted">${esc(mods)}</span></p>`;
+  }).join("") + `<p class="muted">Índice = √(2·CAPE) × cisalhamento (WMAXSHEAR). Acima de 500 = potencial moderado; 800 = alto; 1200 = muito alto, desde que haja tempestade simulada em ${esc(onde)} ou na região a montante.</p>`;
+}
+function renderDetalhes(){
+  const ponto = PONTO && PONTO_RES;
+  // Astorga sai de cena quando outro local está em foco
+  $("hero").hidden = !!PONTO; $("sec-janelas").hidden = !!PONTO;
+  if (M && camadas){
+    if (PONTO){ camadas.remove(); camadaDetalhe.remove(); if (contornoAstorga) contornoAstorga.remove(); }
+    else { camadas.addTo(M); if (M.getZoom() >= ZOOM_DETALHE) camadaDetalhe.addTo(M); if (contornoAstorga) contornoAstorga.addTo(M); }
+  }
+  if (ponto){
+    const nome = PONTO.nome || "ponto escolhido";
+    const j24 = PONTO_RES.janelas.slice(0, 2), max = Math.max(...j24.map(j => j.nivel)), pior = j24.find(j => j.nivel === max);
+    $("locais-titulo").textContent = `Sinal de cada modelo em ${nome} (próximas 24 h)`;
+    $("locais").querySelector("thead").innerHTML = "<tr><th>Modelo</th><th>Sinal</th><th>Índice e tempestade simulada</th></tr>";
+    $("locais").querySelector("tbody").innerHTML = Object.entries(pior.por_modelo || {}).map(([m, v]) => `
+      <tr class="${cls(v.nivel)}">
+        <td><b>${esc(NOME_MODELO(m))}</b></td>
+        <td><span class="dot"></span>${NOMES[v.nivel]}</td>
+        <td class="small">índice ${v.wmaxshear ?? "—"} · ${v.gatilho_local ? "tempestade simulada no local" : v.gatilho_regional ? "tempestade simulada na região de onde viria" : "sem tempestade simulada"}</td>
+      </tr>`).join("");
+    $("locais-nota").textContent = "Vale o nível em que pelo menos 2 dos 4 modelos concordam. Um modelo isolado não define o nível.";
+    $("inmet-titulo").textContent = `Avisos oficiais do INMET · ${nome}`;
+    $("inmet").innerHTML = listaAvisos(PONTO_RES.avisos, nome);
+    $("ingredientes").innerHTML = textoIngredientes(PONTO_RES.janelas, nome);
+  } else if (PONTO){
+    const nome = PONTO.nome || "ponto escolhido", falhou = PONTO_FALHOU;
+    $("locais-titulo").textContent = `Sinal de cada modelo em ${nome} (próximas 24 h)`;
+    $("locais").querySelector("thead").innerHTML = "<tr><th>Modelo</th><th>Sinal</th><th>Índice e tempestade simulada</th></tr>";
+    $("locais").querySelector("tbody").innerHTML = `<tr><td colspan="3" class="small muted">${falhou ? "Não foi possível consultar os modelos agora." : "Analisando…"}</td></tr>`;
+    $("locais-nota").textContent = "";
+    $("inmet-titulo").textContent = `Avisos oficiais do INMET · ${nome}`;
+    const avs = ((STATUS && STATUS.avisos_estado) || []).filter(a => (a.poligonos||[]).some(pl => Indice.dentro(PONTO.lat, PONTO.lon, pl)));
+    $("inmet").innerHTML = listaAvisos(avs, nome);
+    $("ingredientes").innerHTML = `<p class="muted">${falhou ? "Sem dados dos modelos para este local nesta tentativa." : "Analisando…"}</p>`;
+  } else if (STATUS){
+    const s = STATUS;
+    $("locais-titulo").textContent = "Cidade e zona rural (próximas 24 h)";
+    $("locais").querySelector("thead").innerHTML = "<tr><th>Local</th><th>Sinal dos modelos</th><th>O que pode acontecer</th></tr>";
+    $("locais").querySelector("tbody").innerHTML = (s.localidades||[]).map(l => `
+    <tr class="${cls(l.nivel_modelos)}">
+      <td><b>${esc(l.nome)}</b><br><span class="small muted">${l.perfil === "urbano" ? "zona urbana" : "distrito / zona rural"}</span></td>
+      <td><span class="dot"></span>${NOMES[l.nivel_modelos]}</td>
+      <td class="small">${l.nivel_modelos > 0 ? esc(IMPACTO[l.perfil]) : "—"}</td>
+    </tr>`).join("");
+    $("locais-nota").textContent = "Os modelos enxergam o município em blocos de 9 a 28 km. Por isso cidade e distritos costumam ter o mesmo sinal; o que muda é o tipo de impacto.";
+    $("inmet-titulo").textContent = "Avisos oficiais do INMET · Astorga";
+    $("inmet").innerHTML = listaAvisos(s.avisos_inmet, "Astorga");
+    $("ingredientes").innerHTML = textoIngredientes(s.janelas, "Astorga");
+  }
+  carregarRelatos();
+}
+
+let SERIE = [], HORAS_GRAF = 24, ROTULO_SERIE = "Astorga", STATUS = null, PONTO = null;
+document.querySelectorAll(".cab .seg button").forEach(b => b.addEventListener("click", () => {
+  HORAS_GRAF = +b.dataset.h;
+  document.querySelectorAll(".cab .seg button").forEach(x => x.classList.toggle("on", x === b));
+  grafico();
+}));
+
+function grafico(){
+  const serie = SERIE.slice(0, HORAS_GRAF);
+  $("graf-titulo").textContent = `Potencial de tempestade em ${ROTULO_SERIE} — próximas ${HORAS_GRAF} horas`;
+  if (!serie.length){ $("grafico").innerHTML = `<p class="muted small">${PONTO && !PONTO_RES && !PONTO_FALHOU ? "Analisando…" : "Sem dados de modelo."}</p>`; return; }
+  const W = 1100, H = 230, pad = {l:62, r:8, t:18, b:30};
+  const max = Math.max(1400, ...serie.map(p => p.wmaxshear || 0));
+  const bw = (W - pad.l - pad.r) / serie.length;
+  const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
+  const cor = v => v >= 1200 ? "var(--n3)" : v >= 800 ? "var(--n2)" : v >= 500 ? "var(--n1)" : "var(--n0)";
+  const passo = HORAS_GRAF <= 12 ? 2 : HORAS_GRAF <= 24 ? 3 : 6;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Potencial de tempestade severa nas próximas ${HORAS_GRAF} horas">`;
+  [[500,"moderado"],[800,"alto"],[1200,"muito alto"]].forEach(([v,t]) => {
+    svg += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+            <text x="${pad.l-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--muted)">${t}</text>`;
+  });
+  serie.forEach((p,i) => {
+    const v = p.wmaxshear || 0, x = pad.l + i*bw, d = new Date(p.hora), h = d.getHours();
+    svg += `<rect x="${x+1}" y="${y(v)}" width="${Math.max(1,bw-2)}" height="${H-pad.b-y(v)}" rx="2" fill="${cor(v)}" opacity="${p.gatilho ? 1 : .4}"><title>${fmtHora(p.hora)}: ${v}${p.gatilho ? " · tempestade simulada" : ""}</title></rect>`;
+    if (p.gatilho && bw >= 9) svg += `<text x="${x+bw/2}" y="${y(v)-4}" font-size="${HORAS_GRAF <= 12 ? 14 : 11}" text-anchor="middle">⚡</text>`;
+    if (h % passo === 0){
+      const rot = h === 0 ? d.toLocaleDateString("pt-BR",{weekday:"short"}) : h + "h";
+      svg += `<line x1="${x}" x2="${x}" y1="${H-pad.b}" y2="${H-pad.b+4}" stroke="var(--muted)"/>
+              <text x="${x}" y="${H-10}" font-size="12" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
+    }
+  });
+  svg += "</svg>";
+  $("grafico").innerHTML = svg;
+}
+
+const COR = ["#2f8f5b","#d9a400","#e06a12","#c62828"];
+let M = null, camadas = null, camadaDetalhe = null, camadaPonto = null, contornoAstorga = null;
+/* contorno oficial (IBGE) do município buscado */
+const CONTORNOS = {};
+async function desenharContorno(cod, grupo){
+  try{
+    CONTORNOS[cod] = CONTORNOS[cod] || await fetch(`https://servicodados.ibge.gov.br/api/v3/malhas/municipios/${cod}?formato=application/vnd.geo+json&qualidade=intermediaria`).then(r => r.json());
+    if (PONTO && PONTO.cod === cod)
+      L.geoJSON(CONTORNOS[cod], {interactive:false, style:{color:"#3b82f6", weight:2, fill:false, dashArray:"5 4"}}).addTo(grupo);
+  }catch(e){}
+}
+const ZOOM_DETALHE = 10;
+const BBOX_PR = [[-26.72,-54.62],[-22.5,-48.02]];
+
+/* seta de chegada + rótulo em texto (usada em Astorga e no ponto escolhido) */
+function seta(grupo, lat, lon, graus, nivel, tracejada){
+  const cor = nivel > 0 ? COR[nivel] : "#8a8a8a";
+  const ini = destino(lat, lon, graus, 70), fim = destino(lat, lon, graus, 9);
+  L.polyline([ini, fim], {color: cor, weight: 4, opacity: .85, dashArray: tracejada ? "8 6" : null, interactive:false}).addTo(grupo);
+  const ponta = [destino(fim[0], fim[1], graus + 25, 8), fim, destino(fim[0], fim[1], graus - 25, 8)];
+  L.polygon(ponta, {color: cor, fillColor: cor, fillOpacity: .9, weight: 1, interactive:false}).addTo(grupo);
+  L.tooltip({permanent:true, direction:"center", className:"rot-mapa", interactive:false})
+    .setLatLng(destino(lat, lon, graus, 82)).setContent(`linha chega pelo ${Indice.rosa(graus)}`).addTo(grupo);
+}
+
+/* memória da última cidade/ponto, só neste navegador */
+const CHAVE_ULTIMO = "alerta-astorga:ultimo-local";
+function lembrar(p){ try{ p ? localStorage.setItem(CHAVE_ULTIMO, JSON.stringify(p)) : localStorage.removeItem(CHAVE_ULTIMO); }catch(e){} }
+function ultimo(){
+  try{ const p = JSON.parse(localStorage.getItem(CHAVE_ULTIMO) || "null");
+    return p && isFinite(p.lat) && isFinite(p.lon) ? p : null; }catch(e){ return null; }
+}
+
+function destino(lat, lon, rumo, km){
+  const r = rumo * Math.PI / 180;
+  return [lat + km/111 * Math.cos(r), lon + km/(111*Math.cos(lat*Math.PI/180)) * Math.sin(r)];
+}
+
+async function iniciarMapa(){
+  if (!window.L){ $("mapa").innerHTML = '<div class="msg"><span>Mapa indisponível neste navegador.</span></div>'; return false; }
+  M = L.map("mapa", {zoomControl:true, scrollWheelZoom:false}).fitBounds(BBOX_PR);
+  const escuro = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  const base = escuro ? "Dark_Gray_Base" : "Light_Gray_Base";
+  L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${base}/MapServer/tile/{z}/{y}/{x}`, {
+    maxZoom: 13, attribution: "Mapa-base &copy; Esri, HERE, Garmin, OpenStreetMap"}).addTo(M);
+  L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${escuro ? "Dark_Gray_Reference" : "Light_Gray_Reference"}/MapServer/tile/{z}/{y}/{x}`, {
+    maxZoom: 13, pane: "overlayPane", zIndex: 650}).addTo(M);
+  camadas = L.layerGroup().addTo(M);
+  camadaDetalhe = L.layerGroup();
+  const ajustarDetalhe = () => { (!PONTO && M.getZoom() >= ZOOM_DETALHE) ? camadaDetalhe.addTo(M) : camadaDetalhe.remove(); };
+  M.on("zoomend", ajustarDetalhe); ajustarDetalhe();
+  const extras = {};
+  // radar (opcional)
+  try{
+    const j = await fetch("https://api.rainviewer.com/public/weather-maps.json").then(r => r.json());
+    const fr = (j.radar && j.radar.past) || [];
+    if (fr.length){
+      extras["Radar (RainViewer)"] = L.tileLayer(`${j.host}${fr[fr.length-1].path}/256/{z}/{x}/{y}/2/1_1.png`,
+        {opacity:.65, maxNativeZoom:7, maxZoom:13, attribution:'Radar: <a href="https://www.rainviewer.com/">RainViewer</a>'}).addTo(M);
+    }
+  }catch(e){}
+  // contorno do município (IBGE)
+  try{
+    const g = await fetch("https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4102109?formato=application/vnd.geo+json&qualidade=intermediaria").then(r => r.json());
+    contornoAstorga = extras["Limite de Astorga"] = L.geoJSON(g, {style:{color: escuro ? "#f1ede6" : "#1d1b18", weight:2, fill:false, dashArray:"5 4"}});
+    if (!PONTO) contornoAstorga.addTo(M);
+  }catch(e){}
+  if (Object.keys(extras).length) L.control.layers(null, extras, {collapsed:true}).addTo(M);
+  camadaPonto = L.layerGroup().addTo(M);
+  camadaRelatos = L.layerGroup().addTo(M);
+  carregarRelatos();
+  M.on("click", e => analisarPonto(e.latlng.lat, e.latlng.lng));
+  return true;
+}
+
+let linkAberto = false;
+async function mapa(s){
+  if (!M && !(await iniciarMapa())) return;
+  if (!linkAberto){
+    linkAberto = true;
+    // prioridade: link compartilhado (#p=) > última cidade deste navegador > visão do Paraná
+    const m = location.hash.match(/^#p=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);
+    const u = ultimo();
+    if (m) setTimeout(() => { const la = +m[1], lo = +m[2]; const igual = u && Math.abs(u.lat - la) < 1e-3 && Math.abs(u.lon - lo) < 1e-3; analisarPonto(la, lo, igual ? u.nome : undefined, false, igual ? u.cod : undefined); M.setView([la, lo], 9); }, 0);
+    else if (u) setTimeout(() => { analisarPonto(u.lat, u.lon, u.nome, false, u.cod); M.setView([u.lat, u.lon], 9); }, 0);
+  }
+  camadas.clearLayers(); camadaDetalhe.clearLayers();
+  if (PONTO){ camadas.remove(); camadaDetalhe.remove(); }
+  const sede = (s.localidades||[])[0] || {lat:ASTORGA[0], lon:ASTORGA[1]};
+  const nivel = s.resumo.nivel_24h || 0;
+  // visão geral: Astorga como um pino colorido pelo nível + seta de chegada
+  if (s.direcao_graus != null) seta(camadas, sede.lat, sede.lon, s.direcao_graus, nivel, false);
+  L.circleMarker([sede.lat, sede.lon], {radius: 9, color:"#fff", weight:3, fillColor: COR[nivel], fillOpacity: 1}).addTo(camadas)
+    .bindTooltip(`Astorga (cidade piloto): ${esc(NOMES[nivel])} · toque para detalhes`)
+    .on("click", ev => { L.DomEvent.stopPropagation(ev); M.setView([sede.lat, sede.lon], ZOOM_DETALHE); });
+  // detalhe (aproximado): anel regional e localidades monitoradas
+  (s.anel||[]).forEach(p => {
+    const c = p.tempestade_simulada ? "#c62828" : (p.a_montante ? "#e06a12" : "#8a8a8a");
+    L.circleMarker([p.lat, p.lon], {radius: p.a_montante ? 7 : 5, color: c, weight: 2,
+      fillColor: p.tempestade_simulada ? "#c62828" : c, fillOpacity: p.tempestade_simulada ? .7 : .1}).addTo(camadaDetalhe)
+      .bindTooltip(`Ponto regional do alerta · ${Math.round(p.rumo)}° · 60 km${p.a_montante ? " · a montante do vento" : ""}${p.tempestade_simulada ? " · ⚡ tempestade simulada nas próximas 24 h" : ""}`);
+    if (p.tempestade_simulada) L.marker([p.lat, p.lon], {interactive:false, keyboard:false, icon: L.divIcon({className:"", html:"⚡", iconSize:[16,16], iconAnchor:[-6,18]})}).addTo(camadaDetalhe);
+  });
+  (s.localidades||[]).slice(1).forEach(l => {
+    L.circleMarker([l.lat, l.lon], {radius: 7, color:"#fff", weight:2, fillColor: COR[l.nivel_modelos], fillOpacity: .95}).addTo(camadaDetalhe)
+      .bindPopup(`<b>${esc(l.nome)}</b><br>${NOMES[l.nivel_modelos]}${l.nivel_modelos > 0 ? "<br>" + esc(IMPACTO[l.perfil]) : ""}`);
+  });
+}
+
+/* ---------- previsão para qualquer ponto do Paraná (roda no navegador) ---------- */
+const PR = {latMin:-27.0, latMax:-17.0, lonMin:-58.5, lonMax:-47.7}; // PR e MS (ao norte de -22,5° só o MS)
+const ASTORGA = [-23.2325, -51.6656];
+const VARS = ["cape","precipitation","weather_code","wind_gusts_10m","freezing_level_height","wind_speed_10m",
+  "wind_direction_10m","wind_speed_500hPa","wind_direction_500hPa","wind_direction_700hPa"];
+const LIM_PADRAO = {wmaxshear_atencao:500, wmaxshear_alerta:800, wmaxshear_severo:1200, wmaxshear_sem_gatilho:1000,
+  cape_minimo:250, gatilho_precip_mm_h:5, gatilho_weather_code:95, cisalhamento_organizado_ms:12.5, cape_granizo:1500,
+  isoterma_zero_granizo_grande_m:4000, chuva_intensa_mm_h:15, prob_ensemble_eleva:0.5};
+const VARS_PERFIL = ["temperature_2m","wind_direction_10m", ...[850,700,500,300].flatMap(n => [`wind_speed_${n}hPa`, `wind_direction_${n}hPa`])];
+const CURTO_PERFIL = {temperature_2m:"t2m", wind_direction_10m:"d10",
+  ...Object.fromEntries([850,700,500,300].flatMap(n => [[`wind_speed_${n}hPa`, "v"+n], [`wind_direction_${n}hPa`, "d"+n]]))};
+const JANELAS = [[0,6,"Próximas 6 horas"],[6,24,"De 6 a 24 horas"],[24,48,"Amanhã (24-48 h)"]];
+
+function distKm(a, b){
+  const r = Math.PI/180, dlat = (b[0]-a[0])*r, dlon = (b[1]-a[1])*r;
+  const h = Math.sin(dlat/2)**2 + Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dlon/2)**2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+function serieDe(h, suf){
+  const g = v => h[v + suf] || [];
+  return {cape:g("cape"), v10:g("wind_speed_10m"), d10:g("wind_direction_10m"), v500:g("wind_speed_500hPa"),
+    d500:g("wind_direction_500hPa"), precip:g("precipitation"), wcode:g("weather_code"), rajada:g("wind_gusts_10m"),
+    isoterma0:g("freezing_level_height"), d700:g("wind_direction_700hPa")};
+}
+const temDados = s => s.cape.some(x => x !== null) && s.v500.some(x => x !== null);
+const fatiar = (s, k) => Object.fromEntries(Object.entries(s).map(([c, v]) => [c, v.slice(k)]));
+
+let pedidoAtual = 0;
+async function analisarPonto(lat, lon, nomeConhecido, automatico, codConhecido){
+  if (lat < PR.latMin || lat > PR.latMax || lon < PR.lonMin || lon > PR.lonMax || (lat > -22.5 && lon > -50.8)){
+    L.popup().setLatLng([lat, lon]).setContent("A previsão por ponto está disponível para o Paraná e o Mato Grosso do Sul.").openOn(M);
+    return;
+  }
+  const meu = ++pedidoAtual;
+  const mesmo = PONTO && PONTO.lat === lat && PONTO.lon === lon;
+  PONTO = {lat, lon, nome: nomeConhecido || (mesmo ? PONTO.nome : undefined), cod: codConhecido || (mesmo ? PONTO.cod : undefined)};
+  if (!automatico) lembrar({lat, lon, nome: PONTO.nome, cod: PONTO.cod});
+  try{ history.replaceState(null, "", `#p=${lat.toFixed(3)},${lon.toFixed(3)}`); }catch(e){}
+  const card = $("ponto"); card.hidden = false; card.className = "card ponto lvl l0";
+  $("ponto-nome").textContent = PONTO.nome || `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+  $("ponto-nivel").textContent = "Analisando…";
+  ["ponto-quando","ponto-perigos","ponto-motivos","ponto-janelas","ponto-nota"].forEach(id => $(id).innerHTML = "");
+  camadaPonto.clearLayers();
+  L.circleMarker([lat, lon], {radius:9, color:"#fff", weight:3, fillColor:"#3b82f6", fillOpacity:1}).addTo(camadaPonto);
+  if (PONTO.cod) desenharContorno(PONTO.cod, camadaPonto);
+  if (!mesmo){ PONTO_RES = null; PONTO_FALHOU = false; SERIE = []; ROTULO_SERIE = PONTO.nome || "ponto escolhido"; grafico(); }
+  renderDetalhes();
+  if (window.matchMedia("(max-width:900px)").matches) card.scrollIntoView({behavior:"smooth", block:"start"});
+
+  // nome do lugar (não bloqueia a análise; dispensado quando veio da busca)
+  if (!PONTO.nome) fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10&accept-language=pt-BR`)
+    .then(r => r.json()).then(j => {
+      if (meu !== pedidoAtual) return;
+      const a = j.address || {};
+      const nome = a.city || a.town || a.village || a.municipality || a.county;
+      if (nome){ $("ponto-nome").textContent = nome; PONTO.nome = nome; if (!automatico) lembrar({lat, lon, nome, cod: PONTO.cod}); ROTULO_SERIE = nome; grafico(); renderDetalhes(); }
+    }).catch(() => {});
+
+  const lim = (STATUS && STATUS.limiares) || LIM_PADRAO;
+  const modelos = (STATUS && STATUS.modelos) || ["ecmwf_ifs025","gfs_seamless","icon_seamless","gem_seamless"];
+  const ac = (STATUS && STATUS.anel_regional) || {raio_km:60, pontos:8, abertura_graus:60};
+  const anelPts = Indice.anel(lat, lon, ac.raio_km, ac.pontos);
+  const pts = [{id:"ponto", lat, lon}, ...anelPts];
+  try{
+    const q = new URLSearchParams({latitude: pts.map(p => p.lat).join(","), longitude: pts.map(p => p.lon).join(","),
+      hourly: VARS.join(","), models: modelos.join(","), forecast_days: 3, timezone: "America/Sao_Paulo"});
+    const qe = new URLSearchParams({latitude: lat, longitude: lon, models: (STATUS && STATUS.ensemble_modelo) || "ecmwf_ifs025",
+      hourly: "cape,wind_speed_10m,wind_direction_10m,wind_speed_500hPa,wind_direction_500hPa", forecast_days: 3, timezone: "America/Sao_Paulo"});
+    const qp = new URLSearchParams({latitude: lat, longitude: lon, hourly: VARS_PERFIL.join(","), models: modelos.join(","),
+      forecast_days: 3, timezone: "America/Sao_Paulo"});
+    const [det, ens, prf] = await Promise.all([
+      fetch("https://api.open-meteo.com/v1/forecast?" + q).then(r => r.json()),
+      fetch("https://ensemble-api.open-meteo.com/v1/ensemble?" + qe).then(r => r.json()).catch(() => null),
+      fetch("https://api.open-meteo.com/v1/forecast?" + qp).then(r => r.json()).catch(() => null)]);
+    if (meu !== pedidoAtual) return;
+    const lista = Array.isArray(det) ? det : [det];
+    if (!lista[0] || !lista[0].hourly) throw new Error((det && det.reason) || "sem dados");
+    const horas = lista[0].hourly.time;
+    const agoraLocal = new Date(Date.now() + lista[0].utc_offset_seconds*1000).toISOString().slice(0,13) + ":00";
+    const i0 = Math.max(0, horas.indexOf(agoraLocal));
+    const porPonto = {};
+    pts.forEach((p, k) => {
+      porPonto[p.id] = {};
+      modelos.forEach(m => { const s = serieDe(lista[k].hourly, modelos.length > 1 ? "_" + m : ""); if (temDados(s)) porPonto[p.id][m] = s; });
+    });
+    const local = {ponto: porPonto.ponto};
+    // perfil vertical do ponto (direção da linha e queda brusca); sem ele, a seta usa o vento em 700 hPa
+    const perfis = {};
+    if (prf && prf.hourly && prf.hourly.time && prf.hourly.time[0] === horas[0]){
+      modelos.forEach(m => {
+        const suf = modelos.length > 1 ? "_" + m : "", p = {};
+        for (const [longo, curto] of Object.entries(CURTO_PERFIL)) p[curto] = prf.hourly[longo + suf] || [];
+        if (p.v850.some(x => x !== null) && p.t2m.some(x => x !== null)) perfis[m] = p;
+      });
+    }
+    const temPerfil = Object.keys(perfis).length > 0;
+    if (!Object.keys(local.ponto).length) throw new Error("nenhum modelo com dados para este ponto");
+
+    // ensemble alinhado à hora atual
+    let membros = null;
+    if (ens && ens.hourly){
+      const h = ens.hourly, k0 = h.time.indexOf(horas[i0]);
+      if (k0 >= 0){
+        const sufs = [""].concat([...new Set(Object.keys(h).filter(k => k.includes("_member")).map(k => "_member" + k.split("_member")[1]))]);
+        membros = sufs.map(s => ({cape:(h["cape"+s]||[]).slice(k0), v10:(h["wind_speed_10m"+s]||[]).slice(k0), d10:(h["wind_direction_10m"+s]||[]).slice(k0),
+          v500:(h["wind_speed_500hPa"+s]||[]).slice(k0), d500:(h["wind_direction_500hPa"+s]||[]).slice(k0), precip:[], wcode:[]}))
+          .filter(m => m.cape.some(x => x !== null) && m.v500.some(x => x !== null));
+      }
+    }
+    // avisos do INMET que cobrem o ponto
+    const avisos = ((STATUS && STATUS.avisos_estado) || []).filter(a => (a.poligonos||[]).some(pl => Indice.dentro(lat, lon, pl)));
+    const peso = {Moderate:1, Severe:2, Extreme:3};
+    const dirJanela = (a, b) => Indice.direcaoMedia(Object.values(local.ponto).flatMap(s => s.d700.slice(a, b)));
+
+    const janelas = JANELAS.map(([a, b, rot]) => {
+      const ini = i0 + a, fim = Math.min(i0 + b, horas.length);
+      const dir = dirJanela(ini, fim);
+      const regional = {}; Indice.pontosAMontante(anelPts, dir, ac.abertura_graus).forEach(id => regional[id] = porPonto[id]);
+      const prob = membros && membros.length ? Indice.probEnsembleJanela(membros, a, b, lim) : null;
+      const tIni = new Date(horas[ini] + ":00-03:00"), tFim = new Date(new Date(horas[fim-1] + ":00-03:00").getTime() + 3600e3);
+      const av = avisos.filter(x => new Date(x.inicio) < tFim && new Date(x.fim) > tIni).sort((x, y) => (peso[y.severidade]||0) - (peso[x.severidade]||0))[0];
+      const r = Indice.avaliarJanela(local, regional, ini, fim, lim, prob, av ? {severidade: av.severidade} : null);
+      const picos = Object.values(r.por_modelo).map(v => v.hora_pico).filter(v => v !== null).sort((x, y) => x - y);
+      r.rotulo = rot; r.inicio = horas[ini]; r.fim = horas[fim-1];
+      r.hora_pico_iso = picos.length ? horas[picos[Math.floor(picos.length/2)]] : null;
+      r.hora_pico_local = r.hora_pico_iso ? r.hora_pico_iso.slice(11,16) : null;
+      r.direcao = dir;
+      if (temPerfil){
+        const pk = picos.length ? picos[Math.floor(picos.length/2)] : null;
+        const [aL, bL] = pk !== null ? [Math.max(ini, pk - 2), Math.min(fim, pk + 3)] : [ini, fim];
+        r.direcao_linha_graus = Indice.direcaoLinha(perfis, aL, bL);
+        const qb = Indice.quedaBrusca(perfis, ini, fim, lim.queda_brusca_c_1h ?? 2.5);
+        r.ar_frio = qb ? {hora_iso: horas[qb.indice], hora_local: horas[qb.indice].slice(11,16), queda_c: qb.queda_c,
+                          vento_depois: Indice.rosa(qb.vento_depois)} : null;
+      }
+      return r;
+    });
+    const dir24 = dirJanela(i0, i0 + 24);
+    const reg24 = Indice.pontosAMontante(anelPts, dir24, ac.abertura_graus);
+
+    // série horária para o gráfico (mediana entre modelos)
+    const serie = [];
+    for (let k = i0; k < Math.min(i0 + 48, horas.length); k++){
+      const ws = Object.values(local.ponto).map(s => {
+        const w = Indice.wmaxshear(s.cape[k], Indice.cisalhamento(s.v500[k], s.d500[k], s.v10[k], s.d10[k]));
+        return (w !== null && (s.cape[k] || 0) >= lim.cape_minimo) ? w : 0;
+      }).sort((x, y) => x - y);
+      const med = ws.length % 2 ? ws[(ws.length-1)/2] : (ws[ws.length/2-1] + ws[ws.length/2]) / 2;
+      const gat = Object.values(local.ponto).some(s => Indice.gatilhoNaJanela(s, k, k+1, lim)) ||
+                  reg24.some(id => Object.values(porPonto[id]).some(s => Indice.gatilhoNaJanela(s, k, k+1, lim)));
+      serie.push({hora: horas[k], wmaxshear: Math.round(med), gatilho: gat});
+    }
+
+    // pinta o resultado
+    const j24 = janelas.slice(0, 2), max = Math.max(...j24.map(j => j.nivel));
+    const pior = j24.find(j => j.nivel === max);
+    card.className = "card ponto lvl " + cls(pior.nivel);
+    $("ponto-nivel").textContent = NOMES[pior.nivel];
+    $("ponto-quando").textContent = pior.nivel > 0
+      ? `${faixa(pior)}${notaPico(pior)}`
+      : "Potencial baixo de tempestade severa nas próximas 24 horas.";
+    $("ponto-perigos").innerHTML = chips(pior);
+    const dirSeta = pior.direcao_linha_graus ?? dir24;
+    $("ponto-motivos").innerHTML = esc(pior.motivos.join(" · ")) +
+      (dirSeta !== null && pior.nivel > 0 ? `<div style="margin-top:4px">${textoDirecao(dirSeta, Indice.rosa(dir24), pior.nivel)}</div>` : "") +
+      textoArFrio(janelas);
+    $("ponto-janelas").innerHTML = janelas.map(w => `
+      <div class="jan ${cls(w.nivel)}"><span class="small muted">${esc(faixa(w))}</span>
+        <b><span class="dot"></span>${esc(NOMES[w.nivel])}</b>
+        <span class="small">${w.nivel > 0 && w.perigos.length ? esc(w.perigos.join(", ")) : "&nbsp;"}</span>
+        ${arFrioVigente(w) ? `<span class="small">🌡️ queda brusca de temperatura perto das ${esc(w.ar_frio.hora_local.slice(0,2))}h</span>` : ""}</div>`).join("");
+    const d = distKm(ASTORGA, [lat, lon]);
+    $("ponto-nota").innerHTML = (d > 150
+      ? "<b>Confiança menor:</b> os limites foram calibrados com eventos do norte do Paraná. "
+      : "") + `Calculada às ${hh(new Date())} com os mesmos critérios do painel (refaz sozinha a cada 30 min). Não gera alertas.` +
+      (avisos.length ? ` · ${avisos.length} aviso(s) do INMET cobrem este ponto.` : "");
+
+    // mapa: só o pino e a seta de chegada (o anel consultado fica nos bastidores)
+    if (dirSeta !== null) seta(camadaPonto, lat, lon, dirSeta, pior.nivel, true);
+    SERIE = serie; ROTULO_SERIE = PONTO.nome || "ponto escolhido"; grafico();
+    PONTO_RES = {janelas, avisos}; PONTO_FALHOU = false; renderDetalhes();
+  }catch(e){
+    if (meu !== pedidoAtual) return;
+    PONTO_FALHOU = true; renderDetalhes();
+    card.className = "card ponto";
+    $("ponto-nivel").textContent = "Não foi possível analisar";
+    $("ponto-nota").textContent = /limit/i.test(e.message)
+      ? "O limite gratuito de consultas do serviço de previsão foi atingido nesta conexão (acontece em redes compartilhadas, como Wi-Fi público ou de empresa). Tente por outra rede, como os dados do celular, ou mais tarde."
+      : "Falha ao consultar os modelos (" + e.message + "). Tente de novo em instantes.";
+  }
+}
+
+setInterval(() => { if (PONTO && !$("ponto").hidden) analisarPonto(PONTO.lat, PONTO.lon, PONTO.nome, true, PONTO.cod); }, 30 * 60 * 1000);
+
+$("ponto-fechar").addEventListener("click", () => {
+  pedidoAtual++; PONTO = null; $("ponto").hidden = true; lembrar(null); $("busca").value = "";
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  if (camadaPonto) camadaPonto.clearLayers();
+  PONTO_RES = null;
+  if (STATUS){ SERIE = STATUS.serie_horaria || []; ROTULO_SERIE = "Astorga"; grafico(); }
+  renderDetalhes();
+});
+
+$("hero-mapa").addEventListener("click", () => {
+  if (!M) return;
+  if (PONTO) $("ponto-fechar").click();
+  document.querySelector('.maptabs .seg button[data-t="risco"]').click();
+  const sede = (STATUS && STATUS.localidades && STATUS.localidades[0]) || {lat:ASTORGA[0], lon:ASTORGA[1]};
+  M.setView([sede.lat, sede.lon], ZOOM_DETALHE);
+  $("mapa").scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+/* ---------- busca de cidades (lista local dos 478 municípios do PR e do MS, sem serviço externo) ---------- */
+let MUNICIPIOS = null, buscaAtivo = -1, buscaRes = [];
+const normal = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+async function carregarMunicipios(){
+  if (MUNICIPIOS) return MUNICIPIOS;
+  try{
+    const j = await fetch("data/municipios.json").then(r => r.json());
+    MUNICIPIOS = j.municipios.map(([cod, nome, lat, lon, uf]) => ({cod, nome: uf === "MS" ? `${nome} (MS)` : nome, lat, lon, chave: normal(nome)}));
+  }catch(e){ MUNICIPIOS = []; }
+  return MUNICIPIOS;
+}
+function filtrarMunicipios(q){
+  const n = normal(q); if (!n) return [];
+  const comeca = [], contem = [];
+  for (const m of MUNICIPIOS){
+    if (m.chave.startsWith(n) || m.chave.split(" ").some(p => p.startsWith(n))) comeca.push(m);
+    else if (m.chave.includes(n)) contem.push(m);
+  }
+  return comeca.concat(contem).slice(0, 8);
+}
+function desenharLista(){
+  const ul = $("busca-lista"), inp = $("busca");
+  if (!inp.value.trim()){ ul.hidden = true; inp.setAttribute("aria-expanded", "false"); return; }
+  ul.innerHTML = buscaRes.length
+    ? buscaRes.map((m, i) => `<li role="option" id="bm-${i}" data-i="${i}" class="${i === buscaAtivo ? "ativo" : ""}" aria-selected="${i === buscaAtivo}">${esc(m.nome)}</li>`).join("")
+    : '<li class="vazio">Nenhuma cidade do PR ou do MS com esse nome</li>';
+  ul.hidden = false; inp.setAttribute("aria-expanded", "true");
+  inp.setAttribute("aria-activedescendant", buscaAtivo >= 0 ? "bm-" + buscaAtivo : "");
+}
+function escolherMunicipio(m){
+  if (!m) return;
+  $("busca").value = m.nome; buscaRes = []; buscaAtivo = -1; desenharLista(); $("busca-lista").hidden = true;
+  $("busca").blur();
+  const windy = !$("windy").hidden;
+  analisarPonto(m.lat, m.lon, m.nome, false, m.cod);
+  if (M) M.setView([m.lat, m.lon], 9);
+  if (windy){ const f = $("windy-frame"), src = srcWindy(); if (f.src !== src) f.src = src; }
+}
+$("busca").addEventListener("focus", carregarMunicipios);
+$("busca").addEventListener("input", async e => {
+  await carregarMunicipios();
+  buscaRes = filtrarMunicipios(e.target.value); buscaAtivo = buscaRes.length ? 0 : -1; desenharLista();
+});
+$("busca").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    if (!buscaRes.length) return; e.preventDefault();
+    buscaAtivo = (buscaAtivo + (e.key === "ArrowDown" ? 1 : -1) + buscaRes.length) % buscaRes.length; desenharLista();
+  } else if (e.key === "Enter"){ e.preventDefault(); escolherMunicipio(buscaRes[Math.max(0, buscaAtivo)]); }
+  else if (e.key === "Escape"){ $("busca-lista").hidden = true; }
+});
+$("busca-lista").addEventListener("mousedown", e => {
+  const li = e.target.closest("li[data-i]"); if (!li) return;
+  e.preventDefault(); escolherMunicipio(buscaRes[+li.dataset.i]);
+});
+document.addEventListener("click", e => { if (!$("busca-caixa").contains(e.target)) $("busca-lista").hidden = true; });
+
+/* ---------- aba Windy (incorporação oficial, marca do Windy visível) ---------- */
+let overlayWindy = "wind";
+function srcWindy(){
+  const c = PONTO || {lat: ASTORGA[0], lon: ASTORGA[1]};
+  return "https://embed.windy.com/embed2.html?" + new URLSearchParams({lat: c.lat.toFixed(3), lon: c.lon.toFixed(3),
+    detailLat: c.lat.toFixed(3), detailLon: c.lon.toFixed(3), zoom: 7, level: "surface", overlay: overlayWindy, product: "ecmwf",
+    menu: "", message: "true", marker: "true", calendar: "now", pressure: "", type: "map", location: "coordinates",
+    detail: "", metricWind: "km/h", metricTemp: "°C", radarRange: "-1"});
+}
+document.querySelectorAll(".maptabs .seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".maptabs .seg button").forEach(x => x.classList.toggle("on", x === b));
+  const windy = b.dataset.t === "windy";
+  $("mapa").hidden = windy; $("windy").hidden = !windy;
+  document.querySelectorAll(".legenda").forEach(x => x.hidden = windy);
+  $("dica").textContent = windy ? "Mapa do Windy (fonte: windy.com). A análise de risco fica na aba Mapa de risco."
+                                : "Busque uma cidade ou toque em qualquer ponto do PR ou do MS para ver a previsão daquele local (horários de Brasília).";
+  if (windy){ const f = $("windy-frame"), s = srcWindy(); if (f.src !== s) f.src = s; }
+  else if (M) setTimeout(() => M.invalidateSize(), 50);
+}));
+document.querySelectorAll(".wchips button").forEach(b => b.addEventListener("click", () => {
+  overlayWindy = b.dataset.o;
+  document.querySelectorAll(".wchips button").forEach(x => x.classList.toggle("on", x === b));
+  $("windy-frame").src = srcWindy();
+}));
+
+/* ---------- relatos de campo ("Como está o tempo aí?") ---------- */
+// Escalas por fenômeno (versão 2 do relato). Cada fenômeno tem a sua: não existe "vendaval fraco".
+const ESCALA = {
+  vento: ["calmo", "fraco", "moderado", "forte", "vendaval"],
+  chuva: ["sem chuva", "garoa", "fraca", "moderada", "forte", "muito forte"],
+  granizo: ["não", "pequeno", "médio", "grande"],
+  raios: ["não", "trovões ao longe", "raios perto"],
+};
+const CEU = {limpo:"céu limpo", parcial:"poucas nuvens", nublado:"nublado", neblina:"neblina"};
+const EFEITO = {esfriou:"esfriou de repente", alagamento:"alagamento", galhos:"galhos/árvores caídos", estragos:"destelhamento/estrago", sem_energia:"falta de energia"};
+const RUMO = {N:"norte", NE:"nordeste", E:"leste", SE:"sudeste", S:"sul", SW:"sudoeste", W:"oeste", NW:"noroeste"};
+const DICA = {
+  vento: ["fumaça sobe reta, folhas paradas", "folhas mexem, sente no rosto (até ~20 km/h)", "galhos finos balançam, levanta poeira (~20 a 40 km/h)",
+          "galhos grossos balançam, difícil segurar guarda-chuva (~40 a 60 km/h)", "quebra galhos, arranca telhas ou derruba árvores (acima de ~60 km/h)"],
+  chuva: ["", "gotículas, quase não molha", "molha aos poucos, sem poças", "forma poças, barulho no telhado",
+          "enxurrada na rua, difícil enxergar longe", "rua vira rio, mal se vê a quadra da frente"],
+  raios: ["", "trovão vários segundos depois do clarão", "trovão quase junto com o clarão (menos de 5 s)"],
+};
+
+/* relatos da versão 1 (lista de eventos + intensidade única) convertidos para as escalas novas */
+function normalizarRelato(x){
+  if (x.v === 2) return x;
+  const ev = x.eventos || [], i = x.intensidade || 2, r = {...x, v: 1, efeitos: []};
+  if (ev.includes("vendaval")) r.vento = 4; else if (ev.includes("vento_forte")) r.vento = 3;
+  if (ev.includes("chuva_forte")) r.chuva = 2 + i;          // fraca→moderada, moderada→forte, forte→muito forte
+  if (ev.includes("granizo")) r.granizo = i;
+  if (ev.includes("raios")) r.raios = 2;
+  if (ev.includes("tempo_bom")) r.ceu = "limpo";
+  if (ev.includes("alagamento")) r.efeitos.push("alagamento");
+  if (ev.includes("estragos")) r.efeitos.push("estragos");
+  if (ev.includes("sem_energia")) r.efeitos.push("sem_energia");
+  return r;
+}
+const temNum = v => v !== null && v !== undefined;
+function iconeRelato(x){
+  const ef = x.efeitos || [];
+  if (ef.includes("estragos")) return "🏚️";
+  if (x.granizo >= 1) return "🧊";
+  if (x.vento === 4) return "🌪️";
+  if (ef.includes("galhos")) return "🌳";
+  if (ef.includes("alagamento")) return "🌊";
+  if (x.chuva >= 4) return "🌧️";
+  if (x.vento === 3) return "💨";
+  if (x.raios === 2) return "⚡";
+  if (x.chuva >= 1) return "🌦️";
+  if (x.raios === 1) return "🌩️";
+  if (x.vento >= 1) return "🍃";
+  if (ef.includes("sem_energia")) return "🔌";
+  if (ef.includes("esfriou")) return "🌡️";
+  return {neblina:"🌫️", nublado:"☁️", parcial:"⛅", limpo:"☀️"}[x.ceu] || "💬";
+}
+const severo = x => x.granizo >= 1 || x.vento >= 3 || x.chuva >= 4 || (x.efeitos || []).some(e => e === "estragos" || e === "galhos");
+function descreverRelato(x){
+  const p = [];
+  if (temNum(x.vento)) p.push(ROTULO_F.vento(x.vento));
+  if (temNum(x.chuva)) p.push(ROTULO_F.chuva(x.chuva));
+  if (temNum(x.granizo) && x.granizo > 0) p.push("granizo " + ESCALA.granizo[x.granizo]);
+  if (x.raios > 0) p.push(ESCALA.raios[x.raios]);
+  if (x.ceu) p.push(CEU[x.ceu]);
+  return p;
+}
+let camadaRelatos = null, gpsPos = null;
+
+/* ---------- concordância entre relatos (raio de 5 km, 1 h antes ou depois) ---------- */
+const RAIO_KM = 5, JANELA_MIN = 60, MIN_APARELHOS = 3;
+// vale como evidência: localização do aparelho (relatos antigos marcados no mapa ficam de fora das métricas)
+const verificado = x => x.origem === "gps" && (x.precisao_m == null || x.precisao_m <= 2000);
+const chaveAparelho = x => x.ap || x.id;
+function grupoDe(lista, lat, lon, t0, minutos){
+  const porAp = new Map();
+  lista.filter(verificado).forEach(x => {
+    if (distKm([lat, lon], [x.lat, x.lon]) > RAIO_KM) return;
+    if (minutos != null && Math.abs(Date.parse(x.quando) - t0) > minutos * 60e3) return;
+    const k = chaveAparelho(x), ant = porAp.get(k);
+    if (!ant || Date.parse(x.quando) > Date.parse(ant.quando)) porAp.set(k, x);   // um aparelho, um voto (o mais recente)
+  });
+  return [...porAp.values()];
+}
+function concordancia(grupo){
+  // por fenômeno: resposta típica (mediana) e parcela a até 1 grau dela
+  const out = {};
+  for (const f of ["vento", "chuva", "granizo", "raios"]){
+    const v = grupo.map(x => x[f]).filter(temNum).sort((a, b) => a - b);
+    if (v.length < MIN_APARELHOS) continue;
+    const med = v[Math.floor((v.length - 1) / 2)];
+    const juntos = v.filter(x => Math.abs(x - med) <= 1).length;
+    out[f] = {tipico: med, concordam: juntos, total: v.length, pct: Math.round(100 * juntos / v.length)};
+  }
+  return out;
+}
+const ROTULO_F = {vento: v => v === 4 ? "vendaval" : "vento " + ESCALA.vento[v], chuva: v => v === 0 ? "sem chuva" : v === 1 ? "garoa" : "chuva " + ESCALA.chuva[v],
+                  granizo: v => v === 0 ? "sem granizo" : "granizo " + ESCALA.granizo[v], raios: v => ESCALA.raios[v] === "não" ? "sem trovoada" : ESCALA.raios[v]};
+function textoConcordancia(grupo, total){
+  const c = concordancia(grupo), partes = Object.entries(c).map(([f, r]) => `${ROTULO_F[f](r.tipico)} (${r.concordam} de ${r.total} concordam)`);
+  const base = `${total} relato(s) de ${grupo.length} aparelho(s)`;
+  if (grupo.length < MIN_APARELHOS) return `${base}: poucos para medir concordância (mínimo ${MIN_APARELHOS} aparelhos).`;
+  return partes.length ? `${base}: ${partes.join(" · ")}.` : `${base}: respostas sobre fenômenos diferentes; ainda sem concordância a medir.`;
+}
+
+async function carregarRelatos(){
+  let lista = [];
+  try{ const r = await fetch("/api/relatos?horas=6", {cache:"no-store"}); if (r.ok) lista = ((await r.json()).relatos || []).map(normalizarRelato); }catch(e){}
+  const centro = PONTO ? [PONTO.lat, PONTO.lon] : ASTORGA, ondeNome = PONTO ? (PONTO.nome || "o ponto escolhido") : "Astorga";
+  const recentes = lista.filter(x => Date.now() - Date.parse(x.quando) <= 3*3600e3);
+  const grupo = grupoDe(recentes, centro[0], centro[1], null, null);
+  const totalPerto = recentes.filter(x => verificado(x) && distKm(centro, [x.lat, x.lon]) <= RAIO_KM).length;
+  $("relatos-resumo").textContent = grupo.length
+    ? `Até 5 km de ${ondeNome}, últimas 3 h: ${textoConcordancia(grupo, totalPerto)}`
+    : `Nenhum relato até 5 km de ${ondeNome} nas últimas 3 h. Conte o que está acontecendo onde você está.`;
+  if (!M || !camadaRelatos) return;
+  camadaRelatos.clearLayers();
+  lista.forEach(x => {
+    const idade = (Date.now() - Date.parse(x.quando)) / 3600e3;
+    const min = Math.max(0, Math.round((Date.now() - Date.parse(x.quando)) / 60000));
+    const desc = descreverRelato(x), ef = (x.efeitos || []).map(e => EFEITO[e] || e), ok = verificado(x);
+    const viz = ok ? grupoDe(lista, x.lat, x.lon, Date.parse(x.quando), JANELA_MIN) : [];
+    const nViz = ok ? lista.filter(y => verificado(y) && distKm([x.lat, x.lon], [y.lat, y.lon]) <= RAIO_KM && Math.abs(Date.parse(y.quando) - Date.parse(x.quando)) <= JANELA_MIN * 60e3).length : 0;
+    L.marker([x.lat, x.lon], {opacity: ok ? Math.max(.35, 1 - idade/7) : .3, zIndexOffset: severo(x) && ok ? 500 : 0,
+      icon: L.divIcon({className:"relato-ico", html: iconeRelato(x), iconSize:[22,22], iconAnchor:[11,11]})})
+      .addTo(camadaRelatos)
+      .bindPopup(`<b>${esc(desc.join(" · ") || "relato")}</b>${ef.length ? "<br>" + esc(ef.join(", ")) : ""}${x.de_onde ? "<br>chegou pelo " + esc(RUMO[x.de_onde] || x.de_onde) : ""}`
+        + `<br><span style="color:#888">há ${min < 90 ? min + " min" : Math.round(min/60) + " h"} · ${ok ? "localização do aparelho" : "local marcado no mapa (não verificado; fora das métricas)"}</span>`
+        + (ok ? `<br><span style="font-size:.85em">Região de 5 km, ±1 h: ${esc(textoConcordancia(viz, nViz))}</span>` : ""));
+  });
+}
+
+const marcado = (f, nome) => (f.querySelector(`input[name="${nome}"]:checked`) || {}).value || "";
+const marcar = (f, nome, valor) => f.querySelectorAll(`input[name="${nome}"]`).forEach(r => r.checked = r.value === valor);
+const campo = (f, nome) => f.querySelector(`[name="${nome}"]`);
+
+const PRECISAO_MAX_M = 2000;
+function idAparelho(){
+  // código aleatório guardado só neste aparelho: conta "aparelhos diferentes" sem login (não identifica a pessoa)
+  try{
+    let v = localStorage.getItem("alerta-astorga:aparelho");
+    if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("")); localStorage.setItem("alerta-astorga:aparelho", v); }
+    return v;
+  }catch(e){ return null; }
+}
+function abrirRelato(){
+  $("modal-relato").hidden = false; $("relato-msg").textContent = ""; $("enviar-relato").disabled = false;
+  pedirLocalizacao();
+}
+function fecharRelato(){ $("modal-relato").hidden = true; }
+function pedirLocalizacao(){
+  const st = $("onde-status"); $("tentar-gps").hidden = true;
+  if (gpsPos && Date.now() - gpsPos.t < 10 * 60e3){ mostrarLocalizacao(); return; }
+  if (!navigator.geolocation){ st.textContent = "Este aparelho não fornece localização; não é possível relatar por ele."; return; }
+  st.textContent = "Obtendo sua localização…";
+  navigator.geolocation.getCurrentPosition(
+    p => { gpsPos = {lat: p.coords.latitude, lon: p.coords.longitude, precisao: p.coords.accuracy, t: Date.now()}; mostrarLocalizacao(); },
+    () => { st.textContent = "Não foi possível obter a localização. Permita o acesso à localização para este site e tente de novo."; $("tentar-gps").hidden = false; },
+    {enableHighAccuracy:true, timeout:20000, maximumAge:300000});
+}
+function mostrarLocalizacao(){
+  const st = $("onde-status"), km = (gpsPos.precisao / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 1});
+  if (gpsPos.precisao > PRECISAO_MAX_M){
+    st.innerHTML = `Localização imprecisa (erro de cerca de ${km} km). Em computadores ela costuma vir da rede; use o celular com a localização ativada.`;
+    $("tentar-gps").hidden = false; return;
+  }
+  st.textContent = `Localização obtida (precisão de ${gpsPos.precisao < 1000 ? Math.round(gpsPos.precisao) + " m" : km + " km"}).`;
+}
+function atualizarDicas(){
+  const f = $("form-relato");
+  ["vento", "chuva", "raios"].forEach(g => { const v = marcado(f, g); $("dica-" + g).textContent = v !== "" ? DICA[g][+v] : ""; });
+}
+function limparRelato(){
+  const f = $("form-relato");
+  f.querySelectorAll(".chips input, input[name=efeito]").forEach(c => c.checked = false);
+  campo(f, "de_onde").value = ""; atualizarDicas();
+}
+
+$("abrir-relato").addEventListener("click", abrirRelato);
+$("fechar-relato").addEventListener("click", fecharRelato);
+$("modal-relato").addEventListener("click", e => { if (e.target.id === "modal-relato") fecharRelato(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal-relato").hidden) fecharRelato(); });
+$("tentar-gps").addEventListener("click", () => { gpsPos = null; pedirLocalizacao(); });
+// chips: tocar de novo no item marcado desmarca (cada fenômeno é opcional)
+document.querySelectorAll("#form-relato .chips label").forEach(l => {
+  const inp = l.querySelector("input");
+  l.addEventListener("pointerdown", () => { l.dataset.estava = inp.checked ? "1" : ""; });
+  l.addEventListener("click", ev => {
+    if (l.dataset.estava === "1"){ ev.preventDefault(); inp.checked = false; l.dataset.estava = ""; atualizarDicas(); }
+  });
+  inp.addEventListener("change", atualizarDicas);
+});
+
+$("form-relato").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, msg = $("relato-msg");
+  const num = g => { const v = marcado(f, g); return v === "" ? null : +v; };
+  const dados = {ceu: marcado(f, "ceu") || null, vento: num("vento"), chuva: num("chuva"), granizo: num("granizo"), raios: num("raios"),
+    efeitos: [...f.querySelectorAll("input[name=efeito]:checked")].map(x => x.value), de_onde: campo(f, "de_onde").value || null};
+  const algum = ["ceu","vento","chuva","granizo","raios"].some(k => dados[k] !== null) || dados.efeitos.length > 0;
+  const pos = gpsPos;
+  if (!pos){ msg.textContent = "É preciso permitir a localização do aparelho para relatar."; return; }
+  if (pos.precisao > PRECISAO_MAX_M){ msg.textContent = "A localização está imprecisa demais para valer como evidência. Tente pelo celular."; return; }
+  if (!algum){ msg.textContent = "Marque pelo menos um item (céu, vento, chuva…)."; return; }
+  $("enviar-relato").disabled = true; msg.textContent = "Enviando…";
+  try{
+    const r = await fetch("/api/relato", {method:"POST", headers:{"Content-Type":"application/json"},
+      // arredonda no próprio aparelho (~1 km): a coordenada exata nunca sai do celular
+      body: JSON.stringify({lat: Math.round(pos.lat * 100) / 100, lon: Math.round(pos.lon * 100) / 100, ...dados,
+        minutos_atras: +campo(f, "minutos_atras").value, origem: "gps", precisao_m: Math.round(pos.precisao),
+        aparelho: idAparelho(), site: campo(f, "site").value})});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429){ msg.textContent = "Muitos envios seguidos. Aguarde um minuto."; $("enviar-relato").disabled = false; return; }
+    if (!r.ok || !j.ok){ msg.textContent = j.erro || "Não foi possível enviar agora."; $("enviar-relato").disabled = false; return; }
+    msg.textContent = "Obrigado! Relato registrado.";
+    limparRelato();
+    setTimeout(fecharRelato, 1400);
+    carregarRelatos();
+  }catch(err){ msg.textContent = "Sem conexão. Tente de novo."; $("enviar-relato").disabled = false; }
+});
+
+carregar();
+carregarRelatos();
+setInterval(carregarRelatos, 5 * 60 * 1000);
+setInterval(carregar, 5 * 60 * 1000);
+</script>
+</body>
+</html>
