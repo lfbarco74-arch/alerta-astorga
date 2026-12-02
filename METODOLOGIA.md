@@ -125,10 +125,37 @@ O painel passou a se apresentar como **portal de relatos com potencial de tempes
 - **Concordância por fenômeno:** resposta típica (mediana) e parcela dos aparelhos a até um grau dela. Exige no mínimo 3 aparelhos; abaixo disso, "poucos para medir".
 - **Próximo passo (quando houver volume):** relatório por município cruzando relatos com os avisos do INMET, com uma métrica de especificidade do aviso (quanto da área e do tempo avisados teve evento relatado), para oferecer como evidência local à prefeitura e à Defesa Civil municipal.
 
+### 5.3 Portal relatodotempo.com.br: regras de entrada, grade PR/MS e duração da chuva (desde 02/12/2026)
+A página inicial virou o **portal de relatos** (mapa, potencial previsto nas próximas 24 h e botão "Relatar agora"); a análise por modelos foi para `painel.html` ("análise detalhada"). Área: **Paraná e Mato Grosso do Sul**. A faixa fixa no topo diz que não é alerta oficial e indica o SMS 40199 da Defesa Civil.
+
+**Regras de entrada (aplicadas no servidor, com o código do aparelho, que nunca sai):**
+
+| Situação | No mapa | No cálculo |
+|---|---|---|
+| Sem localização do aparelho ou precisão pior que 2 km | Recusado no envio | — |
+| Fora do PR e do MS | Recusado no envio | — |
+| 2 relatos do mesmo aparelho em menos de 5 min | Só o último (correção) | Só o último |
+| Mais de 6 relatos do mesmo aparelho no dia | Aparece | Só os 6 primeiros |
+| Mesmo aparelho em dois lugares distantes demais para o tempo decorrido (> 150 km/h) | Apagado | Fora |
+| Combinação incoerente (céu limpo com chuva moderada ou mais, granizo ou raios perto) | Apagado | Fora |
+| Fenômeno severo (granizo, vendaval, estrago, alagamento) sem outros 2 aparelhos a até 5 km / ±1 h | "Não confirmado" | Não confirma evento |
+| 3 ou mais aparelhos a até 5 km / ±1 h | "Confirmado por N" | Confirma evento |
+| Relato a 2 ou mais graus da resposta típica (mediana) dos vizinhos, com 3+ aparelhos | "Destoa da região" | Entra (o desvio é a própria medida) |
+| Mais de 24 h | Some do mapa | Fica no arquivo |
+
+Continua o limite de 4 envios por minuto por IP. O status de cada relato é recalculado a cada consulta (um relato "não confirmado" vira "confirmado" quando os vizinhos chegam); o arquivo do motor guarda o retrato do momento em que copiou, então a análise posterior deve recalcular as regras sobre os relatos brutos.
+
+**Duração da chuva:** quando a pessoa marca chuva, o formulário pergunta há quanto tempo chove sem parar (menos de 30 min, cerca de 1 h, de 1 a 2 h, mais de 2 h). O servidor estima uma **faixa** de acumulado = intensidade × duração, com as faixas usuais de taxa de chuva (garoa até 1 mm/h; fraca 1–2,5; moderada 2,5–10; forte 10–50; muito forte 50–100). Exemplo: forte há 1–2 h → 10 a 100 mm. A faixa é larga de propósito, porque a percepção de intensidade varia muito; o valor vem do consenso entre vizinhos, não de um relato. **Uso interno:** a estimativa não aparece como "risco de alagamento" na página, para não competir com a Defesa Civil; o plano é cruzá-la com o relevo (HAND/INPE) e com os pontos de alagamento relatados para aprender onde alaga.
+
+**Grade de potencial (mapa da página inicial):** nós de uma grade de 0,5° (~55 km) que ficam a até 40 km de alguma sede de município do PR ou do MS (176 pontos). Um modelo só (ECMWF IFS 0,25°), gatilho só no próprio ponto (precipitação ≥ 5 mm/h ou código de trovoada), mesmos limiares do WMAXSHEAR da seção 3.3, em 4 blocos de 6 h. Refeita a cada ~3 h (~1.400 consultas/dia ao Open-Meteo, dentro do limite gratuito somado ao motor de Astorga). É deliberadamente mais simples que a análise de Astorga: sem consenso de modelos, sem ensemble e sem anel regional, portanto mais sujeita a falso alarme; serve para orientar onde olhar e onde os relatos importam. Horários exibidos no fuso do aparelho (o MS está uma hora atrás de Brasília).
+
+**Avisos do INMET:** passaram a incluir o MS e aparecem no mapa só como contorno tracejado, com link para o aviso oficial.
+
 ## 6. Limites conhecidos
 - Sem observações em tempo real (estações, raios, radar quantitativo) no motor. O radar aparece só no painel.
 - A rede aberta de radares do Simepar não tem API pública. O radar de banda S previsto para Jandaia do Sul (~30 km) muda o jogo se os dados forem abertos.
 - O GitHub Actions pode atrasar rodadas agendadas em horários de pico.
+- Grade PR/MS de um modelo só: os limiares foram calibrados no norte do Paraná; no MS (Pantanal e Chaco, ar mais quente e úmido) o mesmo WMAXSHEAR pode significar outra coisa. Tratar o MS como observação até haver relatos para comparar.
 - Cidade e distritos ficam a 6–13 km entre si, menos que um bloco de modelo: a diferença urbano/rural está no **tipo de impacto**, não no dado.
 
 ## 7. Próximos passos (v0.2)
