@@ -57,6 +57,9 @@
   .avisos ul{margin:8px 0 0;padding-left:0;list-style:none}
   .avisos li{padding:4px 0;border-top:1px solid var(--line)}
   .sev{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+  .cidade{margin:0 0 8px;border-left:5px solid var(--c, var(--line))}
+  .rot-seta{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.78rem;font-weight:600;box-shadow:none}
+  .rot-seta:before{display:none}
   .fontes{margin-top:10px;font-size:.9rem}
   .fontes .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .fontes .links a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;background:var(--bg)}
@@ -123,6 +126,10 @@
     </div>
     <label class="alterna"><input type="checkbox" id="ver-radar" checked> Radar</label>
   </div>
+  <div class="card cidade" id="cidade" hidden>
+    <div class="av-topo"><b id="cidade-nome"></b><a class="small" id="cidade-det" href="painel.html">análise detalhada →</a></div>
+    <div class="small" id="cidade-txt" style="margin-top:4px"></div>
+  </div>
   <div class="barra">
     <span class="small muted">Potencial de tempestade:</span>
     <div class="seg" id="blocos" role="group" aria-label="Período da previsão"></div>
@@ -131,6 +138,7 @@
 
   <div id="mapa" role="region" aria-label="Mapa de relatos e potencial de tempestade"></div>
   <div class="legenda">
+    <span><span class="q" style="background:#8c8478;opacity:.45"></span>ambiente favorável, sem disparo previsto</span>
     <span><span class="q" style="background:var(--n1)"></span>potencial moderado</span>
     <span><span class="q" style="background:var(--n2)"></span>alto</span>
     <span><span class="q" style="background:var(--n3)"></span>muito alto</span>
@@ -163,6 +171,7 @@
     <summary>Como funciona</summary>
     <p><b>Relatos:</b> qualquer pessoa marca o que está vendo (vento, chuva, granizo, estragos). O relato usa a localização do aparelho, arredondada para cerca de 1 km, e some do mapa depois de 24 h. Quando 3 ou mais aparelhos diferentes relatam a até 5 km e com até 1 h de diferença, a região aparece como <i>confirmada</i>. Relato de fenômeno forte sem ninguém por perto para confirmar aparece como <i>não confirmado</i>. Envios repetidos do mesmo aparelho em poucos minutos contam como correção (vale o último).</p>
     <p><b>Setas:</b> nos quadrados com potencial, indicam para onde uma linha de tempestades tende a seguir (vetor de Corfidi, que combina o vento de 1,5 a 9 km de altura com a frente de ar frio que a própria linha empurra). Nuvens isoladas podem andar em outra direção. Se um temporal chegou aí, conte de onde ele veio no relato: é assim que esse cálculo é conferido.</p>
+    <p><b>Ambiente favorável, sem disparo previsto</b> (cinza): há energia e vento em altitude suficientes para temporais, mas o modelo não simula chuva forte nem trovoada ali. Se algo disparar (frente fria, calor da tarde), pode virar temporal; costuma valer olhar o radar.</p>
     <p><b>Potencial de tempestade:</b> os quadrados coloridos mostram onde o ambiente previsto (energia para nuvens de tempestade, vento em altitude e chuva prevista no próprio local) favorece temporais em cada período. Vem de um modelo numérico global (ECMWF, via Open-Meteo), recalculado a cada 3 horas. É potencial, não certeza: tempestades de verão nascem e morrem em poucos quilômetros, e o modelo não enxerga isso. A <a href="painel.html">análise detalhada</a> compara quatro modelos para qualquer cidade.</p>
     <p><b>Avisos oficiais</b> são do INMET e da Defesa Civil. Os avisos do INMET em vigor para o PR ou o MS aparecem listados abaixo do mapa; as áreas deles costumam cobrir vários estados, por isso só aparecem no mapa se você pedir. Quando o aviso oficial e o potencial do mapa divergirem, vale o aviso oficial.</p>
   </details>
@@ -267,6 +276,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="indice.js"></script>
 <script>
 "use strict";
 // links antigos da análise de um ponto (#p=lat,lon) continuam valendo
@@ -335,11 +345,20 @@ function desenharGrade(){
   if (!GRADE){ est.hidden = true; return; }
   const h = GRADE.passo_graus / 2;
   const cont = [0, 0, 0, 0];
-  for (const [lat, lon, niveis, ws, ip, dirs] of GRADE.pontos){
+  for (const [lat, lon, niveis, ws, ip, dirs, ambs] of GRADE.pontos){
     const b = BLOCO === "max" ? niveis.indexOf(Math.max(...niveis)) : +BLOCO;
     const n = niveis[b];
     cont[n]++;
-    if (!n) continue;
+    if (!n){
+      const amb = ambs ? (BLOCO === "max" ? Math.max(...ambs) : ambs[b]) : 0;
+      if (amb >= (GRADE.ambiente_sem_disparo_min || 500)){
+        cont.amb = (cont.amb || 0) + 1;
+        L.rectangle([[lat - h, lon - h], [lat + h, lon + h]], {pane: "grade", stroke: false, fillColor: "#8c8478", fillOpacity: .18})
+          .bindPopup(`<div class="pop"><b>Ambiente favorável, sem disparo previsto</b>Há energia e vento em altitude para temporais ${BLOCO === "max" ? "nas próximas 24 h" : "neste período"}, mas o modelo não simula chuva forte nem trovoada aqui. Se algo disparar, pode virar temporal.<br><span class="small muted">Previsão de um modelo (${esc(GRADE.modelo)}). Não é alerta.</span></div>`)
+          .addTo(camGrade);
+      }
+      continue;
+    }
     const dir = dirs ? dirs[b] : null;
     if (dir != null){
       const destino = (dir + 180) % 360;
@@ -357,10 +376,12 @@ function desenharGrade(){
   }
   const quando = BLOCO === "max" ? "nas próximas 24 h" : "neste período";
   const algum = cont[1] + cont[2] + cont[3];
+  const amb = cont.amb ? ` · <b>${cont.amb}</b> com ambiente favorável sem disparo previsto` : "";
   est.hidden = false;
   est.innerHTML = algum
-    ? `Potencial ${quando}: ${[[3, "muito alto"], [2, "alto"], [1, "moderado"]].filter(([k]) => cont[k]).map(([k, t]) => `<b>${cont[k]}</b> ${t}`).join(" · ")} (quadrados de ~55 km).`
-    : `Nenhum ponto do PR ou do MS passa de potencial baixo ${quando}, segundo o modelo. Avisos oficiais, se houver, estão listados abaixo do mapa.`;
+    ? `Potencial ${quando}: ${[[3, "muito alto"], [2, "alto"], [1, "moderado"]].filter(([k]) => cont[k]).map(([k, t]) => `<b>${cont[k]}</b> ${t}`).join(" · ")}${amb} (quadrados de ~55 km).`
+    : `Nenhum ponto do PR ou do MS passa de potencial baixo ${quando}, segundo o modelo${amb ? `, mas há <b>${cont.amb}</b> quadrado${cont.amb > 1 ? "s" : ""} com ambiente favorável sem disparo previsto (cinza)` : ""}. Avisos oficiais, se houver, estão listados abaixo do mapa.`;
+  if (CIDADE) textoCidade();
 }
 async function carregarGrade(){
   try{
@@ -372,6 +393,89 @@ async function carregarGrade(){
       (idade > 7 ? " — desatualizado, confira o radar." : ". Horários no fuso do seu aparelho.");
   }catch(e){ GRADE = null; $("info-grade").textContent = "Mapa de potencial indisponível no momento."; }
   desenharBlocos(); desenharGrade();
+}
+
+/* ---------------- cidade escolhida: seta de chegada da linha ---------------- */
+// Consulta leve feita pelo navegador (4 modelos, só o ponto): hora mais favorável nas próximas 24 h e
+// direção de onde a linha de tempestades tende a vir (vetor de Corfidi em torno dessa hora).
+const LIM = {wmaxshear_atencao: 500, wmaxshear_alerta: 800, wmaxshear_severo: 1200, wmaxshear_sem_gatilho: 1000,
+  cape_minimo: 250, gatilho_precip_mm_h: 5, gatilho_weather_code: 95};
+const MODELOS = ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "gem_seamless"];
+const camSeta = L.layerGroup().addTo(M);
+let CIDADE = null, pedidoCidade = 0;
+function destino(lat, lon, rumo, km){
+  const r = rumo * Math.PI / 180, R = 6371, la = lat * Math.PI / 180, lo = lon * Math.PI / 180, d = km / R;
+  const la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(r));
+  const lo2 = lo + Math.atan2(Math.sin(r) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
+  return [la2 * 180 / Math.PI, lo2 * 180 / Math.PI];
+}
+function nivelDaGrade(lat, lon){
+  if (!GRADE) return null;
+  const h = GRADE.passo_graus / 2;
+  const c = GRADE.pontos.find(p => Math.abs(p[0] - lat) <= h && Math.abs(p[1] - lon) <= h);
+  if (!c) return null;
+  const b = BLOCO === "max" ? null : +BLOCO;
+  return {n: b === null ? Math.max(...c[2]) : c[2][b], amb: c[6] ? (b === null ? Math.max(...c[6]) : c[6][b]) : 0};
+}
+function desenharSeta(){
+  camSeta.clearLayers();
+  if (!CIDADE) return;
+  const {lat, lon, nome} = CIDADE;
+  L.circleMarker([lat, lon], {radius: 7, color: "#fff", weight: 3, fillColor: "#2a6fb0", fillOpacity: 1, interactive: false}).addTo(camSeta);
+  if (CIDADE.dir == null) return;
+  const g = nivelDaGrade(lat, lon), n = g ? g.n : 0;
+  const cor = n > 0 ? COR[n] : "#6b665e", graus = CIDADE.dir;
+  const ini = destino(lat, lon, graus, 60), fim = destino(lat, lon, graus, 8);
+  L.polyline([ini, fim], {color: cor, weight: 4, opacity: .9, dashArray: n > 0 ? null : "8 6", interactive: false}).addTo(camSeta);
+  L.polygon([destino(fim[0], fim[1], graus + 25, 7), fim, destino(fim[0], fim[1], graus - 25, 7)],
+    {color: cor, fillColor: cor, fillOpacity: .95, weight: 1, interactive: false}).addTo(camSeta);
+  L.tooltip({permanent: true, direction: "center", className: "rot-seta", interactive: false})
+    .setLatLng(destino(lat, lon, graus, 72)).setContent(`linha chega pelo ${rosa(graus)}`).addTo(camSeta);
+}
+function textoCidade(){
+  const c = CIDADE, el = $("cidade-txt"), card = $("cidade");
+  if (!c) return;
+  const g = nivelDaGrade(c.lat, c.lon), n = g ? g.n : 0;
+  card.style.setProperty("--c", n > 0 ? COR[n] : "var(--line)");
+  const quando = BLOCO === "max" ? "nas próximas 24 h" : "no período escolhido";
+  const pot = !g ? "fora da grade de potencial" : n > 0 ? `<b>${NOMES[n].toLowerCase()}</b> de tempestade ${quando}` :
+    g.amb >= ((GRADE && GRADE.ambiente_sem_disparo_min) || 500) ? `ambiente favorável, sem disparo previsto ${quando}` : `potencial baixo ${quando}`;
+  if (c.carregando){ el.innerHTML = `Na região: ${pot}. Calculando a direção de chegada…`; return; }
+  const seta = c.dir != null
+    ? `Se houver temporal, a linha tende a chegar pelo <b>${rosa(c.dir)}</b>${c.pico ? `; ambiente mais favorável por volta das ${hhLocal(c.pico)} (${diaLocal(c.pico)})` : ""}.`
+    : "Não foi possível calcular a direção de chegada agora.";
+  el.innerHTML = `Na região: ${pot}. ${seta}` + (n > 0 ? "" : ' <span class="muted">Seta tracejada: direção válida só se algo se formar.</span>');
+  desenharSeta();
+}
+async function analisarCidade(m){
+  const meu = ++pedidoCidade;
+  CIDADE = {lat: m.lat, lon: m.lon, nome: m.nome, carregando: true, dir: null, pico: null};
+  $("cidade").hidden = false; $("cidade-nome").textContent = m.nome;
+  $("cidade-det").href = `painel.html#p=${m.lat.toFixed(3)},${m.lon.toFixed(3)}`;
+  textoCidade(); desenharSeta();
+  try{
+    const vars = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m",
+      ...[850, 700, 500, 300].flatMap(n => [`wind_speed_${n}hPa`, `wind_direction_${n}hPa`])];
+    const q = new URLSearchParams({latitude: m.lat, longitude: m.lon, hourly: vars.join(","), models: MODELOS.join(","), forecast_hours: 25, timezone: "GMT"});
+    const j = await fetch("https://api.open-meteo.com/v1/forecast?" + q).then(r => r.json());
+    if (meu !== pedidoCidade) return;
+    const h = j.hourly || {}, perfis = {}, picos = [];
+    for (const mo of MODELOS){
+      const g = v => h[`${v}_${mo}`] || [];
+      const s = {cape: g("cape"), v10: g("wind_speed_10m"), d10: g("wind_direction_10m"), v500: g("wind_speed_500hPa"),
+        d500: g("wind_direction_500hPa"), precip: g("precipitation"), wcode: g("weather_code")};
+      if (!s.cape.some(x => x !== null) || !g("wind_speed_850hPa").some(x => x !== null)) continue;
+      perfis[mo] = Object.fromEntries([850, 700, 500, 300].flatMap(n => [["v" + n, g(`wind_speed_${n}hPa`)], ["d" + n, g(`wind_direction_${n}hPa`)]]));
+      const a = Indice.ambienteNaJanela(s, 0, 25, LIM);
+      if (a.hora !== null && a.ws > 0) picos.push(a.hora);
+    }
+    if (!Object.keys(perfis).length) throw new Error("sem dados");
+    picos.sort((a, b) => a - b);
+    const pk = picos.length ? picos[Math.floor(picos.length / 2)] : null;
+    const dir = pk !== null ? Indice.direcaoLinha(perfis, Math.max(0, pk - 2), pk + 3) : Indice.direcaoLinha(perfis, 0, 25);
+    CIDADE = {...CIDADE, carregando: false, dir, pico: pk !== null && h.time ? h.time[pk] + ":00Z" : null};
+  }catch(e){ if (meu === pedidoCidade) CIDADE = {...CIDADE, carregando: false}; }
+  if (meu === pedidoCidade) textoCidade();
 }
 
 /* ---------------- avisos oficiais do INMET ---------------- */
@@ -532,8 +636,9 @@ function lista(){
 }
 function escolher(m){
   $("busca").value = m.nome; $("busca-lista").hidden = true;
-  M.setView([m.lat, m.lon], 10);
+  M.setView([m.lat, m.lon], 9);
   avisosNoLocal(m.lat, m.lon, m.nome);
+  analisarCidade(m);
   try{ localStorage.setItem(CHAVE_LOCAL, JSON.stringify({lat: m.lat, lon: m.lon, nome: m.nome})); }catch(e){}
 }
 $("busca").addEventListener("input", async e => { await municipios(); buscaRes = filtrar(e.target.value); buscaAtivo = buscaRes.length ? 0 : -1; lista(); });
@@ -653,6 +758,7 @@ $("compartilhar").addEventListener("click", async () => {
 });
 
 carregarGrade(); carregarAvisos(); carregarRelatos(); municipios(); atualizarWindy();
+try{ const u = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null"); if (u && u.nome && noLocal(u.lat, u.lon)) analisarCidade(u); }catch(e){}
 ligarRadar({target: $("ver-radar")});
 setInterval(() => { if ($("ver-radar").checked) ligarRadar({target: $("ver-radar")}); }, 10 * 60e3);
 setInterval(carregarRelatos, 3 * 60e3);

@@ -28,7 +28,9 @@ class TestGrade(unittest.TestCase):
         h = _hora(25, 0)
         for i in range(12, 18):  # bloco 3: ambiente forte com gatilho
             h["cape"][i], h["precipitation"][i] = 2500.0, 12.0
-        niveis, pico, ip, dirs = grade.avaliar_ponto(h, 4, 6)
+        niveis, pico, ip, dirs, ambs = grade.avaliar_ponto(h, 4, 6)
+        self.assertEqual(ambs[0], 0)
+        self.assertGreater(ambs[2], 800)
         self.assertIsNone(dirs[0])
         self.assertTrue(200 <= dirs[2] <= 260, dirs)  # 850 de norte + médio de oeste: linha vem de sudoeste
         self.assertEqual(niveis[:2], [0, 0])

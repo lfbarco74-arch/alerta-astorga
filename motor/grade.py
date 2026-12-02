@@ -70,20 +70,21 @@ def avaliar_ponto(h: dict, blocos: int, horas_bloco: int):
                            wcode=h.get("weather_code", []))
     perfil = {f"{c}{n}": h.get(f"wind_{t}_{n}hPa", []) for n in indice.NIVEIS_CORFIDI
               for c, t in (("v", "speed"), ("d", "direction"))}
-    niveis, direcoes, pico, hora_pico = [], [], 0.0, None
+    niveis, direcoes, ambientes, pico, hora_pico = [], [], [], 0.0, None
     for b in range(blocos):
         ini, fim = b * horas_bloco, (b + 1) * horas_bloco
         amb = indice.ambiente_na_janela(s, ini, fim, LIM)
         gat = indice.gatilho_na_janela(s, ini, fim, LIM)
         n = indice.nivel_do_modelo(amb["ws"], gat, LIM)
         niveis.append(n)
+        ambientes.append(int(round(amb["ws"])))
         d = None
         if n and amb["hora"] is not None:
             d = indice.direcao_linha({"m": perfil}, amb["hora"] - 2, amb["hora"] + 3)
         direcoes.append(None if d is None else int(round(d)) % 360)
         if amb["ws"] > pico:
             pico, hora_pico = amb["ws"], amb["hora"]
-    return niveis, int(round(pico)), hora_pico, direcoes
+    return niveis, int(round(pico)), hora_pico, direcoes, ambientes
 
 
 def rodar(forcar: bool = False) -> dict | None:
@@ -119,8 +120,8 @@ def rodar(forcar: bool = False) -> dict | None:
             horas = horas or h.get("time")
             if not any(x is not None for x in h.get("cape", [])):
                 continue
-            niveis, pico, ip, dirs = avaliar_ponto(h, blocos, hb)
-            saida.append([lat, lon, niveis, pico, ip, dirs])
+            niveis, pico, ip, dirs, ambs = avaliar_ponto(h, blocos, hb)
+            saida.append([lat, lon, niveis, pico, ip, dirs, ambs])
 
     if not saida:
         print("grade: nenhum ponto avaliado; anterior mantida. " + "; ".join(falhas), file=sys.stderr)
@@ -134,7 +135,8 @@ def rodar(forcar: bool = False) -> dict | None:
         "blocos": [{"ini": (inicio + timedelta(hours=b * hb)).isoformat(timespec="minutes"),
                     "fim": (inicio + timedelta(hours=(b + 1) * hb)).isoformat(timespec="minutes")}
                    for b in range(blocos)],
-        "campos": ["lat", "lon", "niveis_por_bloco", "wmaxshear_pico", "hora_pico_desde_inicio", "linha_vem_de_graus_por_bloco"],
+        "campos": ["lat", "lon", "niveis_por_bloco", "wmaxshear_pico", "hora_pico_desde_inicio", "linha_vem_de_graus_por_bloco", "wmaxshear_por_bloco"],
+        "ambiente_sem_disparo_min": LIM["wmaxshear_atencao"],
         "pontos": saida,
         "falhas": falhas,
         "nota": "Potencial do ambiente (um modelo, gatilho local). Não é alerta: avisos oficiais são da Defesa Civil e do INMET.",
