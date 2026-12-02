@@ -149,6 +149,10 @@ Continua o limite de 4 envios por minuto por IP. O status de cada relato é reca
 
 **Grade de potencial (mapa da página inicial):** nós de uma grade de 0,5° (~55 km) que ficam a até 40 km de alguma sede de município do PR ou do MS (176 pontos). Um modelo só (ECMWF IFS 0,25°), gatilho só no próprio ponto (precipitação ≥ 5 mm/h ou código de trovoada), mesmos limiares do WMAXSHEAR da seção 3.3, em 4 blocos de 6 h. Refeita a cada ~3 h (~1.400 consultas/dia ao Open-Meteo, dentro do limite gratuito somado ao motor de Astorga). É deliberadamente mais simples que a análise de Astorga: sem consenso de modelos, sem ensemble e sem anel regional, portanto mais sujeita a falso alarme; serve para orientar onde olhar e onde os relatos importam. Horários exibidos no fuso do aparelho (o MS está uma hora atrás de Brasília).
 
+**Ambiente favorável sem disparo (cinza, desde 02/12/2026):** quadrado em nível 0 cujo WMAXSHEAR do bloco chega a 800 (limiar de Alerta) sem gatilho no ponto. Não cria nível novo nem muda limiar; só mostra o ambiente que o nível 0 escondia (WMAXSHEAR ≥ 1000 sem gatilho já é nível 1). Com corte em 500, 102 dos 155 quadrados em nível 0 ficaram cinza na grade de 02/12 15h (ruído); com 800, 25.
+
+**Setas:** cada quadrado com potencial mostra o vetor de Corfidi em torno do pico do bloco; a cidade buscada recebe a seta calculada com os 4 modelos (consulta feita pelo navegador), tracejada quando o potencial da região é baixo.
+
 **Avisos do INMET:** passaram a incluir o MS e aparecem no mapa só como contorno tracejado, com link para o aviso oficial.
 
 ## 6. Limites conhecidos

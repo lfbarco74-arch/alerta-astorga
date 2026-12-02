@@ -136,7 +136,7 @@ def rodar(forcar: bool = False) -> dict | None:
                     "fim": (inicio + timedelta(hours=(b + 1) * hb)).isoformat(timespec="minutes")}
                    for b in range(blocos)],
         "campos": ["lat", "lon", "niveis_por_bloco", "wmaxshear_pico", "hora_pico_desde_inicio", "linha_vem_de_graus_por_bloco", "wmaxshear_por_bloco"],
-        "ambiente_sem_disparo_min": LIM["wmaxshear_atencao"],
+        "ambiente_sem_disparo_min": LIM["wmaxshear_alerta"],  # 500 pintava ~60% da área; 800 separa melhor
         "pontos": saida,
         "falhas": falhas,
         "nota": "Potencial do ambiente (um modelo, gatilho local). Não é alerta: avisos oficiais são da Defesa Civil e do INMET.",
