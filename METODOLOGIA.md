@@ -153,7 +153,9 @@ Continua o limite de 4 envios por minuto por IP. O status de cada relato é reca
 
 **Setas:** cada quadrado com potencial mostra o vetor de Corfidi em torno do pico do bloco; a cidade buscada recebe a seta calculada com os 4 modelos (consulta feita pelo navegador), tracejada quando o potencial da região é baixo.
 
-**Avisos do INMET:** passaram a incluir o MS e aparecem no mapa só como contorno tracejado, com link para o aviso oficial.
+**Avisos do INMET:** passaram a incluir o MS. Como as áreas costumam cobrir vários estados (em 02/12, a maioria ia do Sul à Amazônia), ficam listados sob o mapa, com link para o aviso oficial; as áreas só aparecem no mapa a pedido. A cidade buscada mostra se está dentro de algum aviso em vigor. Quando o aviso oficial e o potencial do mapa divergem, vale o aviso oficial.
+
+**Endereço:** https://relatodotempo.com.br (no ar desde 02/12/2026, ~17h40; DNS no Registro.br apontando para o Netlify). O endereço antigo alerta-tempo-astorga.netlify.app continua respondendo.
 
 ## 6. Limites conhecidos
 - Sem observações em tempo real (estações, raios, radar quantitativo) no motor. O radar aparece só no painel.
