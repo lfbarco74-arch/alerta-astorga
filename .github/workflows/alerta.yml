@@ -92,7 +92,11 @@ jobs:
       - name: Grade de potencial PR/MS (mapa do portal; refeita a cada ~3 h)
         if: steps.guarda.outputs.pular != 'true'
         continue-on-error: true
-        run: python -m motor.grade
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          # mudança de código refaz a grade na hora; nas rodadas agendadas, só quando venceu (~3 h)
+          if [ "$EVENTO" = "push" ]; then python -m motor.grade --forcar; else python -m motor.grade; fi
 
       - name: Publicar dados no branch dados
         if: steps.guarda.outputs.pular != 'true'

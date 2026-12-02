@@ -57,6 +57,10 @@
   .avisos ul{margin:8px 0 0;padding-left:0;list-style:none}
   .avisos li{padding:4px 0;border-top:1px solid var(--line)}
   .sev{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+  .fontes{margin-top:10px;font-size:.9rem}
+  .fontes .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .fontes .links a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;background:var(--bg)}
+  .seta-grade{font-size:18px;line-height:18px;text-align:center;color:#1d1b18;text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none}
   details.sobre{margin-top:14px}
   details.sobre summary{cursor:pointer;font-weight:600}
   details.sobre p{margin:8px 0;color:var(--muted);font-size:.9rem}
@@ -117,12 +121,13 @@
         role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-label="Buscar cidade do Paraná ou do Mato Grosso do Sul">
       <ul id="busca-lista" role="listbox" hidden></ul>
     </div>
-    <label class="alterna"><input type="checkbox" id="ver-radar"> Radar</label>
+    <label class="alterna"><input type="checkbox" id="ver-radar" checked> Radar</label>
   </div>
   <div class="barra">
     <span class="small muted">Potencial de tempestade:</span>
     <div class="seg" id="blocos" role="group" aria-label="Período da previsão"></div>
   </div>
+  <p class="small" id="estado-grade" style="margin:-2px 2px 8px" hidden></p>
 
   <div id="mapa" role="region" aria-label="Mapa de relatos e potencial de tempestade"></div>
   <div class="legenda">
@@ -132,6 +137,7 @@
     <span><span class="b" style="background:#fff"></span>relato confirmado por 3+ pessoas</span>
     <span><span class="b nc" style="background:#fff"></span>ainda não confirmado</span>
     <span><span class="b ds" style="background:#fff"></span>destoa da região</span>
+    <span>➜ para onde a linha de tempestades tende a seguir</span>
   </div>
   <p class="small muted" id="info-grade" style="margin:6px 2px 0"></p>
   <div class="card avisos" id="avisos" hidden>
@@ -141,9 +147,22 @@
     <ul id="av-lista"></ul>
   </div>
 
+  <div class="card fontes">
+    <b>Outras fontes</b>
+    <span class="small muted"> · abrem no site de cada uma</span>
+    <div class="links">
+      <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">Avisos do INMET</a>
+      <a href="https://www.simepar.br/" target="_blank" rel="noopener">Simepar</a>
+      <a href="https://www.defesacivil.pr.gov.br/" target="_blank" rel="noopener">Defesa Civil PR</a>
+      <a href="https://prevots.org/" target="_blank" rel="noopener">PREVOTS (tempo severo)</a>
+      <a id="link-windy" href="https://www.windy.com/?-23.2,-51.7,7" target="_blank" rel="noopener">Ver este mapa no Windy</a>
+    </div>
+  </div>
+
   <details class="sobre">
     <summary>Como funciona</summary>
     <p><b>Relatos:</b> qualquer pessoa marca o que está vendo (vento, chuva, granizo, estragos). O relato usa a localização do aparelho, arredondada para cerca de 1 km, e some do mapa depois de 24 h. Quando 3 ou mais aparelhos diferentes relatam a até 5 km e com até 1 h de diferença, a região aparece como <i>confirmada</i>. Relato de fenômeno forte sem ninguém por perto para confirmar aparece como <i>não confirmado</i>. Envios repetidos do mesmo aparelho em poucos minutos contam como correção (vale o último).</p>
+    <p><b>Setas:</b> nos quadrados com potencial, indicam para onde uma linha de tempestades tende a seguir (vetor de Corfidi, que combina o vento de 1,5 a 9 km de altura com a frente de ar frio que a própria linha empurra). Nuvens isoladas podem andar em outra direção. Se um temporal chegou aí, conte de onde ele veio no relato: é assim que esse cálculo é conferido.</p>
     <p><b>Potencial de tempestade:</b> os quadrados coloridos mostram onde o ambiente previsto (energia para nuvens de tempestade, vento em altitude e chuva prevista no próprio local) favorece temporais em cada período. Vem de um modelo numérico global (ECMWF, via Open-Meteo), recalculado a cada 3 horas. É potencial, não certeza: tempestades de verão nascem e morrem em poucos quilômetros, e o modelo não enxerga isso. A <a href="painel.html">análise detalhada</a> compara quatro modelos para qualquer cidade.</p>
     <p><b>Avisos oficiais</b> são do INMET e da Defesa Civil. Os avisos do INMET em vigor para o PR ou o MS aparecem listados abaixo do mapa; as áreas deles costumam cobrir vários estados, por isso só aparecem no mapa se você pedir. Quando o aviso oficial e o potencial do mapa divergirem, vale o aviso oficial.</p>
   </details>
@@ -300,28 +319,48 @@ try{
 /* ---------------- grade de potencial ---------------- */
 let GRADE = null, BLOCO = "max";
 const hhLocal = iso => new Date(iso).toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}).replace(":00", "h");
+const diaLocal = iso => new Date(iso).toLocaleDateString("pt-BR", {weekday: "short"}).replace(".", "");
+const ROSA = ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"];
+const rosa = g => ROSA[Math.round(((g % 360) + 360) % 360 / 45) % 8];
 function desenharBlocos(){
   const el = $("blocos");
   if (!GRADE){ el.innerHTML = '<button type="button" disabled>indisponível</button>'; return; }
-  const bs = [["max", "Próximas 24 h"]].concat(GRADE.blocos.map((b, i) => [String(i), `${hhLocal(b.ini)}–${hhLocal(b.fim)}`]));
+  const bs = [["max", "Próximas 24 h"]].concat(GRADE.blocos.map((b, i) => [String(i), `${diaLocal(b.ini)} ${hhLocal(b.ini)}–${hhLocal(b.fim)}`]));
   el.innerHTML = bs.map(([k, t]) => `<button type="button" data-b="${k}" class="${k === BLOCO ? "on" : ""}">${t}</button>`).join("");
   el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { BLOCO = b.dataset.b; desenharBlocos(); desenharGrade(); }));
 }
 function desenharGrade(){
   camGrade.clearLayers();
-  if (!GRADE) return;
+  const est = $("estado-grade");
+  if (!GRADE){ est.hidden = true; return; }
   const h = GRADE.passo_graus / 2;
-  for (const [lat, lon, niveis, ws, ip] of GRADE.pontos){
-    const n = BLOCO === "max" ? Math.max(...niveis) : niveis[+BLOCO];
+  const cont = [0, 0, 0, 0];
+  for (const [lat, lon, niveis, ws, ip, dirs] of GRADE.pontos){
+    const b = BLOCO === "max" ? niveis.indexOf(Math.max(...niveis)) : +BLOCO;
+    const n = niveis[b];
+    cont[n]++;
     if (!n) continue;
+    const dir = dirs ? dirs[b] : null;
+    if (dir != null){
+      const destino = (dir + 180) % 360;
+      L.marker([lat, lon], {interactive: false, keyboard: false, pane: "rotulos",
+        icon: L.divIcon({className: "seta-grade", iconSize: [18, 18], html: `<div style="transform:rotate(${destino - 90}deg)">➜</div>`})}).addTo(camGrade);
+    }
     const r = L.rectangle([[lat - h, lon - h], [lat + h, lon + h]],
       {pane: "grade", stroke: false, fillColor: COR[n], fillOpacity: 0.12 + 0.1 * n, interactive: true});
     const pico = ip != null ? new Date(Date.parse(GRADE.inicio_utc) + ip * 3600e3) : null;
     r.bindPopup(`<div class="pop"><b>${NOMES[n]} de tempestade</b>${BLOCO === "max" ? "nas próximas 24 h" : "neste período"}` +
-      (pico ? `<br>ambiente mais favorável por volta das ${hhLocal(pico.toISOString())}` : "") +
+      (pico ? `<br>ambiente mais favorável por volta das ${hhLocal(pico.toISOString())} (${diaLocal(pico.toISOString())})` : "") +
+      (dir != null ? `<br>linha de tempestades tende a chegar pelo ${rosa(dir)}` : "") +
       `<br><span class="small muted">Previsão de um modelo (${esc(GRADE.modelo)}), quadrado de ~55 km. Não é alerta.</span></div>`);
     camGrade.addLayer(r);
   }
+  const quando = BLOCO === "max" ? "nas próximas 24 h" : "neste período";
+  const algum = cont[1] + cont[2] + cont[3];
+  est.hidden = false;
+  est.innerHTML = algum
+    ? `Potencial ${quando}: ${[[3, "muito alto"], [2, "alto"], [1, "moderado"]].filter(([k]) => cont[k]).map(([k, t]) => `<b>${cont[k]}</b> ${t}`).join(" · ")} (quadrados de ~55 km).`
+    : `Nenhum ponto do PR ou do MS passa de potencial baixo ${quando}, segundo o modelo. Avisos oficiais, se houver, estão listados abaixo do mapa.`;
 }
 async function carregarGrade(){
   try{
@@ -380,7 +419,7 @@ async function carregarAvisos(){
 $("ver-avisos").addEventListener("change", e => { if (e.target.checked) camAvisos.addTo(M); else M.removeLayer(camAvisos); });
 
 /* ---------------- radar ---------------- */
-$("ver-radar").addEventListener("change", async e => {
+async function ligarRadar(e){
   if (!e.target.checked){ if (camRadar) M.removeLayer(camRadar); return; }
   try{
     const j = await fetch("https://api.rainviewer.com/public/weather-maps.json").then(r => r.json());
@@ -389,8 +428,12 @@ $("ver-radar").addEventListener("change", async e => {
     if (camRadar) M.removeLayer(camRadar);
     camRadar = L.tileLayer(`${j.host}${fr[fr.length - 1].path}/256/{z}/{x}/{y}/2/1_1.png`,
       {opacity: .65, maxNativeZoom: 7, maxZoom: 16, attribution: "Radar: RainViewer"}).addTo(M);
-  }catch(err){ e.target.checked = false; alert("Radar indisponível agora."); }
-});
+  }catch(err){ e.target.checked = false; $("info-grade").textContent += " Radar indisponível agora."; }
+}
+$("ver-radar").addEventListener("change", ligarRadar);
+// link do Windy acompanha o mapa
+function atualizarWindy(){ const c = M.getCenter(); $("link-windy").href = `https://www.windy.com/?${c.lat.toFixed(2)},${c.lng.toFixed(2)},${Math.min(11, Math.max(5, M.getZoom()))}`; }
+M.on("moveend", atualizarWindy);
 
 /* ---------------- relatos ---------------- */
 let RELATOS = [];
@@ -609,7 +652,9 @@ $("compartilhar").addEventListener("click", async () => {
   }catch(e){}
 });
 
-carregarGrade(); carregarAvisos(); carregarRelatos(); municipios();
+carregarGrade(); carregarAvisos(); carregarRelatos(); municipios(); atualizarWindy();
+ligarRadar({target: $("ver-radar")});
+setInterval(() => { if ($("ver-radar").checked) ligarRadar({target: $("ver-radar")}); }, 10 * 60e3);
 setInterval(carregarRelatos, 3 * 60e3);
 setInterval(() => { carregarGrade(); carregarAvisos(); }, 30 * 60e3);
 </script>
