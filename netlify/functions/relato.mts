@@ -8,7 +8,7 @@ const CEU = ["limpo", "parcial", "nublado", "neblina"];
 const MAXIMO = { vento: 4, chuva: 5, granizo: 3, raios: 2 }; // vento: calmo..vendaval; chuva: sem..muito forte; granizo: não..grande; raios: não..perto
 const EFEITOS = ["esfriou", "alagamento", "galhos", "estragos", "sem_energia"];
 const RUMOS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-const PR = { latMin: -27.0, latMax: -22.2, lonMin: -55.0, lonMax: -47.7 }; // Paraná com folga
+const AREA = { latMin: -27.0, latMax: -17.0, lonMin: -58.5, lonMax: -47.7 }; // Paraná e Mato Grosso do Sul, com folga
 const ATRASOS = [0, 30, 60, 120]; // "agora", "há 30 min", "há 1 h", "há 2 h"
 
 const erro = (msg: string, status = 400) => Response.json({ ok: false, erro: msg }, { status });
@@ -23,8 +23,9 @@ export default async (req: Request, _context: Context) => {
   if (b && typeof b.site === "string" && b.site.length > 0) return Response.json({ ok: true }); // armadilha para robôs
 
   const lat = Number(b?.lat), lon = Number(b?.lon);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < PR.latMin || lat > PR.latMax || lon < PR.lonMin || lon > PR.lonMax) {
-    return erro("localização fora do Paraná");
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < AREA.latMin || lat > AREA.latMax || lon < AREA.lonMin || lon > AREA.lonMax ||
+      (lat > -22.5 && lon > -50.8)) { // ao norte do Paraná só o MS (tira o interior de SP)
+    return erro("por enquanto o portal recebe relatos do Paraná e do Mato Grosso do Sul");
   }
   const escala = (nome: keyof typeof MAXIMO) => {
     const v = b?.[nome];
@@ -36,6 +37,9 @@ export default async (req: Request, _context: Context) => {
   const vento = escala("vento"), chuva = escala("chuva"), granizo = escala("granizo"), raios = escala("raios");
   const efeitos: string[] = Array.isArray(b?.efeitos) ? [...new Set(b.efeitos.map(String).filter((e: string) => EFEITOS.includes(e)))] as string[] : [];
   const de_onde = RUMOS.includes(String(b?.de_onde)) ? String(b.de_onde) : null;
+  // há quanto tempo chove sem parar: 0 = menos de 30 min, 1 = cerca de 1 h, 2 = de 1 a 2 h, 3 = mais de 2 h (só com chuva)
+  const dur = Number(b?.chuva_dur);
+  const chuva_dur = chuva && chuva > 0 && Number.isInteger(dur) && dur >= 0 && dur <= 3 ? dur : null;
   if ([ceu, vento, chuva, granizo, raios].every(x => x === null) && !efeitos.length) return erro("marque pelo menos um item");
 
   const atraso = ATRASOS.includes(Number(b?.minutos_atras)) ? Number(b.minutos_atras) : 0;
@@ -56,7 +60,7 @@ export default async (req: Request, _context: Context) => {
     lat: Math.round(lat * 100) / 100,
     lon: Math.round(lon * 100) / 100,
     v: 2,
-    ceu, vento, chuva, granizo, raios, efeitos, de_onde,
+    ceu, vento, chuva, chuva_dur, granizo, raios, efeitos, de_onde,
     origem,
     precisao_m: Math.round(precisao_m),
     aparelho,
