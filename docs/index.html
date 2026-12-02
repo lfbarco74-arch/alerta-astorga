@@ -52,6 +52,11 @@
   .q{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;opacity:.75}
   .b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #333}
   .b.nc{border-style:dashed;opacity:.6} .b.ds{opacity:.35}
+  .avisos{margin-top:10px;font-size:.9rem}
+  .av-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .avisos ul{margin:8px 0 0;padding-left:0;list-style:none}
+  .avisos li{padding:4px 0;border-top:1px solid var(--line)}
+  .sev{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
   details.sobre{margin-top:14px}
   details.sobre summary{cursor:pointer;font-weight:600}
   details.sobre p{margin:8px 0;color:var(--muted);font-size:.9rem}
@@ -127,15 +132,20 @@
     <span><span class="b" style="background:#fff"></span>relato confirmado por 3+ pessoas</span>
     <span><span class="b nc" style="background:#fff"></span>ainda não confirmado</span>
     <span><span class="b ds" style="background:#fff"></span>destoa da região</span>
-    <span id="leg-inmet" hidden>- - - aviso oficial do INMET</span>
   </div>
   <p class="small muted" id="info-grade" style="margin:6px 2px 0"></p>
+  <div class="card avisos" id="avisos" hidden>
+    <div class="av-topo"><span id="av-resumo"></span>
+      <label class="alterna"><input type="checkbox" id="ver-avisos"> mostrar áreas no mapa</label></div>
+    <p class="small muted" id="av-local" style="margin:6px 0 0" hidden></p>
+    <ul id="av-lista"></ul>
+  </div>
 
   <details class="sobre">
     <summary>Como funciona</summary>
     <p><b>Relatos:</b> qualquer pessoa marca o que está vendo (vento, chuva, granizo, estragos). O relato usa a localização do aparelho, arredondada para cerca de 1 km, e some do mapa depois de 24 h. Quando 3 ou mais aparelhos diferentes relatam a até 5 km e com até 1 h de diferença, a região aparece como <i>confirmada</i>. Relato de fenômeno forte sem ninguém por perto para confirmar aparece como <i>não confirmado</i>. Envios repetidos do mesmo aparelho em poucos minutos contam como correção (vale o último).</p>
     <p><b>Potencial de tempestade:</b> os quadrados coloridos mostram onde o ambiente previsto (energia para nuvens de tempestade, vento em altitude e chuva prevista no próprio local) favorece temporais em cada período. Vem de um modelo numérico global (ECMWF, via Open-Meteo), recalculado a cada 3 horas. É potencial, não certeza: tempestades de verão nascem e morrem em poucos quilômetros, e o modelo não enxerga isso. A <a href="painel.html">análise detalhada</a> compara quatro modelos para qualquer cidade.</p>
-    <p><b>Avisos oficiais</b> são do INMET e da Defesa Civil e aparecem no mapa com contorno tracejado quando houver. Siga sempre as orientações oficiais.</p>
+    <p><b>Avisos oficiais</b> são do INMET e da Defesa Civil. Os avisos do INMET em vigor para o PR ou o MS aparecem listados abaixo do mapa; as áreas deles costumam cobrir vários estados, por isso só aparecem no mapa se você pedir. Quando o aviso oficial e o potencial do mapa divergirem, vale o aviso oficial.</p>
   </details>
 
   <div class="rodape">
@@ -279,7 +289,7 @@ M.createPane("grade"); M.getPane("grade").style.zIndex = 350;
 M.createPane("rotulos"); M.getPane("rotulos").style.zIndex = 450; M.getPane("rotulos").style.pointerEvents = "none";
 L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${escuro ? "Dark_Gray_Reference" : "Light_Gray_Reference"}/MapServer/tile/{z}/{y}/{x}`,
   {maxZoom: 16, pane: "rotulos"}).addTo(M);
-const camGrade = L.layerGroup().addTo(M), camAvisos = L.layerGroup().addTo(M), camRelatos = L.layerGroup().addTo(M);
+const camGrade = L.layerGroup().addTo(M), camAvisos = L.layerGroup(), camRelatos = L.layerGroup().addTo(M);
 let camRadar = null;
 
 try{
@@ -325,26 +335,49 @@ async function carregarGrade(){
   desenharBlocos(); desenharGrade();
 }
 
-/* ---------------- avisos oficiais do INMET (só contorno) ---------------- */
-async function carregarAvisos(){
+/* ---------------- avisos oficiais do INMET ---------------- */
+// As áreas do INMET costumam cobrir vários estados: listadas sob o mapa, desenhadas só a pedido.
+let AVISOS = [];
+const SEV = {Moderate: ["#d9a400", "amarelo (perigo potencial)"], Severe: ["#e06a12", "laranja (perigo)"], Extreme: ["#c62828", "vermelho (grande perigo)"]};
+function dentro(lat, lon, pol){  // pol = [[lat, lon], ...]
+  let ok = false;
+  for (let i = 0, j = pol.length - 1; i < pol.length; j = i++){
+    const [yi, xi] = pol[i], [yj, xj] = pol[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) ok = !ok;
+  }
+  return ok;
+}
+function avisosNoLocal(lat, lon, nome){
+  const el = $("av-local");
+  if (!AVISOS.length){ el.hidden = true; return; }
+  const n = AVISOS.filter(a => (a.poligonos || []).some(p => dentro(lat, lon, p)));
+  el.hidden = false;
+  el.innerHTML = n.length ? `<b>${esc(nome)}</b> está dentro de ${n.length} aviso${n.length > 1 ? "s" : ""} do INMET em vigor.` : `<b>${esc(nome)}</b> não está dentro de nenhum aviso do INMET em vigor.`;
+}
+function desenharAvisos(){
   camAvisos.clearLayers();
+  for (const a of AVISOS) for (const pol of a.poligonos || [])
+    L.polygon(pol, {color: (SEV[a.severidade] || ["#888"])[0], weight: 1.5, fillOpacity: .06})
+      .bindPopup(`<div class="pop"><b>Aviso oficial do INMET</b>${esc(a.evento || a.titulo)}, ${esc((SEV[a.severidade] || ["", a.severidade])[1])}<br><a href="${esc(a.link)}" target="_blank" rel="noopener">ver o aviso</a></div>`)
+      .addTo(camAvisos);
+}
+async function carregarAvisos(){
   try{
     const s = await (await fetch(DADOS + "status.json?t=" + Math.floor(Date.now() / 300e3), {cache: "no-store"})).json();
-    const cor = {Moderate: "#d9a400", Severe: "#e06a12", Extreme: "#c62828"};
     const agora = Date.now();
-    let n = 0;
-    for (const a of s.avisos_estado || []){
-      if (a.fim && Date.parse(a.fim) < agora) continue;
-      for (const pol of a.poligonos || []){
-        L.polygon(pol, {color: cor[a.severidade] || "#888", weight: 2, dashArray: "6 5", fill: false})
-          .bindPopup(`<div class="pop"><b>Aviso oficial do INMET</b>${esc(a.evento || a.titulo)}<br>até ${esc(new Date(a.fim).toLocaleString("pt-BR", {weekday: "short", hour: "2-digit", minute: "2-digit"}))}<br><a href="${esc(a.link)}" target="_blank" rel="noopener">ver o aviso</a></div>`)
-          .addTo(camAvisos);
-        n++;
-      }
-    }
-    $("leg-inmet").hidden = !n;
-  }catch(e){}
+    AVISOS = (s.avisos_estado || []).filter(a => !a.fim || Date.parse(a.fim) >= agora)
+      .sort((a, b) => ["Extreme", "Severe", "Moderate"].indexOf(a.severidade) - ["Extreme", "Severe", "Moderate"].indexOf(b.severidade));
+  }catch(e){ AVISOS = []; }
+  $("avisos").hidden = !AVISOS.length;
+  if (!AVISOS.length) return;
+  const fortes = AVISOS.filter(a => a.severidade !== "Moderate").length;
+  $("av-resumo").innerHTML = `<b>${AVISOS.length} aviso${AVISOS.length > 1 ? "s" : ""} oficial${AVISOS.length > 1 ? "is" : ""} do INMET</b> em vigor que incluem o PR ou o MS` + (fortes ? ` (${fortes} laranja ou vermelho)` : "");
+  const quando = iso => new Date(iso).toLocaleString("pt-BR", {weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit"});
+  $("av-lista").innerHTML = AVISOS.map(a => `<li><span class="sev" style="background:${(SEV[a.severidade] || ["#888"])[0]}"></span>${esc(a.evento || a.titulo)}, ${esc((SEV[a.severidade] || ["", a.severidade])[1])}, até ${esc(quando(a.fim))} · <a href="${esc(a.link)}" target="_blank" rel="noopener">ver</a></li>`).join("");
+  desenharAvisos();
+  try{ const u = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null"); if (u && u.nome) avisosNoLocal(u.lat, u.lon, u.nome); }catch(e){}
 }
+$("ver-avisos").addEventListener("change", e => { if (e.target.checked) camAvisos.addTo(M); else M.removeLayer(camAvisos); });
 
 /* ---------------- radar ---------------- */
 $("ver-radar").addEventListener("change", async e => {
@@ -457,6 +490,7 @@ function lista(){
 function escolher(m){
   $("busca").value = m.nome; $("busca-lista").hidden = true;
   M.setView([m.lat, m.lon], 10);
+  avisosNoLocal(m.lat, m.lon, m.nome);
   try{ localStorage.setItem(CHAVE_LOCAL, JSON.stringify({lat: m.lat, lon: m.lon, nome: m.nome})); }catch(e){}
 }
 $("busca").addEventListener("input", async e => { await municipios(); buscaRes = filtrar(e.target.value); buscaAtivo = buscaRes.length ? 0 : -1; lista(); });
