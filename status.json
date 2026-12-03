@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-03T16:37-03:00",
+ "gerado_em": "2026-12-03T17:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
@@ -20,7 +20,7 @@
     "cape": 440,
     "cisalhamento_ms": 11.1,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 5020
+    "isoterma0_min_m": 5200
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -66,13 +66,13 @@
     "id": "56583"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-03T16:00",
-   "fim": "2026-12-03T21:00",
+   "inicio": "2026-12-03T17:00",
+   "fim": "2026-12-03T22:00",
    "hora_pico_local": "17:00",
    "hora_pico_iso": "2026-12-03T17:00",
    "direcao_celulas": "sul",
-   "direcao_celulas_graus": 184,
-   "direcao_linha_graus": 273,
+   "direcao_celulas_graus": 178,
+   "direcao_linha_graus": 274,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -97,7 +97,7 @@
     "cape": 440,
     "cisalhamento_ms": 11.1,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 5020
+    "isoterma0_min_m": 5200
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -143,13 +143,13 @@
     "id": "56583"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-03T16:00",
-   "fim": "2026-12-03T21:00",
+   "inicio": "2026-12-03T17:00",
+   "fim": "2026-12-03T22:00",
    "hora_pico_local": "17:00",
    "hora_pico_iso": "2026-12-03T17:00",
    "direcao_celulas": "sul",
-   "direcao_celulas_graus": 184,
-   "direcao_linha_graus": 273,
+   "direcao_celulas_graus": 178,
+   "direcao_linha_graus": 274,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -172,7 +172,7 @@
     "cape": 0,
     "cisalhamento_ms": 0.0,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 4470
+    "isoterma0_min_m": 4430
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -185,10 +185,10 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 360,
+     "wmaxshear": 391,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 39,
+     "hora_pico": 40,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -218,13 +218,13 @@
     "id": "56583"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-03T22:00",
-   "fim": "2026-12-04T15:00",
-   "hora_pico_local": "15:00",
-   "hora_pico_iso": "2026-12-04T15:00",
+   "inicio": "2026-12-03T23:00",
+   "fim": "2026-12-04T16:00",
+   "hora_pico_local": "16:00",
+   "hora_pico_iso": "2026-12-04T16:00",
    "direcao_celulas": "sudeste",
-   "direcao_celulas_graus": 118,
-   "direcao_linha_graus": 296,
+   "direcao_celulas_graus": 114,
+   "direcao_linha_graus": 299,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -265,7 +265,7 @@
      "nivel": 0,
      "wmaxshear": 403,
      "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": 41,
      "localidade_pico": "santazelia"
     },
@@ -296,13 +296,13 @@
     "id": "56587"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-04T16:00",
-   "fim": "2026-12-05T15:00",
+   "inicio": "2026-12-04T17:00",
+   "fim": "2026-12-05T16:00",
    "hora_pico_local": "17:00",
    "hora_pico_iso": "2026-12-04T17:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 354,
-   "direcao_linha_graus": 303,
+   "direcao_celulas_graus": 351,
+   "direcao_linha_graus": 304,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -421,11 +421,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-03T16:00",
-   "wmaxshear": 123,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-03T17:00",
    "wmaxshear": 303,
@@ -660,12 +655,17 @@
    "hora": "2026-12-05T15:00",
    "wmaxshear": 0,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-05T16:00",
+   "wmaxshear": 0,
+   "gatilho": true
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 273,
+ "direcao_graus": 274,
  "direcao_celulas": "sudeste",
- "direcao_celulas_graus": 138,
+ "direcao_celulas_graus": 132,
  "avisos_inmet": [
   {
    "id": "56583",
