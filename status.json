@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-03T18:07-03:00",
+ "gerado_em": "2026-12-03T18:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 170,
+  "wmaxshear_24h": 307,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,11 +16,11 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 170,
-    "cape": 385,
-    "cisalhamento_ms": 4.3,
+    "wmaxshear": 307,
+    "cape": 550,
+    "cisalhamento_ms": 9.6,
     "precip_max_mm_h": 0.2,
-    "isoterma0_min_m": 4820
+    "isoterma0_min_m": 4790
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -49,11 +49,11 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 0,
+     "wmaxshear": 274,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": null,
-     "localidade_pico": "sede"
+     "hora_pico": 18,
+     "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
@@ -71,8 +71,8 @@
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-03T18:00",
    "direcao_celulas": "sul",
-   "direcao_celulas_graus": 174,
-   "direcao_linha_graus": 271,
+   "direcao_celulas_graus": 177,
+   "direcao_linha_graus": 273,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -93,11 +93,11 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 170,
-    "cape": 385,
-    "cisalhamento_ms": 4.3,
+    "wmaxshear": 307,
+    "cape": 550,
+    "cisalhamento_ms": 9.6,
     "precip_max_mm_h": 0.2,
-    "isoterma0_min_m": 4820
+    "isoterma0_min_m": 4790
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -126,11 +126,11 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 0,
+     "wmaxshear": 274,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": null,
-     "localidade_pico": "sede"
+     "hora_pico": 18,
+     "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
@@ -148,8 +148,8 @@
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-03T18:00",
    "direcao_celulas": "sul",
-   "direcao_celulas_graus": 174,
-   "direcao_linha_graus": 271,
+   "direcao_celulas_graus": 177,
+   "direcao_linha_graus": 273,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -223,7 +223,7 @@
    "hora_pico_local": "17:00",
    "hora_pico_iso": "2026-12-04T17:00",
    "direcao_celulas": "leste",
-   "direcao_celulas_graus": 97,
+   "direcao_celulas_graus": 89,
    "direcao_linha_graus": 301,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -302,8 +302,8 @@
    "hora_pico_local": "14:00",
    "hora_pico_iso": "2026-12-05T14:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 348,
-   "direcao_linha_graus": 287,
+   "direcao_celulas_graus": 349,
+   "direcao_linha_graus": 285,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -319,7 +319,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 170,
+   "wmaxshear": 297,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -329,7 +329,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 170,
+   "wmaxshear": 297,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -349,7 +349,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 170,
+   "wmaxshear": 307,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -393,7 +393,7 @@
    "rumo": 180.0,
    "lat": -23.773,
    "lon": -51.6656,
-   "a_montante": true,
+   "a_montante": false,
    "tempestade_simulada": false
   },
   {
@@ -424,7 +424,7 @@
  "serie_horaria": [
   {
    "hora": "2026-12-03T18:00",
-   "wmaxshear": 170,
+   "wmaxshear": 307,
    "gatilho": false
   },
   {
@@ -664,9 +664,9 @@
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 271,
+ "direcao_graus": 273,
  "direcao_celulas": "sudeste",
- "direcao_celulas_graus": 122,
+ "direcao_celulas_graus": 120,
  "avisos_inmet": [
   {
    "id": "56583",
