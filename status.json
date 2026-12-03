@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-03T14:07-03:00",
+ "gerado_em": "2026-12-03T14:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 344,
+  "wmaxshear_24h": 375,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,9 +16,9 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 344,
+    "wmaxshear": 375,
     "cape": 570,
-    "cisalhamento_ms": 10.2,
+    "cisalhamento_ms": 10.7,
     "precip_max_mm_h": 0.2,
     "isoterma0_min_m": 5020
    },
@@ -41,11 +41,11 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 353,
+     "wmaxshear": 414,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 14,
-     "localidade_pico": "sede"
+     "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -93,9 +93,9 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 344,
+    "wmaxshear": 375,
     "cape": 570,
-    "cisalhamento_ms": 10.2,
+    "cisalhamento_ms": 10.7,
     "precip_max_mm_h": 0.2,
     "isoterma0_min_m": 5020
    },
@@ -118,11 +118,11 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 353,
+     "wmaxshear": 414,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 14,
-     "localidade_pico": "sede"
+     "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -243,13 +243,13 @@
     "raios"
    ],
    "perigos_nivel": {
-    "raios": "possível"
+    "raios": "provável"
    },
    "ingredientes": {
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 5.7,
+    "precip_max_mm_h": 7.7,
     "isoterma0_min_m": 4200
    },
    "por_modelo": {
@@ -272,7 +272,7 @@
     "gfs_seamless": {
      "nivel": 0,
      "wmaxshear": 0,
-     "gatilho_local": false,
+     "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
@@ -327,7 +327,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 342,
+   "wmaxshear": 375,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -347,7 +347,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 329,
+   "wmaxshear": 357,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -422,7 +422,7 @@
  "serie_horaria": [
   {
    "hora": "2026-12-03T14:00",
-   "wmaxshear": 176,
+   "wmaxshear": 207,
    "gatilho": false
   },
   {
