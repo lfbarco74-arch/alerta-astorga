@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-03T03:07-03:00",
+ "gerado_em": "2026-12-03T03:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 223,
+  "wmaxshear_24h": 111,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,13 +16,21 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 223,
-    "cape": 250,
-    "cisalhamento_ms": 9.8,
+    "wmaxshear": 111,
+    "cape": 125,
+    "cisalhamento_ms": 4.9,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 4990
    },
    "por_modelo": {
+    "ecmwf_ifs025": {
+     "nivel": 0,
+     "wmaxshear": 0,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": null,
+     "localidade_pico": "sede"
+    },
     "gem_seamless": {
      "nivel": 0,
      "wmaxshear": 357,
@@ -63,7 +71,7 @@
    "hora_pico_local": "08:00",
    "hora_pico_iso": "2026-12-03T08:00",
    "direcao_celulas": "sudoeste",
-   "direcao_celulas_graus": 236,
+   "direcao_celulas_graus": 232,
    "direcao_linha_graus": 256,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -85,13 +93,21 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 223,
-    "cape": 250,
-    "cisalhamento_ms": 9.8,
+    "wmaxshear": 111,
+    "cape": 125,
+    "cisalhamento_ms": 4.9,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 4990
    },
    "por_modelo": {
+    "ecmwf_ifs025": {
+     "nivel": 0,
+     "wmaxshear": 0,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": null,
+     "localidade_pico": "sede"
+    },
     "gem_seamless": {
      "nivel": 0,
      "wmaxshear": 357,
@@ -132,7 +148,7 @@
    "hora_pico_local": "08:00",
    "hora_pico_iso": "2026-12-03T08:00",
    "direcao_celulas": "sudoeste",
-   "direcao_celulas_graus": 236,
+   "direcao_celulas_graus": 232,
    "direcao_linha_graus": 256,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -152,13 +168,21 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 405,
-    "cape": 760,
-    "cisalhamento_ms": 11.5,
+    "wmaxshear": 365,
+    "cape": 705,
+    "cisalhamento_ms": 10.9,
     "precip_max_mm_h": 0.3,
     "isoterma0_min_m": 4810
    },
    "por_modelo": {
+    "ecmwf_ifs025": {
+     "nivel": 0,
+     "wmaxshear": 325,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 18,
+     "localidade_pico": "sede"
+    },
     "gem_seamless": {
      "nivel": 0,
      "wmaxshear": 726,
@@ -196,11 +220,11 @@
    "rotulo": "De 6 a 24 horas",
    "inicio": "2026-12-03T09:00",
    "fim": "2026-12-04T02:00",
-   "hora_pico_local": "15:00",
-   "hora_pico_iso": "2026-12-03T15:00",
-   "direcao_celulas": "sudoeste",
-   "direcao_celulas_graus": 208,
-   "direcao_linha_graus": 273,
+   "hora_pico_local": "16:00",
+   "hora_pico_iso": "2026-12-03T16:00",
+   "direcao_celulas": "sul",
+   "direcao_celulas_graus": 200,
+   "direcao_linha_graus": 275,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -218,13 +242,21 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 359,
+    "wmaxshear": 293,
     "cape": 250,
-    "cisalhamento_ms": 11.7,
+    "cisalhamento_ms": 10.9,
     "precip_max_mm_h": 0.9,
     "isoterma0_min_m": 4260
    },
    "por_modelo": {
+    "ecmwf_ifs025": {
+     "nivel": 0,
+     "wmaxshear": 227,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 38,
+     "localidade_pico": "sede"
+    },
     "gem_seamless": {
      "nivel": 0,
      "wmaxshear": 420,
@@ -262,17 +294,16 @@
    "rotulo": "Amanhã (24-48 h)",
    "inicio": "2026-12-04T03:00",
    "fim": "2026-12-05T02:00",
-   "hora_pico_local": "15:00",
-   "hora_pico_iso": "2026-12-04T15:00",
+   "hora_pico_local": "14:00",
+   "hora_pico_iso": "2026-12-04T14:00",
    "direcao_celulas": "nordeste",
-   "direcao_celulas_graus": 33,
-   "direcao_linha_graus": 297,
+   "direcao_celulas_graus": 24,
+   "direcao_linha_graus": 295,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
-    "anel045",
-    "anel090"
+    "anel045"
    ]
   }
  ],
@@ -282,7 +313,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 368,
+   "wmaxshear": 347,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -292,7 +323,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 405,
+   "wmaxshear": 365,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -302,7 +333,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 405,
+   "wmaxshear": 365,
    "perigos": [],
    "lat": -23.1711,
    "lon": -51.6311
@@ -312,7 +343,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 379,
+   "wmaxshear": 352,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -412,57 +443,57 @@
   },
   {
    "hora": "2026-12-03T08:00",
-   "wmaxshear": 223,
+   "wmaxshear": 111,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T09:00",
-   "wmaxshear": 234,
+   "wmaxshear": 222,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T10:00",
-   "wmaxshear": 267,
+   "wmaxshear": 244,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T11:00",
-   "wmaxshear": 231,
+   "wmaxshear": 229,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T12:00",
-   "wmaxshear": 230,
+   "wmaxshear": 227,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T13:00",
-   "wmaxshear": 275,
+   "wmaxshear": 239,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T14:00",
-   "wmaxshear": 387,
+   "wmaxshear": 344,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T15:00",
-   "wmaxshear": 325,
+   "wmaxshear": 293,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T16:00",
-   "wmaxshear": 281,
+   "wmaxshear": 256,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T17:00",
-   "wmaxshear": 260,
+   "wmaxshear": 275,
    "gatilho": false
   },
   {
    "hora": "2026-12-03T18:00",
-   "wmaxshear": 0,
+   "wmaxshear": 143,
    "gatilho": false
   },
   {
@@ -552,17 +583,17 @@
   },
   {
    "hora": "2026-12-04T12:00",
-   "wmaxshear": 0,
+   "wmaxshear": 69,
    "gatilho": false
   },
   {
    "hora": "2026-12-04T13:00",
-   "wmaxshear": 0,
+   "wmaxshear": 91,
    "gatilho": false
   },
   {
    "hora": "2026-12-04T14:00",
-   "wmaxshear": 357,
+   "wmaxshear": 292,
    "gatilho": false
   },
   {
@@ -629,7 +660,7 @@
  "direcao_chegada": "oeste",
  "direcao_graus": 256,
  "direcao_celulas": "sudoeste",
- "direcao_celulas_graus": 216,
+ "direcao_celulas_graus": 210,
  "avisos_inmet": [
   {
    "id": "56577",
@@ -3752,9 +3783,7 @@
   "pontos": 8,
   "abertura_graus": 60
  },
- "erros": [
-  "modelo ecmwf_ifs025: falha ao acessar https://api.open-meteo.com/v1/forecast?latitude=-23.2325%2C-23.1756%2C-23.1711%2C-23.2839%...: <urlopen error _ssl.c:994: The handshake operation timed out>"
- ],
+ "erros": [],
  "fontes": [
   "Open-Meteo (CC-BY 4.0): ECMWF IFS, GFS, ICON, GEM e ensemble ECMWF",
   "INMET — avisos meteorológicos (RSS/CAP)"
