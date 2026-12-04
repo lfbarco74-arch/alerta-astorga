@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-04T20:07-03:00",
+ "gerado_em": "2026-12-04T20:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
@@ -19,7 +19,7 @@
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 0.5,
+    "precip_max_mm_h": 0.4,
     "isoterma0_min_m": 4350
    },
    "por_modelo": {
@@ -96,7 +96,7 @@
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 0.5,
+    "precip_max_mm_h": 0.4,
     "isoterma0_min_m": 4350
    },
    "por_modelo": {
@@ -165,13 +165,17 @@
    "motivos": [
     "Aviso oficial do INMET: Perigo Potencial (amarelo)"
    ],
-   "perigos": [],
-   "perigos_nivel": {},
+   "perigos": [
+    "raios"
+   ],
+   "perigos_nivel": {
+    "raios": "possível"
+   },
    "ingredientes": {
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 4.4,
+    "precip_max_mm_h": 5.2,
     "isoterma0_min_m": 4410
    },
    "por_modelo": {
@@ -194,8 +198,8 @@
     "gfs_seamless": {
      "nivel": 0,
      "wmaxshear": 0,
-     "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_local": true,
+     "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
     },
@@ -247,13 +251,13 @@
    ],
    "perigos_nivel": {
     "raios": "provável",
-    "chuva intensa em pouco tempo": "possível"
+    "chuva intensa em pouco tempo": "provável"
    },
    "ingredientes": {
     "wmaxshear": 719,
     "cape": 790,
     "cisalhamento_ms": 17.5,
-    "precip_max_mm_h": 9.9,
+    "precip_max_mm_h": 17.9,
     "isoterma0_min_m": 4520
    },
    "por_modelo": {
@@ -275,11 +279,11 @@
     },
     "gfs_seamless": {
      "nivel": 1,
-     "wmaxshear": 746,
-     "gatilho_local": false,
+     "wmaxshear": 747,
+     "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": 65,
-     "localidade_pico": "tupinamba"
+     "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -364,7 +368,7 @@
    "lat": -22.692,
    "lon": -51.6656,
    "a_montante": true,
-   "tempestade_simulada": false
+   "tempestade_simulada": true
   },
   {
    "id": "anel045",
@@ -372,7 +376,7 @@
    "lat": -22.8503,
    "lon": -51.2497,
    "a_montante": false,
-   "tempestade_simulada": false
+   "tempestade_simulada": true
   },
   {
    "id": "anel090",
@@ -420,7 +424,7 @@
    "lat": -22.8503,
    "lon": -52.0815,
    "a_montante": true,
-   "tempestade_simulada": false
+   "tempestade_simulada": true
   }
  ],
  "serie_horaria": [
@@ -517,12 +521,12 @@
   {
    "hora": "2026-12-05T14:00",
    "wmaxshear": 0,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-05T15:00",
    "wmaxshear": 0,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-05T16:00",
@@ -646,7 +650,7 @@
   },
   {
    "hora": "2026-12-06T16:00",
-   "wmaxshear": 253,
+   "wmaxshear": 263,
    "gatilho": true
   },
   {
