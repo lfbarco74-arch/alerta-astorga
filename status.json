@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-04T08:07-03:00",
+ "gerado_em": "2026-12-04T08:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
@@ -193,11 +193,11 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 507,
+     "wmaxshear": 478,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 18,
-     "localidade_pico": "tupinamba"
+     "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -244,7 +244,7 @@
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "possível",
+    "raios": "provável",
     "chuva intensa em pouco tempo": "provável"
    },
    "ingredientes": {
@@ -274,8 +274,8 @@
     "gfs_seamless": {
      "nivel": 0,
      "wmaxshear": 0,
-     "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_local": true,
+     "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
     },
