@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-03T22:07-03:00",
+ "gerado_em": "2026-12-03T22:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
@@ -70,14 +70,15 @@
    "fim": "2026-12-04T03:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
-   "direcao_celulas": "sudeste",
-   "direcao_celulas_graus": 150,
+   "direcao_celulas": "sul",
+   "direcao_celulas_graus": 182,
    "direcao_linha_graus": 268,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel135",
-    "anel180"
+    "anel180",
+    "anel225"
    ]
   }
  },
@@ -146,14 +147,15 @@
    "fim": "2026-12-04T03:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
-   "direcao_celulas": "sudeste",
-   "direcao_celulas_graus": 150,
+   "direcao_celulas": "sul",
+   "direcao_celulas_graus": 182,
    "direcao_linha_graus": 268,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel135",
-    "anel180"
+    "anel180",
+    "anel225"
    ]
   },
   {
@@ -221,7 +223,7 @@
    "hora_pico_local": "17:00",
    "hora_pico_iso": "2026-12-04T17:00",
    "direcao_celulas": "nordeste",
-   "direcao_celulas_graus": 59,
+   "direcao_celulas_graus": 55,
    "direcao_linha_graus": 302,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -242,21 +244,21 @@
     "raios"
    ],
    "perigos_nivel": {
-    "raios": "provável"
+    "raios": "possível"
    },
    "ingredientes": {
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 9.7,
+    "precip_max_mm_h": 6.9,
     "isoterma0_min_m": 4320
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
      "wmaxshear": 0,
-     "gatilho_local": true,
-     "gatilho_regional": false,
+     "gatilho_local": false,
+     "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
     },
@@ -300,12 +302,13 @@
    "hora_pico_local": "14:00",
    "hora_pico_iso": "2026-12-05T14:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 334,
-   "direcao_linha_graus": 288,
+   "direcao_celulas_graus": 322,
+   "direcao_linha_graus": 287,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
+    "anel270",
     "anel315"
    ]
   }
@@ -382,7 +385,7 @@
    "rumo": 135.0,
    "lat": -23.6147,
    "lon": -51.2497,
-   "a_montante": false,
+   "a_montante": true,
    "tempestade_simulada": false
   },
   {
@@ -617,7 +620,7 @@
   {
    "hora": "2026-12-05T13:00",
    "wmaxshear": 0,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-05T14:00",
@@ -632,7 +635,7 @@
   {
    "hora": "2026-12-05T16:00",
    "wmaxshear": 0,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-05T17:00",
@@ -642,7 +645,7 @@
   {
    "hora": "2026-12-05T18:00",
    "wmaxshear": 0,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-05T19:00",
@@ -663,7 +666,7 @@
  "direcao_chegada": "oeste",
  "direcao_graus": 268,
  "direcao_celulas": "leste",
- "direcao_celulas_graus": 73,
+ "direcao_celulas_graus": 76,
  "avisos_inmet": [
   {
    "id": "56583",
