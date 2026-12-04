@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-04T16:37-03:00",
+ "gerado_em": "2026-12-04T17:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
@@ -20,7 +20,7 @@
     "cape": 345,
     "cisalhamento_ms": 11.7,
     "precip_max_mm_h": 0.5,
-    "isoterma0_min_m": 4370
+    "isoterma0_min_m": 4350
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -66,12 +66,12 @@
     "id": "56591"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-04T16:00",
-   "fim": "2026-12-04T21:00",
+   "inicio": "2026-12-04T17:00",
+   "fim": "2026-12-04T22:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-04T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 336,
+   "direcao_celulas_graus": 334,
    "direcao_linha_graus": 303,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -96,7 +96,7 @@
     "cape": 345,
     "cisalhamento_ms": 11.7,
     "precip_max_mm_h": 0.5,
-    "isoterma0_min_m": 4370
+    "isoterma0_min_m": 4350
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -142,12 +142,12 @@
     "id": "56591"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-04T16:00",
-   "fim": "2026-12-04T21:00",
+   "inicio": "2026-12-04T17:00",
+   "fim": "2026-12-04T22:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-04T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 336,
+   "direcao_celulas_graus": 334,
    "direcao_linha_graus": 303,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -170,7 +170,7 @@
     "cape": 0,
     "cisalhamento_ms": 0.0,
     "precip_max_mm_h": 4.4,
-    "isoterma0_min_m": 4350
+    "isoterma0_min_m": 4410
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -216,13 +216,13 @@
     "id": "56591"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-04T22:00",
-   "fim": "2026-12-05T15:00",
+   "inicio": "2026-12-04T23:00",
+   "fim": "2026-12-05T16:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 316,
-   "direcao_linha_graus": 285,
+   "direcao_celulas_graus": 314,
+   "direcao_linha_graus": 284,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -234,8 +234,9 @@
   {
    "nivel": 2,
    "nome": "Alerta",
-   "nivel_modelos": 0,
+   "nivel_modelos": 1,
    "motivos": [
+    "2 de 4 modelos indicam nível 1 ou mais",
     "Aviso oficial do INMET: Perigo (laranja)"
    ],
    "perigos": [
@@ -247,9 +248,9 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 579,
-    "cape": 725,
-    "cisalhamento_ms": 14.4,
+    "wmaxshear": 591,
+    "cape": 740,
+    "cisalhamento_ms": 17.8,
     "precip_max_mm_h": 9.9,
     "isoterma0_min_m": 4520
    },
@@ -271,36 +272,36 @@
      "localidade_pico": "icara"
     },
     "gfs_seamless": {
-     "nivel": 0,
-     "wmaxshear": 0,
+     "nivel": 1,
+     "wmaxshear": 506,
      "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": null,
-     "localidade_pico": "sede"
+     "hora_pico": 64,
+     "localidade_pico": "tupinamba"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 481,
+     "wmaxshear": 490,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 63,
+     "hora_pico": 64,
      "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.27450980392156865,
-    "p_severo": 0.0
+    "p_alerta": 0.29411764705882354,
+    "p_severo": 0.0196078431372549
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56603"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-05T16:00",
-   "fim": "2026-12-06T15:00",
-   "hora_pico_local": "14:00",
-   "hora_pico_iso": "2026-12-06T14:00",
+   "inicio": "2026-12-05T17:00",
+   "fim": "2026-12-06T16:00",
+   "hora_pico_local": "15:00",
+   "hora_pico_iso": "2026-12-06T15:00",
    "direcao_celulas": "noroeste",
    "direcao_celulas_graus": 294,
    "direcao_linha_graus": 271,
@@ -318,7 +319,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 300,
+   "wmaxshear": 297,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -338,7 +339,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 305,
+   "wmaxshear": 304,
    "perigos": [],
    "lat": -23.1711,
    "lon": -51.6311
@@ -421,11 +422,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-04T16:00",
-   "wmaxshear": 229,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-04T17:00",
    "wmaxshear": 268,
@@ -660,12 +656,17 @@
    "hora": "2026-12-06T15:00",
    "wmaxshear": 240,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-06T16:00",
+   "wmaxshear": 498,
+   "gatilho": true
   }
  ],
  "direcao_chegada": "noroeste",
  "direcao_graus": 303,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 321,
+ "direcao_celulas_graus": 319,
  "avisos_inmet": [
   {
    "id": "56591",
