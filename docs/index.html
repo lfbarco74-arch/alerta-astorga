@@ -107,6 +107,7 @@
     .relatar-lado{display:none}
     .mapa-col #mapa{flex:none;height:58vh;min-height:340px}
     .mapa-cab .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+    .mapa-cab .seg{scrollbar-width:none} .mapa-cab .seg::-webkit-scrollbar{display:none}
     .mapa-cab .seg button{white-space:nowrap}
   }
   @media (min-width:961px){ .relatar{display:none} }
@@ -927,6 +928,25 @@ async function mostrarLocal(){
   await municipios();
   const m = maisPerto(gps.lat, gps.lon);
   el.innerHTML = `📍 Localização obtida${m ? (m.km < 8 ? ` — em <b>${esc(m.nome)}</b>` : ` — perto de <b>${esc(m.nome)}</b>`) : ""} (precisão de ${gps.precisao < 1000 ? Math.round(gps.precisao) + " m" : (gps.precisao / 1000).toFixed(1) + " km"}).`;
+  irParaLocal(m);
+}
+// com a localização aceita: o mapa vai para o local (atrás do formulário) e "Na sua cidade" passa
+// para o município mais próximo. Coordenada arredondada (~1 km); nada é desenhado no mapa.
+let localAplicado = 0;
+function irParaLocal(m){
+  if (localAplicado === gps.t) return;  // reabrir o formulário com a mesma leitura não refaz nada
+  localAplicado = gps.t;
+  M.setView([Math.round(gps.lat * 100) / 100, Math.round(gps.lon * 100) / 100], Math.max(M.getZoom(), 10));
+  if (!m || m.km > 30) return;
+  $("busca").value = m.nome;
+  if (!CIDADE || CIDADE.nome !== m.nome){ avisosNoLocal(m.lat, m.lon, m.nome); analisarCidade(m); }
+  try{ localStorage.setItem(CHAVE_LOCAL, JSON.stringify({lat: m.lat, lon: m.lon, nome: m.nome})); }catch(e){}
+}
+// depois do envio: aproxima e destaca por alguns segundos o ponto do relato recém-registrado
+function destacarNovo(pos){
+  const c = L.circleMarker(pos, {radius: 22, color: "#d4572a", weight: 3, fill: false, interactive: false}).addTo(M);
+  let r = 22, op = 1;
+  const t = setInterval(() => { r += 1.2; op -= .04; c.setRadius(r); c.setStyle({opacity: Math.max(0, op)}); if (op <= 0){ clearInterval(t); M.removeLayer(c); } }, 120);
 }
 function abrir(){
   $("fundo").hidden = false; $("msg").textContent = ""; $("enviar").disabled = false;
@@ -984,8 +1004,8 @@ $("form").addEventListener("submit", async e => {
     msg.textContent = "Obrigado! Relato registrado.";
     const pos = [Math.round(gps.lat * 100) / 100, Math.round(gps.lon * 100) / 100];
     limpar();
-    setTimeout(() => { fechar(); M.setView(pos, Math.max(M.getZoom(), 10)); }, 1200);
-    carregarRelatos();
+    const recarga = carregarRelatos();
+    setTimeout(async () => { fechar(); M.setView(pos, Math.max(M.getZoom(), 11)); await recarga; destacarNovo(pos); }, 1200);
   }catch(err){ msg.textContent = "Sem conexão. Tente de novo."; $("enviar").disabled = false; }
 });
 
