@@ -67,7 +67,9 @@
   .cid-txt{margin:0;color:var(--ink);opacity:.85}
   .graf-nota{margin:2px 0 8px}
   .cidade .resumo{margin:auto 0 10px;padding-top:8px;border-top:1px solid var(--line)}
-  .relatar-lado{width:100%;padding:14px;font-size:1.02rem}
+  /* botão sempre à vista no pé da coluna, mesmo quando o quadro precisa rolar (telas baixas) */
+  .relatar-lado{width:100%;padding:14px;font-size:1.02rem;position:sticky;bottom:0;z-index:2;flex:0 0 auto;
+    box-shadow:0 -14px 14px -4px var(--card), 0 4px 14px rgba(42,111,176,.35)}
   .mapa-col{display:flex;flex-direction:column;min-height:0;min-width:0}
   .cidade{min-width:0}
   .mapa-cab .seg{min-width:0}
