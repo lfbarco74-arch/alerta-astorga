@@ -52,7 +52,23 @@
   .mapa-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
   .mapa-col #mapa{flex:1;min-height:0;height:auto}
   .seg.mini button{padding:5px 10px;font-size:.8rem}
+  .f-curta{display:none}
   @media (max-width:960px){
+    .f-longa{display:none} .f-curta{display:inline}
+    .faixa{font-size:.76rem;padding:6px 10px}
+    main{padding:8px 12px 96px}
+    .topo{gap:8px;margin-bottom:8px}
+    .sub{display:none}
+    .cidade{padding:12px 14px}
+    .cidade h2{font-size:1.3rem}
+    .cid-pot{font-size:1rem;margin-top:4px}
+    .cid-vento{font-size:.84rem}
+    .cid-vento .muted, .graf-nota{display:none}
+    .graf-cab{margin-top:8px}
+    .cidade .resumo{margin:8px 0 0;padding-top:8px}
+    .cidade .resumo .num{padding:4px 9px;font-size:.8rem}
+    .cidade .resumo .num b{font-size:.95rem}
+    .mapa-col{margin-top:2px}
     .topo{flex-wrap:wrap}
     .marca{flex:1 1 100%}
     .det-link{display:none}
@@ -100,7 +116,7 @@
   #grafico{flex:1 1 auto;min-height:150px;position:relative}
   #grafico svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   #grafico > p{margin:8px 0 0}
-  @media (max-width:960px){ #grafico{flex:none;height:180px} }
+  @media (max-width:960px){ #grafico{flex:none;height:150px} }
   .rot-seta{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.78rem;font-weight:600;box-shadow:none}
   .rot-seta:before{display:none}
   .fontes{margin-top:10px;font-size:.9rem}
@@ -147,8 +163,9 @@
 </head>
 <body>
 <div class="faixa" role="note">
-  Relatos de moradores e potencial previsto — <b>não é alerta oficial</b>.
-  Alertas da Defesa Civil por SMS: envie seu CEP para <b>40199</b>. Emergência: <b>199</b> (Defesa Civil) · <b>193</b> (Bombeiros).
+  <span class="f-longa">Relatos de moradores e potencial previsto — <b>não é alerta oficial</b>.
+  Alertas da Defesa Civil por SMS: envie seu CEP para <b>40199</b>. Emergência: <b>199</b> (Defesa Civil) · <b>193</b> (Bombeiros).</span>
+  <span class="f-curta"><b>Não é alerta oficial</b> · SMS Defesa Civil: CEP para <b>40199</b> · Emergência <b>199</b> / <b>193</b></span>
 </div>
 <main>
   <header class="topo">
@@ -510,7 +527,7 @@ function grafico(){
   if (!serie.length){ $("graf-vazio").hidden = true; el.innerHTML = `<p class="muted small">${CIDADE.carregando ? "Calculando…" : "Sem dados de modelo agora."}</p>`; return; }
   const vazio = serie.every(p => !p.ws), av = $("graf-vazio");
   av.hidden = !vazio;
-  av.textContent = vazio ? `Nas próximas ${HORAS_GRAF} h os modelos não preveem energia para nuvens de tempestade aqui${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua, sem temporal.` : "";
+  av.textContent = vazio ? `Sem energia para tempestade nas próximas ${HORAS_GRAF} h${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua.` : "";
   // ocupa o espaço que a coluna deixa livre (na tela larga) ou 180 px (celular)
   const W = Math.max(280, Math.round(el.clientWidth || 380)), H = Math.max(140, Math.round(el.clientHeight || 180));
   const pad = {l: 64, r: 4, t: 16, b: 26};
@@ -552,7 +569,7 @@ function textoCidade(){
   const seta = c.dir != null
     ? `Se houver temporal, a linha tende a chegar pelo <b>${rosa(c.dir)}</b>${c.pico ? `; ambiente mais favorável por volta das ${hhLocal(c.pico)} (${diaLocal(c.pico)})` : ""}.`
     : "Não foi possível calcular a direção de chegada agora.";
-  el.innerHTML = seta + (n > 0 ? "" : ' <span class="muted">Seta tracejada no mapa: só vale se algo se formar.</span>');
+  el.innerHTML = seta + (n > 0 ? "" : ' <span class="muted">(só vale se algo se formar)</span>');
   const vv = $("cidade-vento"), vt = c.vento;
   vv.hidden = !vt || vt.v === null;
   if (vt && vt.v !== null){
@@ -751,8 +768,8 @@ function resumir(){
   const fortes = validos.filter(x => intensidade(x) >= 2).length;
   $("resumo").innerHTML = validos.length
     ? `<span class="num"><b>${validos.length}</b>relato${validos.length > 1 ? "s" : ""} nas últimas 24 h</span>` +
-      `<span class="num"><b>${aps.size}</b>aparelho${aps.size === 1 ? "" : "s"}</span>` +
-      `<span class="num"><b>${conf}</b>confirmado${conf === 1 ? "" : "s"} por 3+ pessoas</span>` +
+      (aps.size !== validos.length ? `<span class="num"><b>${aps.size}</b>aparelho${aps.size === 1 ? "" : "s"}</span>` : "") +
+      (conf ? `<span class="num"><b>${conf}</b>confirmado${conf === 1 ? "" : "s"} por 3+ pessoas</span>` : "") +
       (fortes ? `<span class="num"><b>${fortes}</b>com fenômeno forte</span>` : "")
     : `<span class="num">Nenhum relato nas últimas 24 h. Viu algo? Seja o primeiro.</span>`;
 }
