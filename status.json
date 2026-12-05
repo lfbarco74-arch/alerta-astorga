@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-05T08:37-03:00",
+ "gerado_em": "2026-12-05T09:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -13,13 +13,19 @@
    "motivos": [
     "Aviso oficial do INMET: Perigo (laranja)"
    ],
-   "perigos": [],
-   "perigos_nivel": {},
+   "perigos": [
+    "raios",
+    "chuva intensa em pouco tempo"
+   ],
+   "perigos_nivel": {
+    "raios": "possível",
+    "chuva intensa em pouco tempo": "possível"
+   },
    "ingredientes": {
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 3.3,
+    "precip_max_mm_h": 4.7,
     "isoterma0_min_m": 4430
    },
    "por_modelo": {
@@ -43,7 +49,7 @@
      "nivel": 0,
      "wmaxshear": 0,
      "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
     },
@@ -66,12 +72,12 @@
     "id": "56608"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-05T08:00",
-   "fim": "2026-12-05T13:00",
+   "inicio": "2026-12-05T09:00",
+   "fim": "2026-12-05T14:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 303,
+   "direcao_celulas_graus": 302,
    "direcao_linha_graus": 283,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -90,13 +96,19 @@
    "motivos": [
     "Aviso oficial do INMET: Perigo (laranja)"
    ],
-   "perigos": [],
-   "perigos_nivel": {},
+   "perigos": [
+    "raios",
+    "chuva intensa em pouco tempo"
+   ],
+   "perigos_nivel": {
+    "raios": "possível",
+    "chuva intensa em pouco tempo": "possível"
+   },
    "ingredientes": {
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 3.3,
+    "precip_max_mm_h": 4.7,
     "isoterma0_min_m": 4430
    },
    "por_modelo": {
@@ -120,7 +132,7 @@
      "nivel": 0,
      "wmaxshear": 0,
      "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
     },
@@ -143,12 +155,12 @@
     "id": "56608"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-05T08:00",
-   "fim": "2026-12-05T13:00",
+   "inicio": "2026-12-05T09:00",
+   "fim": "2026-12-05T14:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 303,
+   "direcao_celulas_graus": 302,
    "direcao_linha_graus": 283,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -170,7 +182,7 @@
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "possível",
+    "raios": "provável",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
@@ -208,7 +220,7 @@
     "icon_seamless": {
      "nivel": 0,
      "wmaxshear": 0,
-     "gatilho_local": false,
+     "gatilho_local": true,
      "gatilho_regional": false,
      "hora_pico": null,
      "localidade_pico": "sede"
@@ -224,13 +236,13 @@
     "id": "56608"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-05T14:00",
-   "fim": "2026-12-06T07:00",
+   "inicio": "2026-12-05T15:00",
+   "fim": "2026-12-06T08:00",
    "hora_pico_local": "07:00",
    "hora_pico_iso": "2026-12-06T07:00",
    "direcao_celulas": "noroeste",
    "direcao_celulas_graus": 302,
-   "direcao_linha_graus": 268,
+   "direcao_linha_graus": 269,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -306,12 +318,12 @@
     "id": "56603"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-06T08:00",
-   "fim": "2026-12-07T07:00",
+   "inicio": "2026-12-06T09:00",
+   "fim": "2026-12-07T08:00",
    "hora_pico_local": "01:00",
    "hora_pico_iso": "2026-12-07T01:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 277,
+   "direcao_celulas_graus": 275,
    "direcao_linha_graus": 261,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -395,7 +407,7 @@
    "lat": -23.6147,
    "lon": -51.2497,
    "a_montante": false,
-   "tempestade_simulada": false
+   "tempestade_simulada": true
   },
   {
    "id": "anel180",
@@ -431,11 +443,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-05T08:00",
-   "wmaxshear": 0,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-05T09:00",
    "wmaxshear": 0,
@@ -669,6 +676,11 @@
   {
    "hora": "2026-12-07T07:00",
    "wmaxshear": 592,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-07T08:00",
+   "wmaxshear": 563,
    "gatilho": false
   }
  ],
