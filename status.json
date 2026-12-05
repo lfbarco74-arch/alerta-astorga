@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-05T20:07-03:00",
+ "gerado_em": "2026-12-05T20:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -173,7 +173,7 @@
     "chuva intensa em pouco tempo": "provável"
    },
    "ingredientes": {
-    "wmaxshear": 672,
+    "wmaxshear": 636,
     "cape": 710,
     "cisalhamento_ms": 15.3,
     "precip_max_mm_h": 16.0,
@@ -198,11 +198,11 @@
     },
     "gfs_seamless": {
      "nivel": 1,
-     "wmaxshear": 768,
+     "wmaxshear": 697,
      "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": 38,
-     "localidade_pico": "santazelia"
+     "localidade_pico": "tupinamba"
     },
     "icon_seamless": {
      "nivel": 1,
@@ -247,19 +247,21 @@
    ],
    "perigos": [
     "raios",
+    "rajadas fortes / vendaval",
     "granizo",
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
     "raios": "provável",
+    "rajadas fortes / vendaval": "possível",
     "granizo": "possível",
-    "chuva intensa em pouco tempo": "provável"
+    "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 782,
+    "wmaxshear": 807,
     "cape": 1530,
     "cisalhamento_ms": 13.9,
-    "precip_max_mm_h": 16.2,
+    "precip_max_mm_h": 5.5,
     "isoterma0_min_m": 4510
    },
    "por_modelo": {
@@ -281,7 +283,7 @@
     },
     "gfs_seamless": {
      "nivel": 2,
-     "wmaxshear": 843,
+     "wmaxshear": 994,
      "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": 62,
@@ -328,7 +330,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 1,
-   "wmaxshear": 658,
+   "wmaxshear": 626,
    "perigos": [
     "raios"
    ],
@@ -340,9 +342,10 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 662,
+   "wmaxshear": 619,
    "perigos": [
-    "raios"
+    "raios",
+    "chuva intensa em pouco tempo"
    ],
    "lat": -23.1756,
    "lon": -51.6783
@@ -352,9 +355,10 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 672,
+   "wmaxshear": 629,
    "perigos": [
-    "raios"
+    "raios",
+    "chuva intensa em pouco tempo"
    ],
    "lat": -23.1711,
    "lon": -51.6311
@@ -364,10 +368,9 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 654,
+   "wmaxshear": 635,
    "perigos": [
-    "raios",
-    "chuva intensa em pouco tempo"
+    "raios"
    ],
    "lat": -23.2839,
    "lon": -51.7683
@@ -537,17 +540,17 @@
   },
   {
    "hora": "2026-12-06T15:00",
-   "wmaxshear": 539,
-   "gatilho": true
+   "wmaxshear": 516,
+   "gatilho": false
   },
   {
    "hora": "2026-12-06T16:00",
-   "wmaxshear": 548,
+   "wmaxshear": 487,
    "gatilho": true
   },
   {
    "hora": "2026-12-06T17:00",
-   "wmaxshear": 567,
+   "wmaxshear": 559,
    "gatilho": true
   },
   {
@@ -632,52 +635,52 @@
   },
   {
    "hora": "2026-12-07T10:00",
-   "wmaxshear": 487,
+   "wmaxshear": 468,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T11:00",
-   "wmaxshear": 574,
+   "wmaxshear": 575,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T12:00",
-   "wmaxshear": 643,
+   "wmaxshear": 678,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T13:00",
-   "wmaxshear": 710,
+   "wmaxshear": 720,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T14:00",
    "wmaxshear": 767,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-07T15:00",
    "wmaxshear": 741,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-07T16:00",
-   "wmaxshear": 629,
+   "wmaxshear": 686,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T17:00",
-   "wmaxshear": 623,
+   "wmaxshear": 722,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T18:00",
-   "wmaxshear": 603,
+   "wmaxshear": 700,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T19:00",
-   "wmaxshear": 559,
+   "wmaxshear": 643,
    "gatilho": false
   }
  ],
