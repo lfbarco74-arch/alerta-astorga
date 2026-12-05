@@ -183,7 +183,11 @@
   .aviso-envio.espera{background:#eef4fb;border-color:#a9c6e6;color:#173a5e}
   .aviso-envio[hidden]{display:none}
   .aviso-envio b{display:block;margin-bottom:2px}
-  .aviso-envio button{margin-top:6px;padding:4px 10px;font-size:.85rem}
+  .aviso-envio button{margin-top:6px;padding:4px 10px;font-size:.85rem;color:inherit;background:transparent;border:1px solid currentColor}
+  @media (prefers-color-scheme: dark){
+    .aviso-envio{background:#3b211d;border-color:#8a463c;color:#f7d9d3}
+    .aviso-envio.espera{background:#1b2b3c;border-color:#3f6590;color:#d5e5f6}
+  }
   .btn{border:0;border-radius:12px;background:var(--azul);color:#fff;font:700 1rem system-ui,sans-serif;padding:12px 20px;cursor:pointer}
   .btn:disabled{opacity:.5;cursor:default}
   .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
