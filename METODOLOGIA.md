@@ -159,6 +159,15 @@ Continua o limite de 4 envios por minuto por IP. O status de cada relato é reca
 
 **Endereço:** https://relatodotempo.com.br (no ar desde 02/12/2026, ~17h40; DNS no Registro.br apontando para o Netlify). O endereço antigo alerta-tempo-astorga.netlify.app continua respondendo.
 
+
+### 5.4 Envios barrados no aparelho (desde 05/12/2026)
+Um relato pode não sair sem chegar ao servidor: localização negada, imprecisa (acima de 2 km), indisponível, fora da área, nada marcado, sem conexão. Em 05/12 houve tentativa no Safari do iPhone que não gerou envio, e o registro do servidor não mostrava nada. Desde então:
+- o formulário mostra o motivo em destaque, com a instrução do aparelho (no iPhone: "Localização Precisa" em Sites do Safari, ou a permissão em aA › Ajustes do Site);
+- se a pessoa toca em Enviar antes de a localização chegar, o relato sai sozinho quando ela chega;
+- cada motivo é contado uma vez por visita em `/api/barrado`, com o tipo de aparelho (iPhone, Android, computador, outro) e o dia; sem posição, sem código do aparelho, sem IP. Totais em `/api/barrados?dias=7`.
+
+Uso: medir a perda de relatos por motivo e por plataforma. Se "impreciso" no iPhone for alto, isso pesa na decisão sobre o limite de 2 km, que continua o mesmo; mudar esse limite exige aprovação, porque afeta a regra de concordância de 5 km.
+
 ## 6. Limites conhecidos
 - Sem observações em tempo real (estações, raios, radar quantitativo) no motor. O radar aparece só no painel.
 - A rede aberta de radares do Simepar não tem API pública. O radar de banda S previsto para Jandaia do Sul (~30 km) muda o jogo se os dados forem abertos.

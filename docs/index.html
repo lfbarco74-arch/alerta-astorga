@@ -178,7 +178,12 @@
   .dur[hidden]{display:none}
   details.mais summary{cursor:pointer;color:var(--azul);font-weight:600;margin:6px 0}
   select{font:inherit;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-  .acoes{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;position:sticky;bottom:-18px;background:var(--card);padding:10px 0}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;position:sticky;bottom:-18px;background:var(--card);padding:10px 0}
+  .aviso-envio{flex:1 0 100%;order:-1;border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.4;background:#fdecea;border:1px solid #e9a9a2;color:#5c1a14}
+  .aviso-envio.espera{background:#eef4fb;border-color:#a9c6e6;color:#173a5e}
+  .aviso-envio[hidden]{display:none}
+  .aviso-envio b{display:block;margin-bottom:2px}
+  .aviso-envio button{margin-top:6px;padding:4px 10px;font-size:.85rem}
   .btn{border:0;border-radius:12px;background:var(--azul);color:#fff;font:700 1rem system-ui,sans-serif;padding:12px 20px;cursor:pointer}
   .btn:disabled{opacity:.5;cursor:default}
   .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
@@ -415,6 +420,7 @@
     <input type="text" name="site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <p class="priv">Privacidade: não pedimos nome, e-mail nem telefone. Guardamos a posição arredondada (~1 km), a hora, o que você marcou e um código aleatório deste aparelho, que nunca é publicado; ele só serve para contar aparelhos diferentes e barrar envios repetidos.</p>
     <div class="acoes">
+      <div class="aviso-envio" id="aviso" role="alert" hidden></div>
       <button type="button" class="btn sec" id="fechar">Cancelar</button>
       <span class="small" id="msg" aria-live="polite"></span>
       <button type="submit" class="btn" id="enviar">Enviar</button>
@@ -893,7 +899,43 @@ $("busca").addEventListener("keydown", e => {
 $("busca").addEventListener("blur", () => setTimeout(() => { $("busca-lista").hidden = true; }, 150));
 
 /* ---------------- relatar ---------------- */
-let gps = null;
+let gps = null, gpsPedindo = false, gpsErro = null, enviarQuandoChegar = false;
+// tipo de aparelho, só para dar a instrução certa (e entra na contagem anônima de envios barrados)
+const PLATAFORMA = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone"
+  : /Android/i.test(navigator.userAgent) ? "android" : /Mobi/i.test(navigator.userAgent) ? "outro" : "computador";
+const AJUDA = {
+  sem_permissao: {
+    iphone: "No iPhone: toque em <b style='display:inline'>aA</b> na barra de endereço › Ajustes do Site › Localização › Permitir. Se não aparecer, vá em Ajustes › Privacidade e Segurança › Serviços de Localização › Sites do Safari › “Ao Usar o App”.",
+    android: "Toque no cadeado ao lado do endereço › Permissões › Localização › Permitir. Confira também se a localização do celular está ligada.",
+    computador: "Clique no cadeado ao lado do endereço e permita a localização. No computador ela costuma ser imprecisa; o melhor é relatar pelo celular.",
+    outro: "Permita a localização para este site nas configurações do navegador e confira se a localização do aparelho está ligada."},
+  impreciso: {
+    iphone: "O iPhone está mandando só a localização aproximada. Vá em Ajustes › Privacidade e Segurança › Serviços de Localização › Sites do Safari e ative “Localização Precisa”.",
+    android: "Ative a localização de alta precisão: Configurações › Localização › Precisão da localização do Google.",
+    computador: "No computador a localização vem da rede e costuma errar por vários km. Relate pelo celular, com a localização ligada.",
+    outro: "Ative a localização precisa do aparelho e tente de novo."},
+};
+const ajuda = m => (AJUDA[m] && (AJUDA[m][PLATAFORMA] || AJUDA[m].outro)) || "";
+// contagem anônima de envios barrados: só o motivo e o tipo de aparelho; uma vez por motivo a cada visita
+const barradoContado = new Set();
+function contarBarrado(motivo){
+  if (barradoContado.has(motivo)) return;
+  barradoContado.add(motivo);
+  const corpo = JSON.stringify({motivo, plataforma: PLATAFORMA});
+  try{
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/barrado", new Blob([corpo], {type: "application/json"}));
+    else fetch("/api/barrado", {method: "POST", headers: {"Content-Type": "application/json"}, body: corpo, keepalive: true}).catch(() => {});
+  }catch(e){}
+}
+function avisar(titulo, texto, tipo, comBotao){
+  const a = $("aviso");
+  a.className = "aviso-envio" + (tipo === "espera" ? " espera" : "");
+  a.innerHTML = `<b>${titulo}</b>${texto || ""}${comBotao ? '<br><button type="button" class="btn sec" id="aviso-tentar">Tentar de novo</button>' : ""}`;
+  a.hidden = false; $("msg").textContent = "";
+  if (comBotao) $("aviso-tentar").addEventListener("click", () => { gps = null; gpsErro = null; limparAviso(); pedirLocalizacao(); });
+  try{ a.scrollIntoView({block: "nearest"}); }catch(e){}
+}
+function limparAviso(){ $("aviso").hidden = true; }
 function idAparelho(){
   try{
     let v = localStorage.getItem(CHAVE_AP);
@@ -910,25 +952,54 @@ function maisPerto(lat, lon){
 function pedirLocalizacao(){
   const el = $("onde");
   if (gps && Date.now() - gps.t < 10 * 60e3){ mostrarLocal(); return; }
-  if (!navigator.geolocation){ el.textContent = "Este aparelho não fornece localização; não é possível relatar por ele."; return; }
+  if (!navigator.geolocation){ gpsErro = "sem_suporte"; el.textContent = "Este aparelho não fornece localização; não é possível relatar por ele."; return; }
+  if (gpsPedindo) return;
+  gpsPedindo = true; gpsErro = null;
   el.textContent = "Obtendo sua localização…";
   navigator.geolocation.getCurrentPosition(
-    p => { gps = {lat: p.coords.latitude, lon: p.coords.longitude, precisao: p.coords.accuracy, t: Date.now()}; mostrarLocal(); },
-    () => { el.innerHTML = 'Sem acesso à localização. Permita a localização para este site nas configurações do navegador e <button type="button" class="btn sec" id="de-novo" style="padding:4px 10px;font-size:.85rem">tente de novo</button>.';
-            $("de-novo").addEventListener("click", () => { gps = null; pedirLocalizacao(); }); },
+    p => { gpsPedindo = false; gps = {lat: p.coords.latitude, lon: p.coords.longitude, precisao: p.coords.accuracy, t: Date.now()}; mostrarLocal(); },
+    err => {
+      gpsPedindo = false;
+      gpsErro = err && err.code === 1 ? "sem_permissao" : "gps_indisponivel";
+      el.textContent = gpsErro === "sem_permissao" ? "Sem acesso à localização deste aparelho." : "Não foi possível obter a localização agora.";
+      if (enviarQuandoChegar){ enviarQuandoChegar = false; motivoBarrado(); }
+    },
     {enableHighAccuracy: true, timeout: 20000, maximumAge: 120000});
+}
+// explica por que o envio não saiu e conta o motivo (sem posição e sem código do aparelho)
+function motivoBarrado(){
+  let m;
+  if (gpsPedindo){
+    enviarQuandoChegar = true;
+    avisar("Obtendo sua localização…", "Aguarde alguns segundos: o relato será enviado assim que ela chegar.", "espera");
+    contarBarrado("aguardando_gps"); return true;
+  }
+  if (gpsErro === "sem_suporte") m = ["sem_suporte", "Este aparelho não fornece localização.", "Use um celular com a localização ligada.", false];
+  else if (gpsErro === "sem_permissao") m = ["sem_permissao", "A localização está bloqueada para este site.", ajuda("sem_permissao"), true];
+  else if (gpsErro === "gps_indisponivel" || !gps) m = ["gps_indisponivel", "Não foi possível obter a localização.", "Confira se a localização do aparelho está ligada; perto de uma janela ou em área aberta ela chega mais rápido.", true];
+  else if (gps.precisao > PRECISAO_MAX_M) m = ["impreciso", `Localização imprecisa (erro de ~${(gps.precisao / 1000).toFixed(1).replace(".", ",")} km; o limite é 2 km).`, ajuda("impreciso"), true];
+  else if (!noLocal(gps.lat, gps.lon)) m = ["fora_area", "Fora da área do portal.", "Por enquanto o portal recebe relatos do Paraná e do Mato Grosso do Sul.", false];
+  if (!m) return false;
+  contarBarrado(m[0]); avisar(m[1], m[2], "erro", m[3]);
+  return true;
 }
 async function mostrarLocal(){
   const el = $("onde");
   if (gps.precisao > PRECISAO_MAX_M){
-    el.textContent = `Localização imprecisa (erro de ~${Math.round(gps.precisao / 100) / 10} km). No computador ela vem da rede; use o celular com a localização ligada.`;
+    el.innerHTML = `Localização imprecisa (erro de ~${(gps.precisao / 1000).toFixed(1).replace(".", ",")} km; o limite é 2 km). ${ajuda("impreciso")}`;
+    if (enviarQuandoChegar){ enviarQuandoChegar = false; motivoBarrado(); }
     return;
   }
-  if (!noLocal(gps.lat, gps.lon)){ el.textContent = "Por enquanto o portal recebe relatos do Paraná e do Mato Grosso do Sul."; return; }
+  if (!noLocal(gps.lat, gps.lon)){
+    el.textContent = "Por enquanto o portal recebe relatos do Paraná e do Mato Grosso do Sul.";
+    if (enviarQuandoChegar){ enviarQuandoChegar = false; motivoBarrado(); }
+    return;
+  }
   await municipios();
   const m = maisPerto(gps.lat, gps.lon);
-  el.innerHTML = `📍 Localização obtida${m ? (m.km < 8 ? ` — em <b>${esc(m.nome)}</b>` : ` — perto de <b>${esc(m.nome)}</b>`) : ""} (precisão de ${gps.precisao < 1000 ? Math.round(gps.precisao) + " m" : (gps.precisao / 1000).toFixed(1) + " km"}).`;
+  el.innerHTML = `📍 Localização obtida${m ? (m.km < 8 ? ` — em <b>${esc(m.nome)}</b>` : ` — perto de <b>${esc(m.nome)}</b>`) : ""} (precisão de ${gps.precisao < 1000 ? Math.round(gps.precisao) + " m" : (gps.precisao / 1000).toFixed(1).replace(".", ",") + " km"}).`;
   irParaLocal(m);
+  if (enviarQuandoChegar){ enviarQuandoChegar = false; limparAviso(); $("form").requestSubmit ? $("form").requestSubmit() : $("enviar").click(); }
 }
 // com a localização aceita: o mapa vai para o local (atrás do formulário) e "Na sua cidade" passa
 // para o município mais próximo. Coordenada arredondada (~1 km); nada é desenhado no mapa.
@@ -949,10 +1020,10 @@ function destacarNovo(pos){
   const t = setInterval(() => { r += 1.2; op -= .04; c.setRadius(r); c.setStyle({opacity: Math.max(0, op)}); if (op <= 0){ clearInterval(t); M.removeLayer(c); } }, 120);
 }
 function abrir(){
-  $("fundo").hidden = false; $("msg").textContent = ""; $("enviar").disabled = false;
+  $("fundo").hidden = false; $("msg").textContent = ""; $("enviar").disabled = false; limparAviso(); enviarQuandoChegar = false;
   pedirLocalizacao();  // o navegador pede o consentimento aqui, depois do toque no botão
 }
-function fechar(){ $("fundo").hidden = true; }
+function fechar(){ $("fundo").hidden = true; enviarQuandoChegar = false; }
 const marcado = (f, n) => { const r = f.querySelector(`input[name="${n}"]:checked`); return r ? r.value : ""; };
 function atualizar(){
   const f = $("form");
@@ -987,10 +1058,9 @@ $("form").addEventListener("submit", async e => {
     granizo: num("granizo"), raios: num("raios"),
     efeitos: [...f.querySelectorAll("input[name=efeito]:checked")].map(x => x.value), de_onde: $("de_onde").value || null};
   const algum = ["ceu", "vento", "chuva", "granizo", "raios"].some(k => d[k] !== null) || d.efeitos.length > 0;
-  if (!gps){ msg.textContent = "Permita a localização para relatar."; return; }
-  if (gps.precisao > PRECISAO_MAX_M){ msg.textContent = "Localização imprecisa demais. Use o celular."; return; }
-  if (!noLocal(gps.lat, gps.lon)){ msg.textContent = "Fora do PR e do MS."; return; }
-  if (!algum){ msg.textContent = "Marque pelo menos um item."; return; }
+  if (!algum){ contarBarrado("nada_marcado"); avisar("Marque pelo menos um item.", "Céu, vento, chuva, granizo, raios ou o que aconteceu: tudo é opcional, mas é preciso marcar algo.", "erro", false); return; }
+  if (motivoBarrado()) return;
+  limparAviso();
   $("enviar").disabled = true; msg.textContent = "Enviando…";
   try{
     const r = await fetch("/api/relato", {method: "POST", headers: {"Content-Type": "application/json"},
@@ -999,14 +1069,14 @@ $("form").addEventListener("submit", async e => {
         minutos_atras: +$("minutos_atras").value, origem: "gps", precisao_m: Math.round(gps.precisao),
         aparelho: idAparelho(), site: f.querySelector('[name="site"]').value})});
     const j = await r.json().catch(() => ({}));
-    if (r.status === 429){ msg.textContent = "Muitos envios seguidos. Aguarde um minuto."; $("enviar").disabled = false; return; }
-    if (!r.ok || !j.ok){ msg.textContent = j.erro || "Não foi possível enviar agora."; $("enviar").disabled = false; return; }
+    if (r.status === 429){ contarBarrado("limite_envios"); avisar("Muitos envios seguidos.", "Aguarde um minuto e tente de novo.", "erro", false); $("enviar").disabled = false; return; }
+    if (!r.ok || !j.ok){ contarBarrado("recusado_servidor"); avisar("O relato não foi aceito.", esc(j.erro || "Não foi possível enviar agora."), "erro", false); $("enviar").disabled = false; return; }
     msg.textContent = "Obrigado! Relato registrado.";
     const pos = [Math.round(gps.lat * 100) / 100, Math.round(gps.lon * 100) / 100];
     limpar();
     const recarga = carregarRelatos();
     setTimeout(async () => { fechar(); M.setView(pos, Math.max(M.getZoom(), 11)); await recarga; destacarNovo(pos); }, 1200);
-  }catch(err){ msg.textContent = "Sem conexão. Tente de novo."; $("enviar").disabled = false; }
+  }catch(err){ contarBarrado("sem_conexao"); avisar("Sem conexão.", "O relato não saiu. Confira a internet e toque em Enviar de novo.", "erro", false); $("enviar").disabled = false; }
 });
 
 /* ---------------- compartilhar ---------------- */
