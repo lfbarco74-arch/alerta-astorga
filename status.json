@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-05T01:37-03:00",
+ "gerado_em": "2026-12-05T02:01-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -72,13 +72,13 @@
     "id": "56603"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-05T07:00",
-   "fim": "2026-12-06T00:00",
+   "inicio": "2026-12-05T08:00",
+   "fim": "2026-12-06T01:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 285,
-   "direcao_linha_graus": 282,
+   "direcao_celulas_graus": 284,
+   "direcao_linha_graus": 281,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -149,17 +149,18 @@
     "id": "56595"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-05T01:00",
-   "fim": "2026-12-05T06:00",
+   "inicio": "2026-12-05T02:00",
+   "fim": "2026-12-05T07:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 331,
+   "direcao_celulas_graus": 325,
    "direcao_linha_graus": 290,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
+    "anel270",
     "anel315"
    ]
   },
@@ -229,13 +230,13 @@
     "id": "56603"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-05T07:00",
-   "fim": "2026-12-06T00:00",
+   "inicio": "2026-12-05T08:00",
+   "fim": "2026-12-06T01:00",
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 285,
-   "direcao_linha_graus": 282,
+   "direcao_celulas_graus": 284,
+   "direcao_linha_graus": 281,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -250,7 +251,7 @@
    "nivel_modelos": 1,
    "motivos": [
     "4 de 4 modelos indicam nível 1 ou mais",
-    "71% dos 51 cenários do ECMWF com ambiente de alerta"
+    "73% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
     "raios",
@@ -261,8 +262,8 @@
     "chuva intensa em pouco tempo": "provável"
    },
    "ingredientes": {
-    "wmaxshear": 667,
-    "cape": 725,
+    "wmaxshear": 681,
+    "cape": 795,
     "cisalhamento_ms": 18.5,
     "precip_max_mm_h": 17.9,
     "isoterma0_min_m": 4390
@@ -270,10 +271,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 2,
-     "wmaxshear": 843,
+     "wmaxshear": 871,
      "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": 48,
+     "hora_pico": 49,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -294,16 +295,16 @@
     },
     "icon_seamless": {
      "nivel": 1,
-     "wmaxshear": 549,
+     "wmaxshear": 587,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 48,
+     "hora_pico": 49,
      "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.7058823529411765,
+    "p_alerta": 0.7254901960784313,
     "p_severo": 0.0392156862745098
    },
    "inmet": {
@@ -311,12 +312,12 @@
     "id": "56603"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-06T01:00",
-   "fim": "2026-12-07T00:00",
+   "inicio": "2026-12-06T02:00",
+   "fim": "2026-12-07T01:00",
    "hora_pico_local": "21:00",
    "hora_pico_iso": "2026-12-06T21:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 284,
+   "direcao_celulas_graus": 283,
    "direcao_linha_graus": 269,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -436,11 +437,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-05T01:00",
-   "wmaxshear": 0,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-05T02:00",
    "wmaxshear": 0,
@@ -675,12 +671,17 @@
    "hora": "2026-12-07T00:00",
    "wmaxshear": 494,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-07T01:00",
+   "wmaxshear": 509,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 282,
+ "direcao_graus": 281,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 296,
+ "direcao_celulas_graus": 294,
  "avisos_inmet": [
   {
    "id": "56595",
