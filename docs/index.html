@@ -58,7 +58,7 @@
   .seta-vento{pointer-events:none}
   .seta-vento span{position:absolute;left:50%;top:100%;transform:translate(-50%,-2px);font:600 10px/1 system-ui,sans-serif;color:#1d1b18;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
   /* primeira dobra: cidade + gráfico à esquerda, mapa à direita */
-  .hero{display:grid;grid-template-columns:minmax(340px,410px) 1fr;gap:12px;height:clamp(520px,calc(100vh - 128px),780px)}
+  .hero{display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:12px;height:clamp(520px,calc(100vh - 128px),780px)}
   .cidade{display:flex;flex-direction:column;min-height:0;overflow:auto;border-left:6px solid var(--c, var(--line));padding:14px 16px}
   .cid-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
   .cidade h2{margin:0;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em}
@@ -68,7 +68,11 @@
   .graf-nota{margin:2px 0 8px}
   .cidade .resumo{margin:auto 0 10px;padding-top:8px;border-top:1px solid var(--line)}
   .relatar-lado{width:100%;padding:14px;font-size:1.02rem}
-  .mapa-col{display:flex;flex-direction:column;min-height:0}
+  .mapa-col{display:flex;flex-direction:column;min-height:0;min-width:0}
+  .cidade{min-width:0}
+  .mapa-cab .seg{min-width:0}
+  .busca{min-width:200px}
+  @media (max-width:1180px){ .det-link.sobre-link{display:none} }
   .mapa-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
   .mapa-col #mapa{flex:1;min-height:0;height:auto}
   .seg.mini button{padding:5px 10px;font-size:.8rem}
@@ -94,7 +98,8 @@
     .det-link{display:none}
     .busca{flex:1 1 100%}
     .camadas{flex:1 1 100%}
-    .hero{grid-template-columns:1fr;height:auto}
+    .hero{grid-template-columns:minmax(0,1fr);height:auto}
+    .busca{min-width:0}
     .cidade{overflow:visible}
     .cidade .resumo{margin-top:6px}
     .relatar-lado{display:none}
@@ -204,7 +209,7 @@
       <button type="button" class="alterna ajuda" id="abrir-ajuda" aria-label="Como usar o portal" title="Como usar">?</button>
       <a class="alterna windy" id="topo-windy" href="https://www.windy.com/?-23.2,-51.7,7" target="_blank" rel="noopener" title="Abre a mesma região no Windy">Windy ↗</a>
     </div>
-    <a class="small det-link" href="sobre.html">sobre o projeto</a>
+    <a class="small det-link sobre-link" href="sobre.html">sobre o projeto</a>
     <a class="small det-link" href="painel.html">análise detalhada →</a>
   </header>
 
