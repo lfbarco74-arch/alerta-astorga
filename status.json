@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-05T06:07-03:00",
+ "gerado_em": "2026-12-05T06:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -31,7 +31,7 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 467,
+     "wmaxshear": 355,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 29,
@@ -77,11 +77,12 @@
    "hora_pico_local": "05:00",
    "hora_pico_iso": "2026-12-06T05:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 294,
+   "direcao_celulas_graus": 301,
    "direcao_linha_graus": 270,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
+    "anel000",
     "anel270",
     "anel315"
    ]
@@ -95,12 +96,8 @@
    "motivos": [
     "Aviso oficial do INMET: Perigo Potencial (amarelo)"
    ],
-   "perigos": [
-    "raios"
-   ],
-   "perigos_nivel": {
-    "raios": "possível"
-   },
+   "perigos": [],
+   "perigos_nivel": {},
    "ingredientes": {
     "wmaxshear": 0,
     "cape": 0,
@@ -113,7 +110,7 @@
      "nivel": 0,
      "wmaxshear": 0,
      "gatilho_local": false,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": null,
      "localidade_pico": "sede"
     },
@@ -157,7 +154,7 @@
    "hora_pico_local": null,
    "hora_pico_iso": null,
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 302,
+   "direcao_celulas_graus": 305,
    "direcao_linha_graus": 284,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -192,7 +189,7 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 467,
+     "wmaxshear": 355,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 29,
@@ -238,11 +235,12 @@
    "hora_pico_local": "05:00",
    "hora_pico_iso": "2026-12-06T05:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 294,
+   "direcao_celulas_graus": 301,
    "direcao_linha_graus": 270,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
+    "anel000",
     "anel270",
     "anel315"
    ]
@@ -252,7 +250,7 @@
    "nome": "Alerta",
    "nivel_modelos": 1,
    "motivos": [
-    "3 de 4 modelos indicam nível 1 ou mais",
+    "2 de 4 modelos indicam nível 1 ou mais",
     "76% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
@@ -266,17 +264,17 @@
    "ingredientes": {
     "wmaxshear": 651,
     "cape": 475,
-    "cisalhamento_ms": 19.5,
+    "cisalhamento_ms": 19.0,
     "precip_max_mm_h": 16.4,
     "isoterma0_min_m": 4440
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 2,
-     "wmaxshear": 871,
+     "nivel": 0,
+     "wmaxshear": 834,
      "gatilho_local": false,
-     "gatilho_regional": true,
-     "hora_pico": 49,
+     "gatilho_regional": false,
+     "hora_pico": 48,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -319,7 +317,7 @@
    "hora_pico_local": "01:00",
    "hora_pico_iso": "2026-12-07T01:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 279,
+   "direcao_celulas_graus": 280,
    "direcao_linha_graus": 261,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -378,8 +376,8 @@
    "rumo": 0.0,
    "lat": -22.692,
    "lon": -51.6656,
-   "a_montante": false,
-   "tempestade_simulada": true
+   "a_montante": true,
+   "tempestade_simulada": false
   },
   {
    "id": "anel045",
@@ -387,7 +385,7 @@
    "lat": -22.8503,
    "lon": -51.2497,
    "a_montante": false,
-   "tempestade_simulada": true
+   "tempestade_simulada": false
   },
   {
    "id": "anel090",
@@ -622,7 +620,7 @@
   {
    "hora": "2026-12-06T18:00",
    "wmaxshear": 270,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-06T19:00",
@@ -637,7 +635,7 @@
   {
    "hora": "2026-12-06T21:00",
    "wmaxshear": 246,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-06T22:00",
@@ -683,7 +681,7 @@
  "direcao_chegada": "oeste",
  "direcao_graus": 270,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 296,
+ "direcao_celulas_graus": 302,
  "avisos_inmet": [
   {
    "id": "56595",
