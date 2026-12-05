@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobre o Relato do Tempo — como funciona, metodologia e privacidade</title>
+<meta name="description" content="O Relato do Tempo junta relatos de moradores do Paraná e do Mato Grosso do Sul com o potencial de tempestade previsto. Veja como funciona, de onde vêm os dados, os limites e como tratamos a privacidade.">
+<meta property="og:title" content="Sobre o Relato do Tempo">
+<meta property="og:description" content="Relatos de moradores + potencial de tempestade previsto, no PR e no MS. Como funciona, limites e privacidade.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relatodotempo.com.br/sobre.html">
+<meta name="theme-color" content="#1d1b18">
+<link rel="icon" href="img/quero-quero.svg" type="image/svg+xml">
+<style>
+  :root{ --bg:#f4f2ee; --card:#fffdf9; --ink:#1d1b18; --muted:#6b665e; --line:#e3ded5; --n1:#d9a400; --n2:#e06a12; --n3:#c62828; --azul:#2a6fb0; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#141311; --card:#1d1c19; --ink:#f1ede6; --muted:#a39d93; --line:#2f2d29; } }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--azul)}
+  .faixa{background:var(--ink);color:var(--bg);font-size:.8rem;padding:7px 14px;text-align:center}
+  main{max-width:760px;margin:0 auto;padding:18px 18px 60px}
+  .volta{display:inline-block;margin-bottom:14px;font-size:.92rem}
+  header.capa{display:grid;grid-template-columns:1fr 130px;gap:16px;align-items:center;margin-bottom:8px}
+  h1{font-size:2rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.015em}
+  .lead{font-size:1.1rem;color:var(--muted);margin:0}
+  h2{font-size:1.3rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-size:1.05rem;margin:20px 0 4px}
+  p{margin:0 0 12px}
+  ul{padding-left:1.2em;margin:0 0 12px} li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .aviso{border-left:5px solid var(--n2)}
+  .q{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0 14px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .cta{display:inline-block;margin-top:8px;background:var(--azul);color:#fff;text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:700}
+  .rodape{margin-top:40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+  @media (max-width:600px){ header.capa{grid-template-columns:1fr 84px} h1{font-size:1.6rem} }
+</style>
+</head>
+<body>
+<div class="faixa"><b>Não é alerta oficial.</b> Alertas da Defesa Civil por SMS: envie seu CEP para <b>40199</b>. Emergência: <b>199</b> · <b>193</b>.</div>
+<main>
+  <a class="volta" href="/">← voltar ao mapa</a>
+
+  <header class="capa">
+    <div>
+      <h1>Sobre o Relato do Tempo</h1>
+      <p class="lead">Um mapa onde moradores do Paraná e do Mato Grosso do Sul contam o tempo que estão vendo agora, ao lado do potencial de tempestade previsto para as próximas horas.</p>
+    </div>
+    <img src="img/quero-quero.svg" alt="Quero-quero, o mascote do Relato do Tempo" width="130" height="130">
+  </header>
+
+  <h2>Por que existe</h2>
+  <p>Avisos meteorológicos cobrem áreas enormes: num mesmo dia de dezembro de 2026, a maioria dos avisos de tempestade do INMET que incluíam o Paraná ia do Sul até a Amazônia. Eles avisam bem que <i>pode</i> haver temporal, mas não dizem <i>onde ele de fato aconteceu</i>. Quem sabe isso é quem está no lugar.</p>
+  <p>O Relato do Tempo junta essas duas coisas: o que a previsão indica e o que as pessoas relatam, com a localização do aparelho e uma regra simples de confirmação entre vizinhos. Com o tempo, isso forma uma base de evidências: onde o temporal bateu, com que força, e se a previsão acertou.</p>
+
+  <h2>O que o portal mostra</h2>
+  <h3>Relatos de moradores</h3>
+  <p>Qualquer pessoa marca o que está vendo: vento (de calmo a vendaval), chuva (e há quanto tempo chove sem parar), granizo, raios e estragos. Cada relato aparece como uma bolinha no mapa por 24 horas.</p>
+  <ul>
+    <li><b>Confirmado:</b> 3 ou mais aparelhos diferentes relataram a até 5 km e com até 1 hora de diferença.</li>
+    <li><b>Não confirmado:</b> fenômeno forte (granizo, vendaval, estrago, alagamento) sem ninguém por perto para confirmar ainda.</li>
+    <li><b>Destoa da região:</b> o relato fica a dois ou mais graus do que os vizinhos relataram.</li>
+  </ul>
+
+  <h3>Potencial de tempestade</h3>
+  <p>Os quadrados coloridos (<span class="q" style="background:var(--n1)"></span>moderado, <span class="q" style="background:var(--n2)"></span>alto, <span class="q" style="background:var(--n3)"></span>muito alto) mostram onde o ambiente previsto favorece temporais. O cálculo combina a energia disponível para nuvens de tempestade com a força do vento em altitude, que é o que organiza as tempestades mais perigosas, e exige que o modelo simule chuva forte ou trovoada no local. Quadrados cinza indicam ambiente favorável sem disparo previsto.</p>
+  <p>O mapa usa o modelo europeu (ECMWF), em quadrados de cerca de 55 km, recalculado a cada 3 horas. Ao escolher uma cidade, o gráfico de colunas compara quatro modelos (europeu, americano, alemão e canadense) hora a hora, e o ⚡ marca as horas em que algum deles simula tempestade no local.</p>
+
+  <h3>Setas e vento</h3>
+  <p>As setas indicam para onde uma <b>linha de tempestades</b> tende a seguir. Elas usam o método de Corfidi (2003), que considera o vento entre 1,5 e 9 km de altura e a frente de ar frio que a própria linha empurra; por isso a seta nem sempre coincide com o vento na superfície. A camada "Vento" mostra a rajada máxima prevista pelo modelo, que <b>não inclui rajadas de temporal</b>: no vendaval de 2 de novembro de 2026 em Astorga, o modelo previa 35 km/h.</p>
+
+  <h2>Regras para um relato valer</h2>
+  <table>
+    <thead><tr><th>Situação</th><th>O que acontece</th></tr></thead>
+    <tbody>
+      <tr><td>Sem localização do aparelho, ou com erro maior que 2 km</td><td>Não é aceito</td></tr>
+      <tr><td>Fora do Paraná e do Mato Grosso do Sul</td><td>Não é aceito, por enquanto</td></tr>
+      <tr><td>Dois envios do mesmo aparelho em menos de 5 minutos</td><td>Vale o último (correção)</td></tr>
+      <tr><td>Mais de 6 relatos do mesmo aparelho no dia</td><td>Só os 6 primeiros entram na contagem</td></tr>
+      <tr><td>Mesmo aparelho em dois lugares distantes demais para o tempo passado</td><td>O segundo não entra na contagem</td></tr>
+      <tr><td>Combinação incoerente, como céu limpo com chuva forte</td><td>Não entra na contagem</td></tr>
+    </tbody>
+  </table>
+  <p>Não há login. O que impede abuso é a localização do aparelho, o limite de envios e a confirmação entre aparelhos diferentes.</p>
+
+  <div class="card aviso">
+    <h3 style="margin-top:0">O que o portal não é</h3>
+    <ul>
+      <li><b>Não é alerta oficial</b> e não substitui a Defesa Civil, o INMET ou o Simepar. Em emergência, ligue 199 ou 193.</li>
+      <li>Potencial previsto <b>não é certeza</b>. Temporais de verão nascem e morrem em poucos quilômetros, abaixo do que os modelos enxergam.</li>
+      <li>Relatos são percepções de pessoas. A confirmação entre vizinhos reduz erros, mas não os elimina.</li>
+    </ul>
+  </div>
+
+  <h2>Privacidade</h2>
+  <p>O portal foi feito para coletar o mínimo necessário, em linha com a Lei Geral de Proteção de Dados (LGPD).</p>
+  <ul>
+    <li><b>Não pedimos</b> nome, e-mail, telefone ou cadastro.</li>
+    <li><b>Guardamos</b>, por relato: a posição arredondada no próprio aparelho para cerca de 1 km, a hora, o que foi marcado e a precisão da localização informada pelo aparelho.</li>
+    <li>Cada aparelho gera um <b>código aleatório</b>, salvo só nele. Ele serve para contar aparelhos diferentes e barrar envios repetidos. <b>Nunca é publicado</b>: o mapa mostra apenas um resumo que muda todo dia e não permite seguir o aparelho de um dia para o outro.</li>
+    <li>Os relatos somem do mapa em 24 horas e ficam guardados, sem identificação pessoal, para estudo: comparar o que foi relatado com o que foi previsto e com os avisos oficiais.</li>
+    <li>O portal não usa cookies de publicidade nem ferramentas de rastreamento.</li>
+  </ul>
+
+  <h2>O mascote</h2>
+  <p>O quero-quero é a ave que todo mundo no campo conhece por gritar quando alguma coisa se aproxima. É a sentinela natural da região, e é isso que o portal quer ser: um grito coletivo quando o tempo fecha.</p>
+
+  <h2>Fontes e créditos</h2>
+  <ul>
+    <li>Previsão: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC-BY 4.0), a partir dos modelos ECMWF, GFS, ICON e GEM.</li>
+    <li>Avisos oficiais: <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>.</li>
+    <li>Radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>.</li>
+    <li>Municípios: IBGE, via <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a> (MIT). Mapa: Esri e Leaflet.</li>
+    <li>Corfidi, S. F. (2003). <i>Cold pools and MCS propagation</i>. Weather and Forecasting, 18(6), 997–1017.</li>
+  </ul>
+  <p>Projeto pessoal, sem fins comerciais, em fase piloto. Começou em Astorga (PR) e hoje cobre o Paraná e o Mato Grosso do Sul.</p>
+
+  <a class="cta" href="/">Ver o mapa e relatar</a>
+
+  <div class="rodape">Relato do Tempo · relatodotempo.com.br</div>
+</main>
+</body>
+</html>

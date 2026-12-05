@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://relatodotempo.com.br/">
 <meta name="theme-color" content="#1d1b18">
+<link rel="icon" href="img/quero-quero.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
   :root{
@@ -32,6 +33,25 @@
   .sub{margin:0;color:var(--muted);font-size:.8rem}
   .det-link{white-space:nowrap}
   .camadas{display:flex;gap:6px;flex:0 0 auto}
+  .ajuda{font-weight:700;min-width:36px;justify-content:center;font:inherit;font-weight:700;color:var(--ink)}
+  .bv-fundo{position:fixed;inset:0;z-index:1400;background:rgba(20,19,17,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .bv-fundo[hidden]{display:none}
+  .bv{position:relative;background:var(--card);border-radius:20px;width:min(460px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+  .bv-pular{position:absolute;top:10px;right:12px;z-index:2;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;padding:6px}
+  .bv-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+  .bv-trilho::-webkit-scrollbar{display:none}
+  .bv-cartao{flex:0 0 100%;scroll-snap-align:center;padding:26px 24px 8px;overflow-y:auto}
+  .bv-cartao h2{margin:6px 0 10px;font-size:1.3rem;line-height:1.2}
+  .bv-cartao p{margin:0 0 10px;line-height:1.45}
+  .bv-mascote{display:block;margin:0 auto 4px}
+  .bv-mascote.pequeno{margin:0 0 0 auto}
+  .bv-aviso{font-size:.85rem;background:var(--bg);border-radius:10px;padding:8px 10px}
+  .bv-lista{list-style:none;padding:0;margin:0 0 10px}
+  .bv-lista li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.4}
+  .bv-lista .q{margin-right:2px}
+  .bv-rodape{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 18px}
+  .bv-pontos i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px}
+  .bv-pontos i.on{background:var(--azul)}
   .windy{text-decoration:none;white-space:nowrap}
   .cid-vento{margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.88rem;line-height:1.35}
   .cid-vento .muted{font-size:.78rem}
@@ -181,8 +201,10 @@
     <div class="camadas">
       <label class="alterna"><input type="checkbox" id="ver-radar" checked> Radar</label>
       <label class="alterna"><input type="checkbox" id="ver-vento"> Vento</label>
+      <button type="button" class="alterna ajuda" id="abrir-ajuda" aria-label="Como usar o portal" title="Como usar">?</button>
       <a class="alterna windy" id="topo-windy" href="https://www.windy.com/?-23.2,-51.7,7" target="_blank" rel="noopener" title="Abre a mesma região no Windy">Windy ↗</a>
     </div>
+    <a class="small det-link" href="sobre.html">sobre o projeto</a>
     <a class="small det-link" href="painel.html">análise detalhada →</a>
   </header>
 
@@ -261,11 +283,47 @@
     Projeto pessoal, sem fins comerciais. Previsão: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC-BY 4.0), a partir do ECMWF.
     Avisos: <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>. Radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>.
     Municípios: IBGE (<a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a>, MIT). Mapa: Esri, Leaflet.
+    <br><a href="sobre.html">Sobre o projeto, metodologia e privacidade</a>
     <br><button type="button" class="btn sec" id="compartilhar" style="margin-top:8px;padding:7px 14px;font-size:.85rem">Compartilhar o portal</button>
   </div>
 </main>
 
 <button type="button" class="relatar" id="abrir">📍 Relatar agora</button>
+
+<div class="bv-fundo" id="bv" hidden role="dialog" aria-modal="true" aria-labelledby="bv-titulo">
+  <div class="bv">
+    <button type="button" class="bv-pular" id="bv-pular">Pular</button>
+    <div class="bv-trilho" id="bv-trilho">
+      <section class="bv-cartao">
+        <img src="img/quero-quero.svg" alt="" class="bv-mascote" width="120" height="120">
+        <h2 id="bv-titulo">Oi! Eu sou o quero-quero.</h2>
+        <p>Igual a mim no campo, este portal dá o grito quando o tempo fecha: <b>moradores contam o que estão vendo</b> (vento, chuva, granizo) e o mapa mostra onde o ambiente favorece temporal nas próximas horas.</p>
+        <p class="bv-aviso">Não é alerta oficial. Alertas da Defesa Civil: envie seu CEP por SMS para <b>40199</b>.</p>
+      </section>
+      <section class="bv-cartao">
+        <h2>Como ler</h2>
+        <ul class="bv-lista">
+          <li><span class="q" style="background:var(--n1)"></span><span class="q" style="background:var(--n2)"></span><span class="q" style="background:var(--n3)"></span> <b>Quadrados coloridos:</b> potencial de tempestade (moderado, alto, muito alto).</li>
+          <li><b>➜ Setas:</b> para onde uma linha de tempestades tende a seguir.</li>
+          <li><b>Colunas com ⚡:</b> hora a hora na sua cidade; o raio marca tempestade simulada no local.</li>
+          <li><b>Bolinhas:</b> relatos. Contorno forte = <b>3 ou mais pessoas</b> confirmaram a até 5 km.</li>
+        </ul>
+        <p class="small muted">É previsão de modelo, não certeza. Na dúvida, olhe o radar e os avisos oficiais logo abaixo do mapa.</p>
+      </section>
+      <section class="bv-cartao">
+        <img src="img/quero-quero.svg" alt="" class="bv-mascote pequeno" width="80" height="80">
+        <h2>Viu o tempo virar? Conte.</h2>
+        <p>Toque em <b>📍 Relatar</b>, marque o que está acontecendo e envie. Leva 10 segundos.</p>
+        <p>O relato usa a localização do seu aparelho, <b>arredondada para cerca de 1 km</b>, para valer como evidência. Não pedimos nome, e-mail nem telefone.</p>
+        <p class="small muted">Cada relato ajuda a mostrar onde o temporal realmente bateu. <a href="sobre.html">Saiba mais sobre o projeto</a>.</p>
+      </section>
+    </div>
+    <div class="bv-rodape">
+      <div class="bv-pontos" id="bv-pontos" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button type="button" class="btn" id="bv-prox">Próximo</button>
+    </div>
+  </div>
+</div>
 
 <div class="fundo" id="fundo" hidden>
   <form class="folha" id="form" novalidate aria-labelledby="titulo-form">
@@ -932,6 +990,29 @@ $("compartilhar").addEventListener("click", async () => {
     else { await navigator.clipboard.writeText(dados.url); $("compartilhar").textContent = "Link copiado!"; }
   }catch(e){}
 });
+
+/* ---------------- boas-vindas (primeira visita; "?" reabre) ---------------- */
+const CHAVE_BV = "relatodotempo:boasvindas:v1";
+const bvTrilho = $("bv-trilho"), bvPontos = [...$("bv-pontos").children];
+function bvIndice(){ return Math.round(bvTrilho.scrollLeft / Math.max(1, bvTrilho.clientWidth)); }
+function bvAtualizar(){
+  const i = bvIndice();
+  bvPontos.forEach((p, k) => p.classList.toggle("on", k === i));
+  $("bv-prox").textContent = i >= bvPontos.length - 1 ? "Ver o mapa" : "Próximo";
+}
+function bvAbrir(){ $("bv").hidden = false; bvTrilho.scrollLeft = 0; bvAtualizar(); $("bv-prox").focus(); }
+function bvFechar(){ $("bv").hidden = true; try{ localStorage.setItem(CHAVE_BV, "1"); }catch(e){} }
+bvTrilho.addEventListener("scroll", () => requestAnimationFrame(bvAtualizar));
+$("bv-prox").addEventListener("click", () => {
+  const i = bvIndice();
+  if (i >= bvPontos.length - 1) bvFechar();
+  else bvTrilho.scrollTo({left: (i + 1) * bvTrilho.clientWidth, behavior: "smooth"});
+});
+$("bv-pular").addEventListener("click", bvFechar);
+$("bv").addEventListener("click", e => { if (e.target.id === "bv") bvFechar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("bv").hidden) bvFechar(); });
+$("abrir-ajuda").addEventListener("click", bvAbrir);
+try{ if (!localStorage.getItem(CHAVE_BV) && !/[?&]sem-boas-vindas/.test(location.search)) setTimeout(bvAbrir, 400); }catch(e){}
 
 carregarGrade(); carregarAvisos(); carregarRelatos(); municipios(); atualizarWindy();
 // a primeira dobra nunca fica vazia: última cidade escolhida ou Astorga (piloto)
