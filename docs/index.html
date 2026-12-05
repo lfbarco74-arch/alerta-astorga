@@ -87,7 +87,10 @@
   .sev{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
   .graf-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
   .graf-cab .seg button{padding:4px 9px;font-size:.8rem}
-  #grafico svg{width:100%;height:auto;display:block;margin-top:4px}
+  #grafico{flex:1 1 auto;min-height:150px;position:relative}
+  #grafico svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #grafico > p{margin:8px 0 0}
+  @media (max-width:960px){ #grafico{flex:none;height:180px} }
   .rot-seta{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.78rem;font-weight:600;box-shadow:none}
   .rot-seta:before{display:none}
   .fontes{margin-top:10px;font-size:.9rem}
@@ -167,6 +170,7 @@
         </div>
       </div>
       <div id="grafico"></div>
+      <p class="small muted" id="graf-vazio" style="margin:4px 0 0" hidden></p>
       <p class="small muted graf-nota">Barras: energia × vento em altitude (mediana de 4 modelos). ⚡ = tempestade simulada no local.</p>
       <div class="resumo" id="resumo" aria-live="polite"><span class="num muted">carregando relatos…</span></div>
       <button type="button" class="btn relatar-lado" id="abrir-lado">📍 Relatar o tempo aqui</button>
@@ -485,8 +489,9 @@ function grafico(){
   const el = $("grafico");
   if (!CIDADE){ el.innerHTML = ""; return; }
   const serie = (CIDADE.serie || []).slice(0, HORAS_GRAF);
-  if (!serie.length){ el.innerHTML = `<p class="muted small">${CIDADE.carregando ? "Calculando…" : "Sem dados de modelo agora."}</p>`; return; }
-  const W = Math.max(300, Math.round(el.clientWidth || 380)), H = Math.round(Math.min(220, Math.max(150, W * 0.42)));
+  if (!serie.length){ $("graf-vazio").hidden = true; el.innerHTML = `<p class="muted small">${CIDADE.carregando ? "Calculando…" : "Sem dados de modelo agora."}</p>`; return; }
+  // ocupa o espaço que a coluna deixa livre (na tela larga) ou 180 px (celular)
+  const W = Math.max(280, Math.round(el.clientWidth || 380)), H = Math.max(140, Math.round(el.clientHeight || 180));
   const pad = {l: 64, r: 4, t: 16, b: 26};
   const max = Math.max(1400, ...serie.map(p => p.ws || 0));
   const bw = (W - pad.l - pad.r) / serie.length;
@@ -509,8 +514,10 @@ function grafico(){
         `<text x="${x}" y="${H - 8}" font-size="11" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
     }
   });
-  const vazio = serie.every(p => !p.ws);
-  el.innerHTML = svg + "</svg>" + (vazio ? `<p class="small muted" style="margin:2px 0 0">Nas próximas ${HORAS_GRAF} h os modelos não preveem energia para nuvens de tempestade aqui${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua, sem temporal.</p>` : "");
+  const vazio = serie.every(p => !p.ws), av = $("graf-vazio");
+  el.innerHTML = svg + "</svg>";
+  av.hidden = !vazio;
+  av.textContent = vazio ? `Nas próximas ${HORAS_GRAF} h os modelos não preveem energia para nuvens de tempestade aqui${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua, sem temporal.` : "";
 }
 function textoCidade(){
   const c = CIDADE, el = $("cidade-txt"), card = $("cidade");
@@ -687,7 +694,7 @@ function resumir(){
       `<span class="num"><b>${aps.size}</b>aparelho${aps.size === 1 ? "" : "s"}</span>` +
       `<span class="num"><b>${conf}</b>confirmado${conf === 1 ? "" : "s"} por 3+ pessoas</span>` +
       (fortes ? `<span class="num"><b>${fortes}</b>com fenômeno forte</span>` : "")
-    : `<span class="num">Nenhum relato nas últimas 24 h. Seja o primeiro: toque em <b style="font-size:1em">Relatar agora</b>.</span>`;
+    : `<span class="num">Nenhum relato nas últimas 24 h. Viu algo? Seja o primeiro.</span>`;
 }
 async function carregarRelatos(){
   try{
