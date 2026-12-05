@@ -490,6 +490,9 @@ function grafico(){
   if (!CIDADE){ el.innerHTML = ""; return; }
   const serie = (CIDADE.serie || []).slice(0, HORAS_GRAF);
   if (!serie.length){ $("graf-vazio").hidden = true; el.innerHTML = `<p class="muted small">${CIDADE.carregando ? "Calculando…" : "Sem dados de modelo agora."}</p>`; return; }
+  const vazio = serie.every(p => !p.ws), av = $("graf-vazio");
+  av.hidden = !vazio;
+  av.textContent = vazio ? `Nas próximas ${HORAS_GRAF} h os modelos não preveem energia para nuvens de tempestade aqui${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua, sem temporal.` : "";
   // ocupa o espaço que a coluna deixa livre (na tela larga) ou 180 px (celular)
   const W = Math.max(280, Math.round(el.clientWidth || 380)), H = Math.max(140, Math.round(el.clientHeight || 180));
   const pad = {l: 64, r: 4, t: 16, b: 26};
@@ -514,10 +517,8 @@ function grafico(){
         `<text x="${x}" y="${H - 8}" font-size="11" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
     }
   });
-  const vazio = serie.every(p => !p.ws), av = $("graf-vazio");
   el.innerHTML = svg + "</svg>";
-  av.hidden = !vazio;
-  av.textContent = vazio ? `Nas próximas ${HORAS_GRAF} h os modelos não preveem energia para nuvens de tempestade aqui${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua, sem temporal.` : "";
+  el.dataset.tam = `${W}x${H}`;
 }
 function textoCidade(){
   const c = CIDADE, el = $("cidade-txt"), card = $("cidade");
@@ -866,6 +867,11 @@ carregarGrade(); carregarAvisos(); carregarRelatos(); municipios(); atualizarWin
   analisarCidade(u);
 })();
 $("abrir-lado").addEventListener("click", abrir);
+// redesenha o gráfico quando a caixa dele muda de tamanho (layout, rotação do celular)
+if (window.ResizeObserver) new ResizeObserver(() => {
+  const el = $("grafico"), t = `${Math.max(280, Math.round(el.clientWidth))}x${Math.max(140, Math.round(el.clientHeight))}`;
+  if (el.dataset.tam && el.dataset.tam !== t) grafico();
+}).observe($("grafico"));
 let tRes = null;
 addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(() => { M.invalidateSize(); grafico(); }, 150); });
 setTimeout(() => M.invalidateSize(), 300);
