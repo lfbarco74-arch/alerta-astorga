@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-05T08:07-03:00",
+ "gerado_em": "2026-12-05T08:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -19,7 +19,7 @@
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 3.5,
+    "precip_max_mm_h": 3.3,
     "isoterma0_min_m": 4430
    },
    "por_modelo": {
@@ -96,7 +96,7 @@
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 3.5,
+    "precip_max_mm_h": 3.3,
     "isoterma0_min_m": 4430
    },
    "por_modelo": {
@@ -177,7 +177,7 @@
     "wmaxshear": 0,
     "cape": 0,
     "cisalhamento_ms": 0.0,
-    "precip_max_mm_h": 4.2,
+    "precip_max_mm_h": 10.1,
     "isoterma0_min_m": 4460
    },
    "por_modelo": {
@@ -200,7 +200,7 @@
     "gfs_seamless": {
      "nivel": 0,
      "wmaxshear": 0,
-     "gatilho_local": false,
+     "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": null,
      "localidade_pico": "sede"
@@ -427,7 +427,7 @@
    "lat": -22.8503,
    "lon": -52.0815,
    "a_montante": true,
-   "tempestade_simulada": true
+   "tempestade_simulada": false
   }
  ],
  "serie_horaria": [
@@ -464,7 +464,7 @@
   {
    "hora": "2026-12-05T14:00",
    "wmaxshear": 0,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-05T15:00",
@@ -479,12 +479,12 @@
   {
    "hora": "2026-12-05T17:00",
    "wmaxshear": 0,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-05T18:00",
    "wmaxshear": 0,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-05T19:00",
@@ -664,7 +664,7 @@
   {
    "hora": "2026-12-07T06:00",
    "wmaxshear": 384,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-07T07:00",
