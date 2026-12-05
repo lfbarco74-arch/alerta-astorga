@@ -40,7 +40,7 @@ export default async (req: Request, _context: Context) => {
     })));
     return Response.json(
       { horas, total: relatos.length, relatos },
-      { headers: { "Cache-Control": "public, max-age=60", "Netlify-CDN-Cache-Control": "public, s-maxage=60, stale-while-revalidate=60" } },
+      { headers: { "Cache-Control": "public, max-age=30", "Netlify-CDN-Cache-Control": "public, s-maxage=30" } }, // relato novo aparece para todos em até ~30 s + a recarga da página
     );
   } catch (e) {
     console.error("falha ao listar relatos", e);

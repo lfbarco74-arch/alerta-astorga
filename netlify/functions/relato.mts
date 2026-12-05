@@ -2,6 +2,7 @@
 // Sem nome, sem IP guardado; localização arredondada a ~1 km. Um blob por relato (nada de ler-modificar-gravar).
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
+import { aplicar } from "../lib/regras.mts";
 
 // Versão 2: cada fenômeno com a própria escala (não existe "vendaval fraco").
 const CEU = ["limpo", "parcial", "nublado", "neblina"];
@@ -71,7 +72,12 @@ export default async (req: Request, _context: Context) => {
     console.error("falha ao gravar relato", e);
     return erro("não foi possível salvar agora, tente de novo", 500);
   }
-  return Response.json({ ok: true, id });
+  // devolve o relato no formato público (sem o código do aparelho) para o mapa de quem enviou mostrar na hora,
+  // sem esperar o cache da listagem; a avaliação com os vizinhos chega na próxima atualização
+  const [avaliado] = aplicar([registro]);
+  let relato = null;
+  if (avaliado?.mapa) { const { aparelho: _a, mapa: _m, ...pub } = avaliado; relato = { ...pub, ap: null }; }
+  return Response.json({ ok: true, id, relato });
 };
 
 export const config: Config = {

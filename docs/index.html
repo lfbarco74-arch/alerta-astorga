@@ -849,11 +849,20 @@ function resumir(){
       (fortes ? `<span class="num"><b>${fortes}</b>com fenômeno forte</span>` : "")
     : `<span class="num">Nenhum relato nas últimas 24 h. Viu algo? Seja o primeiro.</span>`;
 }
+// relatos enviados deste aparelho ficam no mapa até a listagem do servidor (que tem cache curto) trazê-los
+let PROPRIOS = [];
+function juntarProprios(){
+  const agora = Date.now();
+  PROPRIOS = PROPRIOS.filter(p => agora - p.chegou < 10 * 60e3);
+  const ids = new Set(RELATOS.map(r => r.id));
+  for (const p of PROPRIOS) if (!ids.has(p.r.id)) RELATOS.push(p.r);
+}
 async function carregarRelatos(){
   try{
     const r = await fetch("/api/relatos?horas=24", {cache: "no-store"});
     if (r.ok) RELATOS = (await r.json()).relatos || [];
   }catch(e){}
+  juntarProprios();
   desenharRelatos(); resumir();
 }
 
@@ -1078,6 +1087,7 @@ $("form").addEventListener("submit", async e => {
     msg.textContent = "Obrigado! Relato registrado.";
     const pos = [Math.round(gps.lat * 100) / 100, Math.round(gps.lon * 100) / 100];
     limpar();
+    if (j.relato){ PROPRIOS.push({r: {...j.relato, ap: j.relato.ap || "este-aparelho"}, chegou: Date.now()}); juntarProprios(); desenharRelatos(); resumir(); }
     const recarga = carregarRelatos();
     setTimeout(async () => { fechar(); M.setView(pos, Math.max(M.getZoom(), 11)); await recarga; destacarNovo(pos); }, 1200);
   }catch(err){ contarBarrado("sem_conexao"); avisar("Sem conexão.", "O relato não saiu. Confira a internet e toque em Enviar de novo.", "erro", false); $("enviar").disabled = false; }
@@ -1135,7 +1145,7 @@ addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(() => {
 setTimeout(() => M.invalidateSize(), 300);
 ligarRadar({target: $("ver-radar")});
 setInterval(() => { if ($("ver-radar").checked) ligarRadar({target: $("ver-radar")}); }, 10 * 60e3);
-setInterval(carregarRelatos, 3 * 60e3);
+setInterval(carregarRelatos, 2 * 60e3);
 setInterval(() => { carregarGrade(); carregarAvisos(); }, 30 * 60e3);
 </script>
 </body>
