@@ -58,6 +58,9 @@
   .avisos li{padding:4px 0;border-top:1px solid var(--line)}
   .sev{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
   .cidade{margin:0 0 8px;border-left:5px solid var(--c, var(--line))}
+  .graf-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+  .graf-cab .seg button{padding:4px 9px;font-size:.8rem}
+  #grafico svg{width:100%;height:auto;display:block;margin-top:4px}
   .rot-seta{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.78rem;font-weight:600;box-shadow:none}
   .rot-seta:before{display:none}
   .fontes{margin-top:10px;font-size:.9rem}
@@ -129,6 +132,14 @@
   <div class="card cidade" id="cidade" hidden>
     <div class="av-topo"><b id="cidade-nome"></b><a class="small" id="cidade-det" href="painel.html">análise detalhada →</a></div>
     <div class="small" id="cidade-txt" style="margin-top:4px"></div>
+    <div class="graf-cab">
+      <span class="small muted">Potencial hora a hora</span>
+      <div class="seg" id="graf-horas" role="group" aria-label="Período do gráfico">
+        <button type="button" data-h="12">12 h</button><button type="button" data-h="24" class="on">24 h</button><button type="button" data-h="48">48 h</button>
+      </div>
+    </div>
+    <div id="grafico"></div>
+    <p class="small muted" style="margin:4px 0 0">Barras: energia × cisalhamento do vento (mediana dos 4 modelos). Cor forte e ⚡ = algum modelo simula tempestade no local. Toque nas barras para ver a hora.</p>
   </div>
   <div class="barra">
     <span class="small muted">Potencial de tempestade:</span>
@@ -432,6 +443,41 @@ function desenharSeta(){
   L.tooltip({permanent: true, direction: "center", className: "rot-seta", interactive: false})
     .setLatLng(destino(lat, lon, graus, 72)).setContent(`linha chega pelo ${rosa(graus)}`).addTo(camSeta);
 }
+let HORAS_GRAF = 24;
+document.querySelectorAll("#graf-horas button").forEach(b => b.addEventListener("click", () => {
+  HORAS_GRAF = +b.dataset.h;
+  document.querySelectorAll("#graf-horas button").forEach(x => x.classList.toggle("on", x === b));
+  grafico();
+}));
+function grafico(){
+  const el = $("grafico");
+  if (!CIDADE){ el.innerHTML = ""; return; }
+  const serie = (CIDADE.serie || []).slice(0, HORAS_GRAF);
+  if (!serie.length){ el.innerHTML = `<p class="muted small">${CIDADE.carregando ? "Calculando…" : "Sem dados de modelo agora."}</p>`; return; }
+  const W = 1100, H = 230, pad = {l: 62, r: 8, t: 18, b: 30};
+  const max = Math.max(1400, ...serie.map(p => p.ws || 0));
+  const bw = (W - pad.l - pad.r) / serie.length;
+  const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
+  const cor = v => v >= 1200 ? "var(--n3)" : v >= 800 ? "var(--n2)" : v >= 500 ? "var(--n1)" : "#8fb9a0";
+  const passo = HORAS_GRAF <= 12 ? 2 : HORAS_GRAF <= 24 ? 3 : 6;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Potencial de tempestade em ${esc(CIDADE.nome)} nas próximas ${HORAS_GRAF} horas">`;
+  [[500, "moderado"], [800, "alto"], [1200, "muito alto"]].forEach(([v, t]) => {
+    svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/>` +
+      `<text x="${pad.l - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="var(--muted)">${t}</text>`;
+  });
+  serie.forEach((p, i) => {
+    const v = p.ws || 0, x = pad.l + i * bw, d = new Date(p.hora), h = d.getHours();
+    const quando = d.toLocaleString("pt-BR", {weekday: "short", hour: "2-digit", minute: "2-digit"});
+    svg += `<rect x="${x + 1}" y="${y(v)}" width="${Math.max(1, bw - 2)}" height="${H - pad.b - y(v)}" rx="2" fill="${cor(v)}" opacity="${p.gat ? 1 : .45}"><title>${quando}: ${v}${p.gat ? " · tempestade simulada" : ""}</title></rect>`;
+    if (p.gat && bw >= 9) svg += `<text x="${x + bw / 2}" y="${y(v) - 4}" font-size="${HORAS_GRAF <= 12 ? 14 : 11}" text-anchor="middle">⚡</text>`;
+    if (h % passo === 0){
+      const rot = h === 0 ? d.toLocaleDateString("pt-BR", {weekday: "short"}).replace(".", "") : h + "h";
+      svg += `<line x1="${x}" x2="${x}" y1="${H - pad.b}" y2="${H - pad.b + 4}" stroke="var(--muted)"/>` +
+        `<text x="${x}" y="${H - 10}" font-size="12" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
+    }
+  });
+  el.innerHTML = svg + "</svg>";
+}
 function textoCidade(){
   const c = CIDADE, el = $("cidade-txt"), card = $("cidade");
   if (!c) return;
@@ -440,12 +486,12 @@ function textoCidade(){
   const quando = BLOCO === "max" ? "nas próximas 24 h" : "no período escolhido";
   const pot = !g ? "fora da grade de potencial" : n > 0 ? `<b>${NOMES[n].toLowerCase()}</b> de tempestade ${quando}` :
     g.amb >= ((GRADE && GRADE.ambiente_sem_disparo_min) || 500) ? `ambiente favorável, sem disparo previsto ${quando}` : `potencial baixo ${quando}`;
-  if (c.carregando){ el.innerHTML = `Na região: ${pot}. Calculando a direção de chegada…`; return; }
+  if (c.carregando){ el.innerHTML = `Na região: ${pot}. Calculando a direção de chegada…`; grafico(); return; }
   const seta = c.dir != null
     ? `Se houver temporal, a linha tende a chegar pelo <b>${rosa(c.dir)}</b>${c.pico ? `; ambiente mais favorável por volta das ${hhLocal(c.pico)} (${diaLocal(c.pico)})` : ""}.`
     : "Não foi possível calcular a direção de chegada agora.";
   el.innerHTML = `Na região: ${pot}. ${seta}` + (n > 0 ? "" : ' <span class="muted">Seta tracejada: direção válida só se algo se formar.</span>');
-  desenharSeta();
+  desenharSeta(); grafico();
 }
 async function analisarCidade(m){
   const meu = ++pedidoCidade;
@@ -456,16 +502,17 @@ async function analisarCidade(m){
   try{
     const vars = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m",
       ...[850, 700, 500, 300].flatMap(n => [`wind_speed_${n}hPa`, `wind_direction_${n}hPa`])];
-    const q = new URLSearchParams({latitude: m.lat, longitude: m.lon, hourly: vars.join(","), models: MODELOS.join(","), forecast_hours: 25, timezone: "GMT"});
+    const q = new URLSearchParams({latitude: m.lat, longitude: m.lon, hourly: vars.join(","), models: MODELOS.join(","), forecast_hours: 49, timezone: "GMT"});
     const j = await fetch("https://api.open-meteo.com/v1/forecast?" + q).then(r => r.json());
     if (meu !== pedidoCidade) return;
-    const h = j.hourly || {}, perfis = {}, picos = [];
+    const h = j.hourly || {}, perfis = {}, picos = [], series = [];
     for (const mo of MODELOS){
       const g = v => h[`${v}_${mo}`] || [];
       const s = {cape: g("cape"), v10: g("wind_speed_10m"), d10: g("wind_direction_10m"), v500: g("wind_speed_500hPa"),
         d500: g("wind_direction_500hPa"), precip: g("precipitation"), wcode: g("weather_code")};
       if (!s.cape.some(x => x !== null) || !g("wind_speed_850hPa").some(x => x !== null)) continue;
       perfis[mo] = Object.fromEntries([850, 700, 500, 300].flatMap(n => [["v" + n, g(`wind_speed_${n}hPa`)], ["d" + n, g(`wind_direction_${n}hPa`)]]));
+      series.push(s);
       const a = Indice.ambienteNaJanela(s, 0, 25, LIM);
       if (a.hora !== null && a.ws > 0) picos.push(a.hora);
     }
@@ -473,7 +520,16 @@ async function analisarCidade(m){
     picos.sort((a, b) => a - b);
     const pk = picos.length ? picos[Math.floor(picos.length / 2)] : null;
     const dir = pk !== null ? Indice.direcaoLinha(perfis, Math.max(0, pk - 2), pk + 3) : Indice.direcaoLinha(perfis, 0, 25);
-    CIDADE = {...CIDADE, carregando: false, dir, pico: pk !== null && h.time ? h.time[pk] + ":00Z" : null};
+    // série horária para o gráfico: mediana do índice entre os modelos; ⚡ quando algum simula tempestade no local
+    const serie = (h.time || []).map((t, k) => {
+      const ws = series.map(s => {
+        const w = Indice.wmaxshear(s.cape[k], Indice.cisalhamento(s.v500[k], s.d500[k], s.v10[k], s.d10[k]));
+        return (w !== null && (s.cape[k] || 0) >= LIM.cape_minimo) ? w : 0;
+      }).sort((a, b) => a - b);
+      const med = ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
+      return {hora: t + ":00Z", ws: Math.round(med || 0), gat: series.some(s => Indice.gatilhoNaJanela(s, k, k + 1, LIM))};
+    });
+    CIDADE = {...CIDADE, carregando: false, dir, serie, pico: pk !== null && h.time ? h.time[pk] + ":00Z" : null};
   }catch(e){ if (meu === pedidoCidade) CIDADE = {...CIDADE, carregando: false}; }
   if (meu === pedidoCidade) textoCidade();
 }
@@ -514,7 +570,7 @@ async function carregarAvisos(){
   $("avisos").hidden = !AVISOS.length;
   if (!AVISOS.length) return;
   const fortes = AVISOS.filter(a => a.severidade !== "Moderate").length;
-  $("av-resumo").innerHTML = `<b>${AVISOS.length} aviso${AVISOS.length > 1 ? "s" : ""} oficial${AVISOS.length > 1 ? "is" : ""} do INMET</b> em vigor que incluem o PR ou o MS` + (fortes ? ` (${fortes} laranja ou vermelho)` : "");
+  $("av-resumo").innerHTML = `<b>${AVISOS.length} aviso${AVISOS.length > 1 ? "s" : ""} ${AVISOS.length > 1 ? "oficiais" : "oficial"} do INMET</b> em vigor que ${AVISOS.length > 1 ? "incluem" : "inclui"} o PR ou o MS` + (fortes ? ` (${fortes} laranja ou vermelho)` : "");
   const quando = iso => new Date(iso).toLocaleString("pt-BR", {weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit"});
   $("av-lista").innerHTML = AVISOS.map(a => `<li><span class="sev" style="background:${(SEV[a.severidade] || ["#888"])[0]}"></span>${esc(a.evento || a.titulo)}, ${esc((SEV[a.severidade] || ["", a.severidade])[1])}, até ${esc(quando(a.fim))} · <a href="${esc(a.link)}" target="_blank" rel="noopener">ver</a></li>`).join("");
   desenharAvisos();
