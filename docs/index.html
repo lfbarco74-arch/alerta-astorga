@@ -476,7 +476,8 @@ function grafico(){
         `<text x="${x}" y="${H - 10}" font-size="12" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
     }
   });
-  el.innerHTML = svg + "</svg>";
+  const vazio = serie.every(p => !p.ws);
+  el.innerHTML = svg + "</svg>" + (vazio ? `<p class="small muted" style="margin:2px 0 0">Nas próximas ${HORAS_GRAF} h os modelos não preveem energia para nuvens de tempestade aqui${HORAS_GRAF < 48 ? " (veja 48 h)" : ""}. Chuva, se houver, tende a ser contínua, sem temporal.</p>` : "");
 }
 function textoCidade(){
   const c = CIDADE, el = $("cidade-txt"), card = $("cidade");
