@@ -25,10 +25,38 @@
   a{color:inherit}
   .faixa{position:sticky;top:0;z-index:1200;background:var(--ink);color:var(--bg);font-size:.82rem;line-height:1.35;padding:7px 14px;text-align:center}
   .faixa b{font-weight:700}
-  main{max-width:1100px;margin:0 auto;padding:14px 14px 110px}
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
-  .sub{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+  main{max-width:1320px;margin:0 auto;padding:10px 16px 110px}
+  .topo{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .marca{flex:0 0 auto;margin-right:6px}
+  h1{font-size:1.25rem;margin:0;letter-spacing:-.01em;line-height:1.2}
+  .sub{margin:0;color:var(--muted);font-size:.8rem}
+  .det-link{white-space:nowrap}
+  /* primeira dobra: cidade + gráfico à esquerda, mapa à direita */
+  .hero{display:grid;grid-template-columns:minmax(340px,410px) 1fr;gap:12px;height:clamp(520px,calc(100vh - 128px),780px)}
+  .cidade{display:flex;flex-direction:column;min-height:0;overflow:auto;border-left:6px solid var(--c, var(--line));padding:14px 16px}
+  .cid-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .cidade h2{margin:0;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em}
+  .cid-pot{margin:8px 0 2px;font-size:1.05rem;font-weight:650;line-height:1.3}
+  .cid-pot .ponto{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--c, #9a9389)}
+  .cid-txt{margin:0;color:var(--ink);opacity:.85}
+  .graf-nota{margin:2px 0 8px}
+  .cidade .resumo{margin:auto 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+  .relatar-lado{width:100%;padding:14px;font-size:1.02rem}
+  .mapa-col{display:flex;flex-direction:column;min-height:0}
+  .mapa-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .mapa-col #mapa{flex:1;min-height:0;height:auto}
+  .seg.mini button{padding:5px 10px;font-size:.8rem}
+  @media (max-width:960px){
+    .topo{flex-wrap:wrap}
+    .marca{flex:1 1 100%}
+    .det-link{display:none}
+    .hero{grid-template-columns:1fr;height:auto}
+    .cidade{overflow:visible}
+    .cidade .resumo{margin-top:6px}
+    .relatar-lado{display:none}
+    .mapa-col #mapa{flex:none;height:58vh;min-height:340px}
+  }
+  @media (min-width:961px){ .relatar{display:none} }
   .muted{color:var(--muted)} .small{font-size:.85rem}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
   .resumo{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
@@ -46,19 +74,18 @@
   .seg button:last-child{border-right:0}
   .seg button.on{background:var(--ink);color:var(--bg)}
   .alterna{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--card);cursor:pointer;user-select:none}
-  #mapa{height:min(600px,64vh);min-height:360px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+  #mapa{border-radius:12px;border:1px solid var(--line);overflow:hidden}
   .leaflet-container{font:inherit}
-  .legenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 0;color:var(--muted);font-size:.8rem}
+  .legenda{display:flex;flex-wrap:wrap;gap:3px 12px;margin:6px 2px 0;color:var(--muted);font-size:.76rem}
   .q{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;opacity:.75}
   .b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #333}
   .b.nc{border-style:dashed;opacity:.6} .b.ds{opacity:.35}
-  .avisos{margin-top:10px;font-size:.9rem}
+  .avisos{margin-top:14px;font-size:.9rem}
   .av-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .avisos ul{margin:8px 0 0;padding-left:0;list-style:none}
   .avisos li{padding:4px 0;border-top:1px solid var(--line)}
   .sev{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
-  .cidade{margin:0 0 8px;border-left:5px solid var(--c, var(--line))}
-  .graf-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+  .graf-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
   .graf-cab .seg button{padding:4px 9px;font-size:.8rem}
   #grafico svg{width:100%;height:auto;display:block;margin-top:4px}
   .rot-seta{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.78rem;font-weight:600;box-shadow:none}
@@ -111,54 +138,59 @@
   Alertas da Defesa Civil por SMS: envie seu CEP para <b>40199</b>. Emergência: <b>199</b> (Defesa Civil) · <b>193</b> (Bombeiros).
 </div>
 <main>
-  <header>
-    <div>
+  <header class="topo">
+    <div class="marca">
       <h1>Relato do Tempo</h1>
-      <p class="sub">O que as pessoas estão vendo agora no Paraná e no Mato Grosso do Sul.</p>
+      <p class="sub">O que as pessoas estão vendo agora no PR e no MS</p>
     </div>
-    <a class="small" href="painel.html">ver análise detalhada →</a>
-  </header>
-
-  <div class="resumo" id="resumo" aria-live="polite"><span class="num muted">carregando relatos…</span></div>
-
-  <div class="barra">
     <div class="busca">
-      <input type="search" id="busca" placeholder="Buscar cidade do PR ou do MS…" autocomplete="off" spellcheck="false"
+      <input type="search" id="busca" placeholder="Sua cidade (PR ou MS)…" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-label="Buscar cidade do Paraná ou do Mato Grosso do Sul">
       <ul id="busca-lista" role="listbox" hidden></ul>
     </div>
     <label class="alterna"><input type="checkbox" id="ver-radar" checked> Radar</label>
-  </div>
-  <div class="card cidade" id="cidade" hidden>
-    <div class="av-topo"><b id="cidade-nome"></b><a class="small" id="cidade-det" href="painel.html">análise detalhada →</a></div>
-    <div class="small" id="cidade-txt" style="margin-top:4px"></div>
-    <div class="graf-cab">
-      <span class="small muted">Potencial hora a hora</span>
-      <div class="seg" id="graf-horas" role="group" aria-label="Período do gráfico">
-        <button type="button" data-h="12">12 h</button><button type="button" data-h="24" class="on">24 h</button><button type="button" data-h="48">48 h</button>
+    <a class="small det-link" href="painel.html">análise detalhada →</a>
+  </header>
+
+  <section class="hero">
+    <div class="card cidade" id="cidade">
+      <div class="cid-topo">
+        <div><span class="small muted">Na sua cidade</span><h2 id="cidade-nome">…</h2></div>
+        <a class="small" id="cidade-det" href="painel.html">detalhes →</a>
+      </div>
+      <p class="cid-pot" id="cidade-pot"></p>
+      <p class="small cid-txt" id="cidade-txt"></p>
+      <div class="graf-cab">
+        <span class="small muted">Potencial hora a hora</span>
+        <div class="seg mini" id="graf-horas" role="group" aria-label="Período do gráfico">
+          <button type="button" data-h="12">12 h</button><button type="button" data-h="24" class="on">24 h</button><button type="button" data-h="48">48 h</button>
+        </div>
+      </div>
+      <div id="grafico"></div>
+      <p class="small muted graf-nota">Barras: energia × vento em altitude (mediana de 4 modelos). ⚡ = tempestade simulada no local.</p>
+      <div class="resumo" id="resumo" aria-live="polite"><span class="num muted">carregando relatos…</span></div>
+      <button type="button" class="btn relatar-lado" id="abrir-lado">📍 Relatar o tempo aqui</button>
+    </div>
+
+    <div class="mapa-col">
+      <div class="mapa-cab">
+        <div class="seg mini" id="blocos" role="group" aria-label="Período do potencial no mapa"></div>
+        <span class="small muted" id="estado-grade" hidden></span>
+      </div>
+      <div id="mapa" role="region" aria-label="Mapa de relatos e potencial de tempestade"></div>
+      <div class="legenda">
+        <span><span class="q" style="background:#8c8478;opacity:.45"></span>sem disparo</span>
+        <span><span class="q" style="background:var(--n1)"></span>moderado</span>
+        <span><span class="q" style="background:var(--n2)"></span>alto</span>
+        <span><span class="q" style="background:var(--n3)"></span>muito alto</span>
+        <span>➜ rumo da linha</span>
+        <span><span class="b" style="background:#fff"></span>relato confirmado</span>
+        <span><span class="b nc" style="background:#fff"></span>não confirmado</span>
+        <span id="info-grade" class="muted"></span>
       </div>
     </div>
-    <div id="grafico"></div>
-    <p class="small muted" style="margin:4px 0 0">Barras: energia × cisalhamento do vento (mediana dos 4 modelos). Cor forte e ⚡ = algum modelo simula tempestade no local. Toque nas barras para ver a hora.</p>
-  </div>
-  <div class="barra">
-    <span class="small muted">Potencial de tempestade:</span>
-    <div class="seg" id="blocos" role="group" aria-label="Período da previsão"></div>
-  </div>
-  <p class="small" id="estado-grade" style="margin:-2px 2px 8px" hidden></p>
+  </section>
 
-  <div id="mapa" role="region" aria-label="Mapa de relatos e potencial de tempestade"></div>
-  <div class="legenda">
-    <span><span class="q" style="background:#8c8478;opacity:.45"></span>ambiente favorável, sem disparo previsto</span>
-    <span><span class="q" style="background:var(--n1)"></span>potencial moderado</span>
-    <span><span class="q" style="background:var(--n2)"></span>alto</span>
-    <span><span class="q" style="background:var(--n3)"></span>muito alto</span>
-    <span><span class="b" style="background:#fff"></span>relato confirmado por 3+ pessoas</span>
-    <span><span class="b nc" style="background:#fff"></span>ainda não confirmado</span>
-    <span><span class="b ds" style="background:#fff"></span>destoa da região</span>
-    <span>➜ para onde a linha de tempestades tende a seguir</span>
-  </div>
-  <p class="small muted" id="info-grade" style="margin:6px 2px 0"></p>
   <div class="card avisos" id="avisos" hidden>
     <div class="av-topo"><span id="av-resumo"></span>
       <label class="alterna"><input type="checkbox" id="ver-avisos"> mostrar áreas no mapa</label></div>
@@ -334,7 +366,7 @@ let camRadar = null;
 
 try{
   const u = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null");
-  if (u && noLocal(u.lat, u.lon)) M.setView([u.lat, u.lon], 9);
+  if (u && noLocal(u.lat, u.lon)) M.setView([u.lat, u.lon], 8);
 }catch(e){}
 
 /* ---------------- grade de potencial ---------------- */
@@ -454,26 +486,27 @@ function grafico(){
   if (!CIDADE){ el.innerHTML = ""; return; }
   const serie = (CIDADE.serie || []).slice(0, HORAS_GRAF);
   if (!serie.length){ el.innerHTML = `<p class="muted small">${CIDADE.carregando ? "Calculando…" : "Sem dados de modelo agora."}</p>`; return; }
-  const W = 1100, H = 230, pad = {l: 62, r: 8, t: 18, b: 30};
+  const W = Math.max(300, Math.round(el.clientWidth || 380)), H = Math.round(Math.min(220, Math.max(150, W * 0.42)));
+  const pad = {l: 64, r: 4, t: 16, b: 26};
   const max = Math.max(1400, ...serie.map(p => p.ws || 0));
   const bw = (W - pad.l - pad.r) / serie.length;
   const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
   const cor = v => v >= 1200 ? "var(--n3)" : v >= 800 ? "var(--n2)" : v >= 500 ? "var(--n1)" : "#8fb9a0";
-  const passo = HORAS_GRAF <= 12 ? 2 : HORAS_GRAF <= 24 ? 3 : 6;
+  const passo = HORAS_GRAF <= 12 ? (W < 420 ? 3 : 2) : HORAS_GRAF <= 24 ? (W < 520 ? 6 : 3) : (W < 520 ? 12 : 6);
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Potencial de tempestade em ${esc(CIDADE.nome)} nas próximas ${HORAS_GRAF} horas">`;
   [[500, "moderado"], [800, "alto"], [1200, "muito alto"]].forEach(([v, t]) => {
     svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/>` +
-      `<text x="${pad.l - 6}" y="${y(v) + 4}" font-size="12" text-anchor="end" fill="var(--muted)">${t}</text>`;
+      `<text x="${pad.l - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${t}</text>`;
   });
   serie.forEach((p, i) => {
     const v = p.ws || 0, x = pad.l + i * bw, d = new Date(p.hora), h = d.getHours();
     const quando = d.toLocaleString("pt-BR", {weekday: "short", hour: "2-digit", minute: "2-digit"});
     svg += `<rect x="${x + 1}" y="${y(v)}" width="${Math.max(1, bw - 2)}" height="${H - pad.b - y(v)}" rx="2" fill="${cor(v)}" opacity="${p.gat ? 1 : .45}"><title>${quando}: ${v}${p.gat ? " · tempestade simulada" : ""}</title></rect>`;
-    if (p.gat && bw >= 9) svg += `<text x="${x + bw / 2}" y="${y(v) - 4}" font-size="${HORAS_GRAF <= 12 ? 14 : 11}" text-anchor="middle">⚡</text>`;
+    if (p.gat && bw >= 5) svg += `<text x="${x + bw / 2}" y="${y(v) - 3}" font-size="${Math.min(14, Math.max(8, bw * .9))}" text-anchor="middle">⚡</text>`;
     if (h % passo === 0){
       const rot = h === 0 ? d.toLocaleDateString("pt-BR", {weekday: "short"}).replace(".", "") : h + "h";
       svg += `<line x1="${x}" x2="${x}" y1="${H - pad.b}" y2="${H - pad.b + 4}" stroke="var(--muted)"/>` +
-        `<text x="${x}" y="${H - 10}" font-size="12" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
+        `<text x="${x}" y="${H - 8}" font-size="11" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}" font-weight="${h === 0 ? 700 : 400}">${rot}</text>`;
     }
   });
   const vazio = serie.every(p => !p.ws);
@@ -483,21 +516,23 @@ function textoCidade(){
   const c = CIDADE, el = $("cidade-txt"), card = $("cidade");
   if (!c) return;
   const g = nivelDaGrade(c.lat, c.lon), n = g ? g.n : 0;
-  card.style.setProperty("--c", n > 0 ? COR[n] : "var(--line)");
+  const semDisparo = g && !n && g.amb >= ((GRADE && GRADE.ambiente_sem_disparo_min) || 500);
+  card.style.setProperty("--c", n > 0 ? COR[n] : semDisparo ? "#8c8478" : "var(--line)");
   const quando = BLOCO === "max" ? "nas próximas 24 h" : "no período escolhido";
-  const pot = !g ? "fora da grade de potencial" : n > 0 ? `<b>${NOMES[n].toLowerCase()}</b> de tempestade ${quando}` :
-    g.amb >= ((GRADE && GRADE.ambiente_sem_disparo_min) || 500) ? `ambiente favorável, sem disparo previsto ${quando}` : `potencial baixo ${quando}`;
-  if (c.carregando){ el.innerHTML = `Na região: ${pot}. Calculando a direção de chegada…`; grafico(); return; }
+  const pot = !GRADE ? "Carregando o potencial…" : !g ? "Fora da área do mapa de potencial" :
+    n > 0 ? `${NOMES[n]} de tempestade ${quando}` : semDisparo ? `Ambiente favorável, sem disparo previsto ${quando}` : `Potencial baixo ${quando}`;
+  $("cidade-pot").innerHTML = `<span class="ponto"></span>${esc(pot)}`;
+  if (c.carregando){ el.innerHTML = "Calculando a direção de chegada…"; grafico(); return; }
   const seta = c.dir != null
     ? `Se houver temporal, a linha tende a chegar pelo <b>${rosa(c.dir)}</b>${c.pico ? `; ambiente mais favorável por volta das ${hhLocal(c.pico)} (${diaLocal(c.pico)})` : ""}.`
     : "Não foi possível calcular a direção de chegada agora.";
-  el.innerHTML = `Na região: ${pot}. ${seta}` + (n > 0 ? "" : ' <span class="muted">Seta tracejada: direção válida só se algo se formar.</span>');
+  el.innerHTML = seta + (n > 0 ? "" : ' <span class="muted">Seta tracejada no mapa: só vale se algo se formar.</span>');
   desenharSeta(); grafico();
 }
 async function analisarCidade(m){
   const meu = ++pedidoCidade;
   CIDADE = {lat: m.lat, lon: m.lon, nome: m.nome, carregando: true, dir: null, pico: null};
-  $("cidade").hidden = false; $("cidade-nome").textContent = m.nome;
+  $("cidade-nome").textContent = m.nome;
   $("cidade-det").href = `painel.html#p=${m.lat.toFixed(3)},${m.lon.toFixed(3)}`;
   textoCidade(); desenharSeta();
   try{
@@ -693,7 +728,7 @@ function lista(){
 }
 function escolher(m){
   $("busca").value = m.nome; $("busca-lista").hidden = true;
-  M.setView([m.lat, m.lon], 9);
+  M.setView([m.lat, m.lon], 8);
   avisosNoLocal(m.lat, m.lon, m.nome);
   analisarCidade(m);
   try{ localStorage.setItem(CHAVE_LOCAL, JSON.stringify({lat: m.lat, lon: m.lon, nome: m.nome})); }catch(e){}
@@ -815,7 +850,18 @@ $("compartilhar").addEventListener("click", async () => {
 });
 
 carregarGrade(); carregarAvisos(); carregarRelatos(); municipios(); atualizarWindy();
-try{ const u = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null"); if (u && u.nome && noLocal(u.lat, u.lon)) analisarCidade(u); }catch(e){}
+// a primeira dobra nunca fica vazia: última cidade escolhida ou Astorga (piloto)
+(() => {
+  let u = null;
+  try{ u = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null"); }catch(e){}
+  if (!(u && u.nome && noLocal(u.lat, u.lon))) u = {lat: -23.232, lon: -51.667, nome: "Astorga"};
+  M.setView([u.lat, u.lon], 8);
+  analisarCidade(u);
+})();
+$("abrir-lado").addEventListener("click", abrir);
+let tRes = null;
+addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(() => { M.invalidateSize(); grafico(); }, 150); });
+setTimeout(() => M.invalidateSize(), 300);
 ligarRadar({target: $("ver-radar")});
 setInterval(() => { if ($("ver-radar").checked) ligarRadar({target: $("ver-radar")}); }, 10 * 60e3);
 setInterval(carregarRelatos, 3 * 60e3);
