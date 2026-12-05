@@ -26,7 +26,7 @@ G = CFG.get("grade", {})
 ARQ = RAIZ / "data" / "grade.json"
 MUNICIPIOS = RAIZ / "docs" / "data" / "municipios.json"
 
-VARS = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m"] + \
+VARS = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"] + \
     [f"wind_{t}_{n}hPa" for n in indice.NIVEIS_CORFIDI for t in ("speed", "direction")]
 
 
@@ -70,7 +70,8 @@ def avaliar_ponto(h: dict, blocos: int, horas_bloco: int):
                            wcode=h.get("weather_code", []))
     perfil = {f"{c}{n}": h.get(f"wind_{t}_{n}hPa", []) for n in indice.NIVEIS_CORFIDI
               for c, t in (("v", "speed"), ("d", "direction"))}
-    niveis, direcoes, ambientes, pico, hora_pico = [], [], [], 0.0, None
+    niveis, direcoes, ambientes, ventos, pico, hora_pico = [], [], [], [], 0.0, None
+    rajada, d10 = h.get("wind_gusts_10m", []), h.get("wind_direction_10m", [])
     for b in range(blocos):
         ini, fim = b * horas_bloco, (b + 1) * horas_bloco
         amb = indice.ambiente_na_janela(s, ini, fim, LIM)
@@ -78,13 +79,21 @@ def avaliar_ponto(h: dict, blocos: int, horas_bloco: int):
         n = indice.nivel_do_modelo(amb["ws"], gat, LIM)
         niveis.append(n)
         ambientes.append(int(round(amb["ws"])))
+        # rajada máxima prevista no bloco (km/h) e a direção de onde o vento sopra nessa hora
+        hs = [(rajada[i], i) for i in range(ini, min(fim, len(rajada))) if rajada[i] is not None]
+        if hs:
+            g, i = max(hs)
+            dd = d10[i] if i < len(d10) and d10[i] is not None else None
+            ventos.append([int(round(g)), None if dd is None else int(round(dd)) % 360])
+        else:
+            ventos.append(None)
         d = None
         if n and amb["hora"] is not None:
             d = indice.direcao_linha({"m": perfil}, amb["hora"] - 2, amb["hora"] + 3)
         direcoes.append(None if d is None else int(round(d)) % 360)
         if amb["ws"] > pico:
             pico, hora_pico = amb["ws"], amb["hora"]
-    return niveis, int(round(pico)), hora_pico, direcoes, ambientes
+    return niveis, int(round(pico)), hora_pico, direcoes, ambientes, ventos
 
 
 def rodar(forcar: bool = False) -> dict | None:
@@ -120,8 +129,8 @@ def rodar(forcar: bool = False) -> dict | None:
             horas = horas or h.get("time")
             if not any(x is not None for x in h.get("cape", [])):
                 continue
-            niveis, pico, ip, dirs, ambs = avaliar_ponto(h, blocos, hb)
-            saida.append([lat, lon, niveis, pico, ip, dirs, ambs])
+            niveis, pico, ip, dirs, ambs, ventos = avaliar_ponto(h, blocos, hb)
+            saida.append([lat, lon, niveis, pico, ip, dirs, ambs, ventos])
 
     if not saida:
         print("grade: nenhum ponto avaliado; anterior mantida. " + "; ".join(falhas), file=sys.stderr)
@@ -135,7 +144,7 @@ def rodar(forcar: bool = False) -> dict | None:
         "blocos": [{"ini": (inicio + timedelta(hours=b * hb)).isoformat(timespec="minutes"),
                     "fim": (inicio + timedelta(hours=(b + 1) * hb)).isoformat(timespec="minutes")}
                    for b in range(blocos)],
-        "campos": ["lat", "lon", "niveis_por_bloco", "wmaxshear_pico", "hora_pico_desde_inicio", "linha_vem_de_graus_por_bloco", "wmaxshear_por_bloco"],
+        "campos": ["lat", "lon", "niveis_por_bloco", "wmaxshear_pico", "hora_pico_desde_inicio", "linha_vem_de_graus_por_bloco", "wmaxshear_por_bloco", "rajada_kmh_e_vento_de_graus_por_bloco"],
         "ambiente_sem_disparo_min": LIM["wmaxshear_alerta"],  # 500 pintava ~60% da área; 800 separa melhor
         "pontos": saida,
         "falhas": falhas,

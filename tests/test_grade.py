@@ -9,6 +9,7 @@ def _hora(n, cape, prec=0.0, wc=3, v500=60.0, d500=270.0):
     return {"time": [f"2026-12-02T{h:02d}:00" if h < 24 else f"2026-12-03T{h-24:02d}:00" for h in range(18, 18 + n)],
             "cape": [cape] * n, "precipitation": [prec] * n, "weather_code": [wc] * n,
             "wind_speed_10m": [10.0] * n, "wind_direction_10m": [90.0] * n,
+            "wind_gusts_10m": [20.0 + (h % 7) for h in range(n)],
             "wind_speed_500hPa": [v500] * n, "wind_direction_500hPa": [d500] * n,
             "wind_speed_850hPa": [30.0] * n, "wind_direction_850hPa": [0.0] * n,
             "wind_speed_700hPa": [40.0] * n, "wind_direction_700hPa": [270.0] * n,
@@ -28,7 +29,8 @@ class TestGrade(unittest.TestCase):
         h = _hora(25, 0)
         for i in range(12, 18):  # bloco 3: ambiente forte com gatilho
             h["cape"][i], h["precipitation"][i] = 2500.0, 12.0
-        niveis, pico, ip, dirs, ambs = grade.avaliar_ponto(h, 4, 6)
+        niveis, pico, ip, dirs, ambs, ventos = grade.avaliar_ponto(h, 4, 6)
+        self.assertEqual(ventos[0], [25, 90])  # rajadas 20..25 no bloco 0
         self.assertEqual(ambs[0], 0)
         self.assertGreater(ambs[2], 800)
         self.assertIsNone(dirs[0])

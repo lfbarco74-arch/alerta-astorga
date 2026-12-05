@@ -31,6 +31,12 @@
   h1{font-size:1.25rem;margin:0;letter-spacing:-.01em;line-height:1.2}
   .sub{margin:0;color:var(--muted);font-size:.8rem}
   .det-link{white-space:nowrap}
+  .camadas{display:flex;gap:6px;flex:0 0 auto}
+  .windy{text-decoration:none;white-space:nowrap}
+  .cid-vento{margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.88rem;line-height:1.35}
+  .cid-vento .muted{font-size:.78rem}
+  .seta-vento{pointer-events:none}
+  .seta-vento span{position:absolute;left:50%;top:100%;transform:translate(-50%,-2px);font:600 10px/1 system-ui,sans-serif;color:#1d1b18;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
   /* primeira dobra: cidade + gráfico à esquerda, mapa à direita */
   .hero{display:grid;grid-template-columns:minmax(340px,410px) 1fr;gap:12px;height:clamp(520px,calc(100vh - 128px),780px)}
   .cidade{display:flex;flex-direction:column;min-height:0;overflow:auto;border-left:6px solid var(--c, var(--line));padding:14px 16px}
@@ -50,6 +56,8 @@
     .topo{flex-wrap:wrap}
     .marca{flex:1 1 100%}
     .det-link{display:none}
+    .busca{flex:1 1 100%}
+    .camadas{flex:1 1 100%}
     .hero{grid-template-columns:1fr;height:auto}
     .cidade{overflow:visible}
     .cidade .resumo{margin-top:6px}
@@ -153,7 +161,11 @@
         role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-label="Buscar cidade do Paraná ou do Mato Grosso do Sul">
       <ul id="busca-lista" role="listbox" hidden></ul>
     </div>
-    <label class="alterna"><input type="checkbox" id="ver-radar" checked> Radar</label>
+    <div class="camadas">
+      <label class="alterna"><input type="checkbox" id="ver-radar" checked> Radar</label>
+      <label class="alterna"><input type="checkbox" id="ver-vento"> Vento</label>
+      <a class="alterna windy" id="topo-windy" href="https://www.windy.com/?-23.2,-51.7,7" target="_blank" rel="noopener" title="Abre a mesma região no Windy">Windy ↗</a>
+    </div>
     <a class="small det-link" href="painel.html">análise detalhada →</a>
   </header>
 
@@ -165,6 +177,7 @@
       </div>
       <p class="cid-pot" id="cidade-pot"></p>
       <p class="small cid-txt" id="cidade-txt"></p>
+      <p class="cid-vento" id="cidade-vento" hidden></p>
       <div class="graf-cab">
         <span class="small muted">Potencial hora a hora</span>
         <div class="seg mini" id="graf-horas" role="group" aria-label="Período do gráfico">
@@ -190,6 +203,7 @@
         <span><span class="q" style="background:var(--n2)"></span>alto</span>
         <span><span class="q" style="background:var(--n3)"></span>muito alto</span>
         <span>➜ rumo da linha</span>
+        <span id="leg-vento" hidden>↑ vento (rajada km/h)</span>
         <span><span class="b" style="background:#fff"></span>relato confirmado</span>
         <span><span class="b nc" style="background:#fff"></span>não confirmado</span>
         <span id="info-grade" class="muted"></span>
@@ -219,6 +233,7 @@
   <details class="sobre">
     <summary>Como funciona</summary>
     <p><b>Relatos:</b> qualquer pessoa marca o que está vendo (vento, chuva, granizo, estragos). O relato usa a localização do aparelho, arredondada para cerca de 1 km, e some do mapa depois de 24 h. Quando 3 ou mais aparelhos diferentes relatam a até 5 km e com até 1 h de diferença, a região aparece como <i>confirmada</i>. Relato de fenômeno forte sem ninguém por perto para confirmar aparece como <i>não confirmado</i>. Envios repetidos do mesmo aparelho em poucos minutos contam como correção (vale o último).</p>
+    <p><b>Vento:</b> o botão "Vento" mostra, em cada quadrado, de onde o vento sopra (a seta aponta para onde ele vai) e a rajada máxima prevista no período, em km/h. É o vento do modelo: rajadas de temporal, que duram minutos e cobrem poucos quilômetros, não aparecem nele. No vendaval de 02/11 em Astorga, o modelo previa 35 km/h.</p>
     <p><b>Setas:</b> nos quadrados com potencial, indicam para onde uma linha de tempestades tende a seguir (vetor de Corfidi, que combina o vento de 1,5 a 9 km de altura com a frente de ar frio que a própria linha empurra). Nuvens isoladas podem andar em outra direção. Se um temporal chegou aí, conte de onde ele veio no relato: é assim que esse cálculo é conferido.</p>
     <p><b>Ambiente favorável, sem disparo previsto</b> (cinza): há energia e vento em altitude suficientes para temporais, mas o modelo não simula chuva forte nem trovoada ali. Se algo disparar (frente fria, calor da tarde), pode virar temporal; costuma valer olhar o radar.</p>
     <p><b>Potencial de tempestade:</b> os quadrados coloridos mostram onde o ambiente previsto (energia para nuvens de tempestade, vento em altitude e chuva prevista no próprio local) favorece temporais em cada período. Vem de um modelo numérico global (ECMWF, via Open-Meteo), recalculado a cada 3 horas. É potencial, não certeza: tempestades de verão nascem e morrem em poucos quilômetros, e o modelo não enxerga isso. A <a href="painel.html">análise detalhada</a> compara quatro modelos para qualquer cidade.</p>
@@ -431,6 +446,7 @@ function desenharGrade(){
     ? `Potencial ${quando}: ${[[3, "muito alto"], [2, "alto"], [1, "moderado"]].filter(([k]) => cont[k]).map(([k, t]) => `<b>${cont[k]}</b> ${t}`).join(" · ")}${amb} (quadrados de ~55 km).`
     : `Nenhum ponto do PR ou do MS passa de potencial baixo ${quando}, segundo o modelo${amb ? `, mas há <b>${cont.amb}</b> quadrado${cont.amb > 1 ? "s" : ""} com ambiente favorável sem disparo previsto (cinza)` : ""}. Avisos oficiais, se houver, estão listados abaixo do mapa.`;
   if (CIDADE) textoCidade();
+  desenharVento();
 }
 async function carregarGrade(){
   try{
@@ -537,6 +553,13 @@ function textoCidade(){
     ? `Se houver temporal, a linha tende a chegar pelo <b>${rosa(c.dir)}</b>${c.pico ? `; ambiente mais favorável por volta das ${hhLocal(c.pico)} (${diaLocal(c.pico)})` : ""}.`
     : "Não foi possível calcular a direção de chegada agora.";
   el.innerHTML = seta + (n > 0 ? "" : ' <span class="muted">Seta tracejada no mapa: só vale se algo se formar.</span>');
+  const vv = $("cidade-vento"), vt = c.vento;
+  vv.hidden = !vt || vt.v === null;
+  if (vt && vt.v !== null){
+    vv.innerHTML = `💨 Vento agora: <b>${Math.round(vt.v)} km/h</b>${vt.d !== null && vt.v >= 3 ? ` de ${rosa(vt.d)}` : ""}` +
+      (vt.raj !== null ? ` · rajada máxima prevista em 24 h: <b>${Math.round(vt.raj)} km/h</b>` : "") +
+      `<br><span class="muted">${n > 0 || semDisparo ? "Não inclui rajadas de temporal: com potencial na região, elas podem passar bastante disso." : "Previsão dos modelos; rajadas de temporal não entram nesse número."}</span>`;
+  }
   desenharSeta(); grafico();
 }
 async function analisarCidade(m){
@@ -546,7 +569,7 @@ async function analisarCidade(m){
   $("cidade-det").href = `painel.html#p=${m.lat.toFixed(3)},${m.lon.toFixed(3)}`;
   textoCidade(); desenharSeta();
   try{
-    const vars = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m",
+    const vars = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m",
       ...[850, 700, 500, 300].flatMap(n => [`wind_speed_${n}hPa`, `wind_direction_${n}hPa`])];
     const q = new URLSearchParams({latitude: m.lat, longitude: m.lon, hourly: vars.join(","), models: MODELOS.join(","), forecast_hours: 49, timezone: "GMT"});
     const j = await fetch("https://api.open-meteo.com/v1/forecast?" + q).then(r => r.json());
@@ -575,10 +598,44 @@ async function analisarCidade(m){
       const med = ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
       return {hora: t + ":00Z", ws: Math.round(med || 0), gat: series.some(s => Indice.gatilhoNaJanela(s, k, k + 1, LIM))};
     });
-    CIDADE = {...CIDADE, carregando: false, dir, serie, pico: pk !== null && h.time ? h.time[pk] + ":00Z" : null};
+    // vento: agora (mediana entre modelos, direção pela média vetorial) e rajada máxima prevista em 24 h
+    const mods = MODELOS.filter(mo => (h[`wind_speed_10m_${mo}`] || []).some(x => x !== null));
+    const med = a => { a = a.filter(x => x !== null && x !== undefined).sort((x, y) => x - y); return a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null; };
+    let vento = null;
+    if (mods.length){
+      const v0 = med(mods.map(mo => h[`wind_speed_10m_${mo}`][0]));
+      let u = 0, w = 0;
+      for (const mo of mods){ const d = h[`wind_direction_10m_${mo}`][0], v = h[`wind_speed_10m_${mo}`][0]; if (d !== null && v !== null){ u += v * Math.sin(d * Math.PI / 180); w += v * Math.cos(d * Math.PI / 180); } }
+      const d0 = (u || w) ? (Math.atan2(u, w) * 180 / Math.PI + 360) % 360 : null;
+      const raj = med(mods.map(mo => Math.max(...(h[`wind_gusts_10m_${mo}`] || []).slice(0, 25).filter(x => x !== null), -1)).filter(x => x >= 0));
+      vento = {v: v0, d: d0, raj};
+    }
+    CIDADE = {...CIDADE, carregando: false, dir, serie, vento, pico: pk !== null && h.time ? h.time[pk] + ":00Z" : null};
   }catch(e){ if (meu === pedidoCidade) CIDADE = {...CIDADE, carregando: false}; }
   if (meu === pedidoCidade) textoCidade();
 }
+
+/* ---------------- camada de vento (rajada prevista por quadrado) ---------------- */
+const camVento = L.layerGroup();
+function desenharVento(){
+  camVento.clearLayers();
+  if (!GRADE || !$("ver-vento").checked) return;
+  for (const p of GRADE.pontos){
+    const vs = p[7]; if (!vs) continue;
+    let alvo = null;
+    if (BLOCO === "max"){ for (const x of vs) if (x && (!alvo || x[0] > alvo[0])) alvo = x; } else alvo = vs[+BLOCO];
+    if (!alvo || alvo[1] === null) continue;
+    const [g, d] = alvo, para = (d + 180) % 360;
+    const cor = g >= 60 ? "#c62828" : g >= 40 ? "#e06a12" : "#3d3a35";
+    const svg = `<svg width="22" height="22" viewBox="0 0 22 22" style="transform:rotate(${para}deg)"><path d="M11 19 V4 M6 9 L11 4 L16 9" fill="none" stroke="${cor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    L.marker([p[0], p[1]], {interactive: false, keyboard: false, pane: "rotulos",
+      icon: L.divIcon({className: "seta-vento", iconSize: [22, 22], html: `${svg}<span>${g}</span>`})}).addTo(camVento);
+  }
+}
+$("ver-vento").addEventListener("change", e => {
+  if (e.target.checked){ camVento.addTo(M); desenharVento(); } else M.removeLayer(camVento);
+  $("leg-vento").hidden = !e.target.checked;
+});
 
 /* ---------------- avisos oficiais do INMET ---------------- */
 // As áreas do INMET costumam cobrir vários estados: listadas sob o mapa, desenhadas só a pedido.
@@ -638,7 +695,7 @@ async function ligarRadar(e){
 }
 $("ver-radar").addEventListener("change", ligarRadar);
 // link do Windy acompanha o mapa
-function atualizarWindy(){ const c = M.getCenter(); $("link-windy").href = `https://www.windy.com/?${c.lat.toFixed(2)},${c.lng.toFixed(2)},${Math.min(11, Math.max(5, M.getZoom()))}`; }
+function atualizarWindy(){ const c = M.getCenter(); $("topo-windy").href = `https://www.windy.com/?${c.lat.toFixed(2)},${c.lng.toFixed(2)},${Math.min(11, Math.max(5, M.getZoom()))}`; $("link-windy").href = `https://www.windy.com/?${c.lat.toFixed(2)},${c.lng.toFixed(2)},${Math.min(11, Math.max(5, M.getZoom()))}`; }
 M.on("moveend", atualizarWindy);
 
 /* ---------------- relatos ---------------- */
