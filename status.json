@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-06T14:07-03:00",
+ "gerado_em": "2026-12-06T14:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
   "nome_24h": "Alerta",
-  "wmaxshear_24h": 512,
+  "wmaxshear_24h": 509,
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
@@ -18,14 +18,14 @@
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "provável",
+    "raios": "possível",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 512,
+    "wmaxshear": 509,
     "cape": 765,
     "cisalhamento_ms": 12.0,
-    "precip_max_mm_h": 10.1,
+    "precip_max_mm_h": 4.8,
     "isoterma0_min_m": 4570
    },
    "por_modelo": {
@@ -47,11 +47,11 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 457,
-     "gatilho_local": true,
+     "wmaxshear": 451,
+     "gatilho_local": false,
      "gatilho_regional": true,
      "hora_pico": 14,
-     "localidade_pico": "santazelia"
+     "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -100,14 +100,14 @@
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "provável",
+    "raios": "possível",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 512,
+    "wmaxshear": 509,
     "cape": 765,
     "cisalhamento_ms": 12.0,
-    "precip_max_mm_h": 10.1,
+    "precip_max_mm_h": 4.8,
     "isoterma0_min_m": 4570
    },
    "por_modelo": {
@@ -129,11 +129,11 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 457,
-     "gatilho_local": true,
+     "wmaxshear": 451,
+     "gatilho_local": false,
      "gatilho_regional": true,
      "hora_pico": 14,
-     "localidade_pico": "santazelia"
+     "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -187,8 +187,8 @@
    "ingredientes": {
     "wmaxshear": 721,
     "cape": 1180,
-    "cisalhamento_ms": 15.2,
-    "precip_max_mm_h": 22.2,
+    "cisalhamento_ms": 15.4,
+    "precip_max_mm_h": 26.0,
     "isoterma0_min_m": 4530
    },
    "por_modelo": {
@@ -210,7 +210,7 @@
     },
     "gfs_seamless": {
      "nivel": 2,
-     "wmaxshear": 810,
+     "wmaxshear": 833,
      "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": 37,
@@ -291,7 +291,7 @@
     },
     "gfs_seamless": {
      "nivel": 2,
-     "wmaxshear": 847,
+     "wmaxshear": 836,
      "gatilho_local": true,
      "gatilho_regional": true,
      "hora_pico": 40,
@@ -455,7 +455,7 @@
  "serie_horaria": [
   {
    "hora": "2026-12-06T14:00",
-   "wmaxshear": 493,
+   "wmaxshear": 490,
    "gatilho": true
   },
   {
@@ -496,12 +496,12 @@
   {
    "hora": "2026-12-06T22:00",
    "wmaxshear": 253,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-06T23:00",
    "wmaxshear": 263,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-07T00:00",
@@ -565,7 +565,7 @@
   },
   {
    "hora": "2026-12-07T12:00",
-   "wmaxshear": 621,
+   "wmaxshear": 629,
    "gatilho": false
   },
   {
@@ -600,17 +600,17 @@
   },
   {
    "hora": "2026-12-07T19:00",
-   "wmaxshear": 589,
+   "wmaxshear": 567,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T20:00",
-   "wmaxshear": 509,
+   "wmaxshear": 489,
    "gatilho": false
   },
   {
    "hora": "2026-12-07T21:00",
-   "wmaxshear": 430,
+   "wmaxshear": 417,
    "gatilho": false
   },
   {
@@ -665,32 +665,32 @@
   },
   {
    "hora": "2026-12-08T08:00",
-   "wmaxshear": 404,
+   "wmaxshear": 380,
    "gatilho": false
   },
   {
    "hora": "2026-12-08T09:00",
-   "wmaxshear": 461,
+   "wmaxshear": 454,
    "gatilho": false
   },
   {
    "hora": "2026-12-08T10:00",
-   "wmaxshear": 412,
+   "wmaxshear": 407,
    "gatilho": false
   },
   {
    "hora": "2026-12-08T11:00",
-   "wmaxshear": 348,
+   "wmaxshear": 352,
    "gatilho": true
   },
   {
    "hora": "2026-12-08T12:00",
-   "wmaxshear": 316,
+   "wmaxshear": 339,
    "gatilho": true
   },
   {
    "hora": "2026-12-08T13:00",
-   "wmaxshear": 284,
+   "wmaxshear": 299,
    "gatilho": true
   }
  ],
