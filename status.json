@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-10T06:37-03:00",
+ "gerado_em": "2026-12-10T07:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
   "nome_24h": "Alerta",
-  "wmaxshear_24h": 568,
+  "wmaxshear_24h": 551,
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
@@ -18,23 +18,23 @@
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "possível",
+    "raios": "provável",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 568,
-    "cape": 1285,
+    "wmaxshear": 551,
+    "cape": 1280,
     "cisalhamento_ms": 10.5,
-    "precip_max_mm_h": 3.5,
+    "precip_max_mm_h": 3.1,
     "isoterma0_min_m": 4660
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 547,
+     "wmaxshear": 512,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 6,
+     "hora_pico": 7,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -56,7 +56,7 @@
     "icon_seamless": {
      "nivel": 0,
      "wmaxshear": 242,
-     "gatilho_local": false,
+     "gatilho_local": true,
      "gatilho_regional": false,
      "hora_pico": 10,
      "localidade_pico": "icara"
@@ -72,12 +72,12 @@
     "id": "56654"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-10T06:00",
-   "fim": "2026-12-10T11:00",
+   "inicio": "2026-12-10T07:00",
+   "fim": "2026-12-10T12:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-10T09:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 287,
+   "direcao_celulas_graus": 288,
    "direcao_linha_graus": 274,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -100,23 +100,23 @@
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "possível",
+    "raios": "provável",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 568,
-    "cape": 1285,
+    "wmaxshear": 551,
+    "cape": 1280,
     "cisalhamento_ms": 10.5,
-    "precip_max_mm_h": 3.5,
+    "precip_max_mm_h": 3.1,
     "isoterma0_min_m": 4660
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 547,
+     "wmaxshear": 512,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 6,
+     "hora_pico": 7,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -138,7 +138,7 @@
     "icon_seamless": {
      "nivel": 0,
      "wmaxshear": 242,
-     "gatilho_local": false,
+     "gatilho_local": true,
      "gatilho_regional": false,
      "hora_pico": 10,
      "localidade_pico": "icara"
@@ -154,12 +154,12 @@
     "id": "56654"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-10T06:00",
-   "fim": "2026-12-10T11:00",
+   "inicio": "2026-12-10T07:00",
+   "fim": "2026-12-10T12:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-10T09:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 287,
+   "direcao_celulas_graus": 288,
    "direcao_linha_graus": 274,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -186,7 +186,7 @@
    },
    "ingredientes": {
     "wmaxshear": 536,
-    "cape": 1800,
+    "cape": 1420,
     "cisalhamento_ms": 7.7,
     "precip_max_mm_h": 14.0,
     "isoterma0_min_m": 4810
@@ -194,10 +194,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 245,
+     "wmaxshear": 249,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 15,
+     "hora_pico": 30,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -227,21 +227,21 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.27450980392156865,
-    "p_severo": 0.0392156862745098
+    "p_alerta": 0.19607843137254902,
+    "p_severo": 0.0196078431372549
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56654"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-10T12:00",
-   "fim": "2026-12-11T05:00",
-   "hora_pico_local": "17:00",
-   "hora_pico_iso": "2026-12-10T17:00",
+   "inicio": "2026-12-10T13:00",
+   "fim": "2026-12-11T06:00",
+   "hora_pico_local": "23:00",
+   "hora_pico_iso": "2026-12-10T23:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 303,
-   "direcao_linha_graus": 292,
+   "direcao_celulas_graus": 305,
+   "direcao_linha_graus": 290,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -320,12 +320,12 @@
     "id": "56658"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-11T06:00",
-   "fim": "2026-12-12T05:00",
+   "inicio": "2026-12-11T07:00",
+   "fim": "2026-12-12T06:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-11T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 304,
+   "direcao_celulas_graus": 302,
    "direcao_linha_graus": 283,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -366,7 +366,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 541,
+   "wmaxshear": 532,
    "perigos": [
     "raios"
    ],
@@ -392,7 +392,7 @@
    "rumo": 0.0,
    "lat": -22.692,
    "lon": -51.6656,
-   "a_montante": false,
+   "a_montante": true,
    "tempestade_simulada": true
   },
   {
@@ -453,11 +453,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-10T06:00",
-   "wmaxshear": 0,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-10T07:00",
    "wmaxshear": 266,
@@ -526,7 +521,7 @@
   {
    "hora": "2026-12-10T20:00",
    "wmaxshear": 270,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-10T21:00",
@@ -692,12 +687,17 @@
    "hora": "2026-12-12T05:00",
    "wmaxshear": 574,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-12T06:00",
+   "wmaxshear": 533,
+   "gatilho": true
   }
  ],
  "direcao_chegada": "oeste",
  "direcao_graus": 274,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 299,
+ "direcao_celulas_graus": 300,
  "avisos_inmet": [
   {
    "id": "56654",
