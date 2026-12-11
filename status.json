@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-11T14:37-03:00",
+ "gerado_em": "2026-12-11T15:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -9,10 +9,9 @@
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
-   "nivel_modelos": 1,
+   "nivel_modelos": 2,
    "motivos": [
-    "3 de 4 modelos indicam nível 1 ou mais",
-    "86% dos 51 cenários do ECMWF com ambiente de alerta"
+    "2 de 4 modelos indicam nível 2 ou mais"
    ],
    "perigos": [
     "raios",
@@ -43,18 +42,18 @@
      "localidade_pico": "sede"
     },
     "gem_seamless": {
-     "nivel": 1,
-     "wmaxshear": 1165,
+     "nivel": 3,
+     "wmaxshear": 1202,
      "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 19,
-     "localidade_pico": "icara"
+     "gatilho_regional": true,
+     "hora_pico": 18,
+     "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
      "nivel": 2,
      "wmaxshear": 1139,
      "gatilho_local": true,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": 18,
      "localidade_pico": "tupinamba"
     },
@@ -77,17 +76,16 @@
     "id": "56658"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-11T14:00",
-   "fim": "2026-12-11T19:00",
+   "inicio": "2026-12-11T15:00",
+   "fim": "2026-12-11T20:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-11T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 302,
-   "direcao_linha_graus": 277,
+   "direcao_celulas_graus": 300,
+   "direcao_linha_graus": 276,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
-    "anel000",
     "anel270",
     "anel315"
    ]
@@ -97,10 +95,9 @@
   {
    "nivel": 2,
    "nome": "Alerta",
-   "nivel_modelos": 1,
+   "nivel_modelos": 2,
    "motivos": [
-    "3 de 4 modelos indicam nível 1 ou mais",
-    "86% dos 51 cenários do ECMWF com ambiente de alerta"
+    "2 de 4 modelos indicam nível 2 ou mais"
    ],
    "perigos": [
     "raios",
@@ -131,18 +128,18 @@
      "localidade_pico": "sede"
     },
     "gem_seamless": {
-     "nivel": 1,
-     "wmaxshear": 1165,
+     "nivel": 3,
+     "wmaxshear": 1202,
      "gatilho_local": false,
-     "gatilho_regional": false,
-     "hora_pico": 19,
-     "localidade_pico": "icara"
+     "gatilho_regional": true,
+     "hora_pico": 18,
+     "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
      "nivel": 2,
      "wmaxshear": 1139,
      "gatilho_local": true,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": 18,
      "localidade_pico": "tupinamba"
     },
@@ -165,17 +162,16 @@
     "id": "56658"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-11T14:00",
-   "fim": "2026-12-11T19:00",
+   "inicio": "2026-12-11T15:00",
+   "fim": "2026-12-11T20:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-11T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 302,
-   "direcao_linha_graus": 277,
+   "direcao_celulas_graus": 300,
+   "direcao_linha_graus": 276,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
-    "anel000",
     "anel270",
     "anel315"
    ]
@@ -183,10 +179,9 @@
   {
    "nivel": 2,
    "nome": "Alerta",
-   "nivel_modelos": 1,
+   "nivel_modelos": 2,
    "motivos": [
-    "3 de 4 modelos indicam nível 1 ou mais",
-    "76% dos 51 cenários do ECMWF com ambiente de alerta"
+    "2 de 4 modelos indicam nível 2 ou mais"
    ],
    "perigos": [
     "raios",
@@ -202,9 +197,9 @@
    },
    "ingredientes": {
     "wmaxshear": 886,
-    "cape": 1870,
-    "cisalhamento_ms": 15.1,
-    "precip_max_mm_h": 3.4,
+    "cape": 1760,
+    "cisalhamento_ms": 15.0,
+    "precip_max_mm_h": 5.0,
     "isoterma0_min_m": 4830
    },
    "por_modelo": {
@@ -217,47 +212,47 @@
      "localidade_pico": "sede"
     },
     "gem_seamless": {
-     "nivel": 1,
-     "wmaxshear": 1146,
-     "gatilho_local": false,
+     "nivel": 2,
+     "wmaxshear": 1129,
+     "gatilho_local": true,
      "gatilho_regional": false,
-     "hora_pico": 20,
+     "hora_pico": 21,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
-     "nivel": 0,
+     "nivel": 2,
      "wmaxshear": 973,
-     "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_local": true,
+     "gatilho_regional": true,
      "hora_pico": 37,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 1,
-     "wmaxshear": 732,
+     "wmaxshear": 652,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 20,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 26,
+     "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
     "p_alerta": 0.7647058823529411,
-    "p_severo": 0.0784313725490196
+    "p_severo": 0.11764705882352941
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56658"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-11T20:00",
-   "fim": "2026-12-12T13:00",
-   "hora_pico_local": "23:00",
-   "hora_pico_iso": "2026-12-11T23:00",
+   "inicio": "2026-12-11T21:00",
+   "fim": "2026-12-12T14:00",
+   "hora_pico_local": "02:00",
+   "hora_pico_iso": "2026-12-12T02:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 297,
-   "direcao_linha_graus": 272,
+   "direcao_celulas_graus": 296,
+   "direcao_linha_graus": 267,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -288,8 +283,8 @@
     "wmaxshear": 953,
     "cape": 2465,
     "cisalhamento_ms": 13.6,
-    "precip_max_mm_h": 5.0,
-    "isoterma0_min_m": 4960
+    "precip_max_mm_h": 5.7,
+    "isoterma0_min_m": 4990
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -302,11 +297,11 @@
     },
     "gem_seamless": {
      "nivel": 2,
-     "wmaxshear": 865,
-     "gatilho_local": false,
-     "gatilho_regional": true,
+     "wmaxshear": 888,
+     "gatilho_local": true,
+     "gatilho_regional": false,
      "hora_pico": 42,
-     "localidade_pico": "santazelia"
+     "localidade_pico": "sede"
     },
     "gfs_seamless": {
      "nivel": 2,
@@ -327,7 +322,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.8431372549019608,
+    "p_alerta": 0.8823529411764706,
     "p_severo": 0.3333333333333333
    },
    "inmet": {
@@ -335,12 +330,12 @@
     "id": "56675"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-12T14:00",
-   "fim": "2026-12-13T13:00",
+   "inicio": "2026-12-12T15:00",
+   "fim": "2026-12-13T14:00",
    "hora_pico_local": "19:00",
    "hora_pico_iso": "2026-12-12T19:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 304,
+   "direcao_celulas_graus": 305,
    "direcao_linha_graus": 267,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -387,7 +382,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 2,
-   "wmaxshear": 1024,
+   "wmaxshear": 1019,
    "perigos": [
     "raios",
     "rajadas fortes / vendaval",
@@ -481,11 +476,6 @@
  ],
  "serie_horaria": [
   {
-   "hora": "2026-12-11T14:00",
-   "wmaxshear": 673,
-   "gatilho": true
-  },
-  {
    "hora": "2026-12-11T15:00",
    "wmaxshear": 763,
    "gatilho": true
@@ -502,7 +492,7 @@
   },
   {
    "hora": "2026-12-11T18:00",
-   "wmaxshear": 1028,
+   "wmaxshear": 1030,
    "gatilho": true
   },
   {
@@ -537,38 +527,38 @@
   },
   {
    "hora": "2026-12-12T01:00",
-   "wmaxshear": 639,
+   "wmaxshear": 608,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T02:00",
-   "wmaxshear": 638,
+   "wmaxshear": 644,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T03:00",
-   "wmaxshear": 545,
+   "wmaxshear": 559,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T04:00",
-   "wmaxshear": 516,
+   "wmaxshear": 528,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T05:00",
-   "wmaxshear": 519,
+   "wmaxshear": 532,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T06:00",
-   "wmaxshear": 516,
+   "wmaxshear": 508,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T07:00",
    "wmaxshear": 513,
-   "gatilho": false
+   "gatilho": true
   },
   {
    "hora": "2026-12-12T08:00",
@@ -577,117 +567,117 @@
   },
   {
    "hora": "2026-12-12T09:00",
-   "wmaxshear": 603,
+   "wmaxshear": 605,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T10:00",
-   "wmaxshear": 528,
+   "wmaxshear": 568,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T11:00",
-   "wmaxshear": 519,
+   "wmaxshear": 551,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T12:00",
-   "wmaxshear": 569,
+   "wmaxshear": 597,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T13:00",
-   "wmaxshear": 557,
+   "wmaxshear": 621,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T14:00",
-   "wmaxshear": 512,
+   "wmaxshear": 605,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T15:00",
-   "wmaxshear": 589,
+   "wmaxshear": 676,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T16:00",
-   "wmaxshear": 617,
+   "wmaxshear": 666,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T17:00",
-   "wmaxshear": 789,
+   "wmaxshear": 811,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T18:00",
-   "wmaxshear": 908,
+   "wmaxshear": 920,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T19:00",
-   "wmaxshear": 747,
+   "wmaxshear": 855,
    "gatilho": true
   },
   {
    "hora": "2026-12-12T20:00",
-   "wmaxshear": 651,
+   "wmaxshear": 744,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T21:00",
-   "wmaxshear": 617,
+   "wmaxshear": 700,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T22:00",
-   "wmaxshear": 671,
+   "wmaxshear": 700,
    "gatilho": false
   },
   {
    "hora": "2026-12-12T23:00",
-   "wmaxshear": 681,
+   "wmaxshear": 704,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T00:00",
-   "wmaxshear": 695,
+   "wmaxshear": 721,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T01:00",
-   "wmaxshear": 701,
+   "wmaxshear": 707,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T02:00",
-   "wmaxshear": 677,
+   "wmaxshear": 684,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T03:00",
-   "wmaxshear": 573,
+   "wmaxshear": 582,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T04:00",
-   "wmaxshear": 538,
+   "wmaxshear": 539,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T05:00",
-   "wmaxshear": 433,
+   "wmaxshear": 424,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T06:00",
-   "wmaxshear": 393,
+   "wmaxshear": 382,
    "gatilho": false
   },
   {
    "hora": "2026-12-13T07:00",
-   "wmaxshear": 419,
+   "wmaxshear": 408,
    "gatilho": false
   },
   {
@@ -712,19 +702,24 @@
   },
   {
    "hora": "2026-12-13T12:00",
-   "wmaxshear": 511,
+   "wmaxshear": 501,
    "gatilho": true
   },
   {
    "hora": "2026-12-13T13:00",
-   "wmaxshear": 536,
+   "wmaxshear": 457,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-13T14:00",
+   "wmaxshear": 531,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 277,
+ "direcao_graus": 276,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 298,
+ "direcao_celulas_graus": 297,
  "avisos_inmet": [
   {
    "id": "56665",
