@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-10T23:37-03:00",
+ "gerado_em": "2026-12-11T00:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
   "nome_24h": "Alerta",
-  "wmaxshear_24h": 438,
+  "wmaxshear_24h": 437,
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
@@ -22,11 +22,11 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 438,
-    "cape": 840,
-    "cisalhamento_ms": 9.9,
-    "precip_max_mm_h": 1.0,
-    "isoterma0_min_m": 4860
+    "wmaxshear": 437,
+    "cape": 825,
+    "cisalhamento_ms": 10.0,
+    "precip_max_mm_h": 5.6,
+    "isoterma0_min_m": 4850
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -34,7 +34,7 @@
      "wmaxshear": 571,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 24,
+     "hora_pico": 0,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -42,43 +42,43 @@
      "wmaxshear": 493,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 27,
+     "hora_pico": 3,
      "localidade_pico": "sede"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 346,
+     "wmaxshear": 286,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 23,
+     "hora_pico": 3,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 383,
+     "wmaxshear": 381,
      "gatilho_local": true,
-     "gatilho_regional": false,
-     "hora_pico": 23,
-     "localidade_pico": "icara"
+     "gatilho_regional": true,
+     "hora_pico": 0,
+     "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.1568627450980392,
+    "p_alerta": 0.11764705882352941,
     "p_severo": 0.0
    },
    "inmet": {
     "severidade": "Severe",
-    "id": "56654"
+    "id": "56658"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-10T23:00",
-   "fim": "2026-12-11T04:00",
-   "hora_pico_local": "23:00",
-   "hora_pico_iso": "2026-12-10T23:00",
+   "inicio": "2026-12-11T00:00",
+   "fim": "2026-12-11T05:00",
+   "hora_pico_local": "01:00",
+   "hora_pico_iso": "2026-12-11T01:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 315,
-   "direcao_linha_graus": 283,
+   "direcao_celulas_graus": 319,
+   "direcao_linha_graus": 281,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -105,11 +105,11 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 438,
-    "cape": 840,
-    "cisalhamento_ms": 9.9,
-    "precip_max_mm_h": 1.0,
-    "isoterma0_min_m": 4860
+    "wmaxshear": 437,
+    "cape": 825,
+    "cisalhamento_ms": 10.0,
+    "precip_max_mm_h": 5.6,
+    "isoterma0_min_m": 4850
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -117,7 +117,7 @@
      "wmaxshear": 571,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 24,
+     "hora_pico": 0,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -125,43 +125,43 @@
      "wmaxshear": 493,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 27,
+     "hora_pico": 3,
      "localidade_pico": "sede"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 346,
+     "wmaxshear": 286,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 23,
+     "hora_pico": 3,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 383,
+     "wmaxshear": 381,
      "gatilho_local": true,
-     "gatilho_regional": false,
-     "hora_pico": 23,
-     "localidade_pico": "icara"
+     "gatilho_regional": true,
+     "hora_pico": 0,
+     "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.1568627450980392,
+    "p_alerta": 0.11764705882352941,
     "p_severo": 0.0
    },
    "inmet": {
     "severidade": "Severe",
-    "id": "56654"
+    "id": "56658"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-10T23:00",
-   "fim": "2026-12-11T04:00",
-   "hora_pico_local": "23:00",
-   "hora_pico_iso": "2026-12-10T23:00",
+   "inicio": "2026-12-11T00:00",
+   "fim": "2026-12-11T05:00",
+   "hora_pico_local": "01:00",
+   "hora_pico_iso": "2026-12-11T01:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 315,
-   "direcao_linha_graus": 283,
+   "direcao_celulas_graus": 319,
+   "direcao_linha_graus": 281,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -202,7 +202,7 @@
      "wmaxshear": 1076,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 45,
+     "hora_pico": 21,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -210,7 +210,7 @@
      "wmaxshear": 1498,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 42,
+     "hora_pico": 18,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -218,7 +218,7 @@
      "wmaxshear": 1153,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 42,
+     "hora_pico": 18,
      "localidade_pico": "tupinamba"
     },
     "icon_seamless": {
@@ -226,7 +226,7 @@
      "wmaxshear": 1010,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 39,
+     "hora_pico": 15,
      "localidade_pico": "sede"
     }
    },
@@ -240,12 +240,12 @@
     "id": "56658"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-11T05:00",
-   "fim": "2026-12-11T22:00",
+   "inicio": "2026-12-11T06:00",
+   "fim": "2026-12-11T23:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-11T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 309,
+   "direcao_celulas_graus": 308,
    "direcao_linha_graus": 282,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -276,8 +276,8 @@
    },
    "ingredientes": {
     "wmaxshear": 956,
-    "cape": 2065,
-    "cisalhamento_ms": 17.7,
+    "cape": 2235,
+    "cisalhamento_ms": 15.7,
     "precip_max_mm_h": 21.9,
     "isoterma0_min_m": 4770
    },
@@ -287,7 +287,7 @@
      "wmaxshear": 1394,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 69,
+     "hora_pico": 45,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -295,7 +295,7 @@
      "wmaxshear": 956,
      "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": 48,
+     "hora_pico": 24,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -303,35 +303,35 @@
      "wmaxshear": 955,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 62,
+     "hora_pico": 38,
      "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 1,
-     "wmaxshear": 780,
+     "wmaxshear": 772,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 47,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 45,
+     "localidade_pico": "sede"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.9607843137254902,
+    "p_alerta": 0.9215686274509803,
     "p_severo": 0.3333333333333333
    },
    "inmet": {
     "severidade": "Severe",
-    "id": "56658"
+    "id": "56669"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-11T23:00",
-   "fim": "2026-12-12T22:00",
-   "hora_pico_local": "07:00",
-   "hora_pico_iso": "2026-12-12T07:00",
+   "inicio": "2026-12-12T00:00",
+   "fim": "2026-12-12T23:00",
+   "hora_pico_local": "17:00",
+   "hora_pico_iso": "2026-12-12T17:00",
    "direcao_celulas": "oeste",
    "direcao_celulas_graus": 291,
-   "direcao_linha_graus": 260,
+   "direcao_linha_graus": 269,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -469,11 +469,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-10T23:00",
-   "wmaxshear": 383,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-11T00:00",
    "wmaxshear": 416,
@@ -708,53 +703,18 @@
    "hora": "2026-12-12T22:00",
    "wmaxshear": 541,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-12T23:00",
+   "wmaxshear": 511,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 283,
+ "direcao_graus": 281,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 311,
+ "direcao_celulas_graus": 310,
  "avisos_inmet": [
-  {
-   "id": "56654",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
-   "evento": "Tempestade",
-   "severidade": "Severe",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56654"
-  },
-  {
-   "id": "56653",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
-   "evento": "Tempestade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56653"
-  },
-  {
-   "id": "56651",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
-   "evento": "Tempestade",
-   "severidade": "Severe",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56651"
-  },
-  {
-   "id": "56650",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
-   "evento": "Tempestade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56650"
-  },
   {
    "id": "56665",
    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -3859,850 +3819,6 @@
      [
       -28.498,
       -55.986
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56654",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
-   "evento": "Tempestade",
-   "severidade": "Severe",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56654",
-   "poligonos": [
-    [
-     [
-      -22.472,
-      -55.679
-     ],
-     [
-      -23.236,
-      -55.541
-     ],
-     [
-      -23.569,
-      -55.541
-     ],
-     [
-      -24.006,
-      -55.377
-     ],
-     [
-      -23.961,
-      -55.003
-     ],
-     [
-      -23.81,
-      -54.635
-     ],
-     [
-      -24.031,
-      -54.289
-     ],
-     [
-      -24.367,
-      -54.267
-     ],
-     [
-      -24.687,
-      -54.36
-     ],
-     [
-      -25.13,
-      -54.432
-     ],
-     [
-      -25.552,
-      -54.635
-     ],
-     [
-      -25.666,
-      -54.404
-     ],
-     [
-      -25.552,
-      -54.201
-     ],
-     [
-      -25.622,
-      -53.871
-     ],
-     [
-      -25.948,
-      -53.806
-     ],
-     [
-      -26.274,
-      -53.613
-     ],
-     [
-      -26.165,
-      -51.899
-     ],
-     [
-      -25.839,
-      -50.186
-     ],
-     [
-      -25.468,
-      -48.032
-     ],
-     [
-      -24.732,
-      -47.137
-     ],
-     [
-      -24.172,
-      -46.192
-     ],
-     [
-      -24.026,
-      -45.143
-     ],
-     [
-      -23.81,
-      -44.918
-     ],
-     [
-      -23.504,
-      -44.72
-     ],
-     [
-      -22.776,
-      -44.55
-     ],
-     [
-      -22.106,
-      -45.022
-     ],
-     [
-      -21.535,
-      -45.582
-     ],
-     [
-      -21.064,
-      -46.56
-     ],
-     [
-      -20.674,
-      -48.164
-     ],
-     [
-      -20.551,
-      -49.285
-     ],
-     [
-      -20.674,
-      -50.537
-     ],
-     [
-      -21.453,
-      -52.998
-     ],
-     [
-      -22.472,
-      -55.679
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56653",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
-   "evento": "Tempestade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56653",
-   "poligonos": [
-    [
-     [
-      -18.25,
-      -57.546
-     ],
-     [
-      -17.466,
-      -57.81
-     ],
-     [
-      -17.141,
-      -56.228
-     ],
-     [
-      -17.057,
-      -54.536
-     ],
-     [
-      -17.33,
-      -52.317
-     ],
-     [
-      -18.563,
-      -47.988
-     ],
-     [
-      -20.009,
-      -43.616
-     ],
-     [
-      -21.043,
-      -41.089
-     ],
-     [
-      -21.32,
-      -40.792
-     ],
-     [
-      -21.912,
-      -40.858
-     ],
-     [
-      -22.482,
-      -41.539
-     ],
-     [
-      -23.1,
-      -41.979
-     ],
-     [
-      -23.211,
-      -43.209
-     ],
-     [
-      -23.403,
-      -44.429
-     ],
-     [
-      -24.026,
-      -45.198
-     ],
-     [
-      -24.056,
-      -45.934
-     ],
-     [
-      -24.567,
-      -46.978
-     ],
-     [
-      -25.175,
-      -47.747
-     ],
-     [
-      -25.919,
-      -48.252
-     ],
-     [
-      -26.451,
-      -48.428
-     ],
-     [
-      -26.927,
-      -48.472
-     ],
-     [
-      -27.308,
-      -48.263
-     ],
-     [
-      -27.445,
-      -48.301
-     ],
-     [
-      -27.559,
-      -48.345
-     ],
-     [
-      -27.681,
-      -48.403
-     ],
-     [
-      -27.786,
-      -48.483
-     ],
-     [
-      -27.905,
-      -48.705
-     ],
-     [
-      -28.13,
-      -49.208
-     ],
-     [
-      -28.449,
-      -49.955
-     ],
-     [
-      -28.498,
-      -51.042
-     ],
-     [
-      -27.907,
-      -55.184
-     ],
-     [
-      -27.479,
-      -54.597
-     ],
-     [
-      -27.147,
-      -53.833
-     ],
-     [
-      -26.898,
-      -53.674
-     ],
-     [
-      -26.682,
-      -53.74
-     ],
-     [
-      -26.185,
-      -53.646
-     ],
-     [
-      -25.963,
-      -53.822
-     ],
-     [
-      -25.755,
-      -53.833
-     ],
-     [
-      -25.562,
-      -53.954
-     ],
-     [
-      -25.661,
-      -54.421
-     ],
-     [
-      -25.523,
-      -54.591
-     ],
-     [
-      -24.762,
-      -54.377
-     ],
-     [
-      -24.051,
-      -54.267
-     ],
-     [
-      -23.826,
-      -54.679
-     ],
-     [
-      -23.941,
-      -54.981
-     ],
-     [
-      -24.016,
-      -55.404
-     ],
-     [
-      -22.299,
-      -55.745
-     ],
-     [
-      -22.274,
-      -56.212
-     ],
-     [
-      -22.081,
-      -56.437
-     ],
-     [
-      -22.228,
-      -56.64
-     ],
-     [
-      -22.279,
-      -56.86
-     ],
-     [
-      -22.086,
-      -57.942
-     ],
-     [
-      -20.941,
-      -57.887
-     ],
-     [
-      -20.18,
-      -58.151
-     ],
-     [
-      -19.963,
-      -57.843
-     ],
-     [
-      -19.777,
-      -58.118
-     ],
-     [
-      -18.25,
-      -57.546
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56651",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
-   "evento": "Tempestade",
-   "severidade": "Severe",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56651",
-   "poligonos": [
-    [
-     [
-      -25.503,
-      -54.624
-     ],
-     [
-      -25.671,
-      -54.481
-     ],
-     [
-      -25.552,
-      -54.25
-     ],
-     [
-      -25.542,
-      -54.053
-     ],
-     [
-      -25.671,
-      -53.888
-     ],
-     [
-      -26.017,
-      -53.789
-     ],
-     [
-      -26.284,
-      -53.646
-     ],
-     [
-      -26.323,
-      -53.218
-     ],
-     [
-      -26.333,
-      -52.932
-     ],
-     [
-      -26.392,
-      -52.537
-     ],
-     [
-      -26.471,
-      -52.218
-     ],
-     [
-      -26.539,
-      -51.954
-     ],
-     [
-      -26.579,
-      -51.702
-     ],
-     [
-      -26.647,
-      -51.427
-     ],
-     [
-      -26.51,
-      -51.328
-     ],
-     [
-      -26.362,
-      -51.24
-     ],
-     [
-      -26.057,
-      -51.097
-     ],
-     [
-      -25.523,
-      -50.878
-     ],
-     [
-      -24.946,
-      -50.603
-     ],
-     [
-      -24.507,
-      -50.603
-     ],
-     [
-      -23.896,
-      -50.493
-     ],
-     [
-      -23.725,
-      -50.471
-     ],
-     [
-      -23.514,
-      -50.504
-     ],
-     [
-      -23.049,
-      -50.581
-     ],
-     [
-      -22.888,
-      -50.713
-     ],
-     [
-      -22.726,
-      -51.042
-     ],
-     [
-      -22.675,
-      -51.559
-     ],
-     [
-      -22.553,
-      -51.965
-     ],
-     [
-      -22.584,
-      -52.284
-     ],
-     [
-      -22.462,
-      -52.646
-     ],
-     [
-      -22.37,
-      -53.009
-     ],
-     [
-      -22.37,
-      -53.284
-     ],
-     [
-      -22.37,
-      -53.877
-     ],
-     [
-      -22.279,
-      -54.745
-     ],
-     [
-      -22.269,
-      -55.503
-     ],
-     [
-      -22.238,
-      -55.811
-     ],
-     [
-      -22.441,
-      -55.767
-     ],
-     [
-      -22.584,
-      -55.635
-     ],
-     [
-      -22.807,
-      -55.646
-     ],
-     [
-      -23.049,
-      -55.58
-     ],
-     [
-      -23.251,
-      -55.492
-     ],
-     [
-      -23.433,
-      -55.514
-     ],
-     [
-      -23.564,
-      -55.536
-     ],
-     [
-      -23.896,
-      -55.393
-     ],
-     [
-      -23.996,
-      -55.294
-     ],
-     [
-      -23.996,
-      -54.899
-     ],
-     [
-      -23.856,
-      -54.591
-     ],
-     [
-      -23.946,
-      -54.415
-     ],
-     [
-      -24.127,
-      -54.283
-     ],
-     [
-      -24.317,
-      -54.283
-     ],
-     [
-      -24.517,
-      -54.283
-     ],
-     [
-      -24.727,
-      -54.327
-     ],
-     [
-      -24.976,
-      -54.415
-     ],
-     [
-      -25.205,
-      -54.426
-     ],
-     [
-      -25.503,
-      -54.624
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56650",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
-   "evento": "Tempestade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-10T00:00:00-03:00",
-   "fim": "2026-12-10T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 10/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56650",
-   "poligonos": [
-    [
-     [
-      -27.176,
-      -53.811
-     ],
-     [
-      -27.352,
-      -52.712
-     ],
-     [
-      -27.508,
-      -51.636
-     ],
-     [
-      -27.8,
-      -51.13
-     ],
-     [
-      -28.208,
-      -50.801
-     ],
-     [
-      -28.459,
-      -50.537
-     ],
-     [
-      -28.343,
-      -49.966
-     ],
-     [
-      -27.567,
-      -49.724
-     ],
-     [
-      -26.883,
-      -49.329
-     ],
-     [
-      -26.647,
-      -48.977
-     ],
-     [
-      -26.412,
-      -48.823
-     ],
-     [
-      -26.116,
-      -48.494
-     ],
-     [
-      -25.661,
-      -48.274
-     ],
-     [
-      -25.284,
-      -47.791
-     ],
-     [
-      -24.587,
-      -46.956
-     ],
-     [
-      -24.307,
-      -46.252
-     ],
-     [
-      -24.087,
-      -45.461
-     ],
-     [
-      -23.745,
-      -44.868
-     ],
-     [
-      -23.282,
-      -45.198
-     ],
-     [
-      -22.837,
-      -45.813
-     ],
-     [
-      -22.004,
-      -46.758
-     ],
-     [
-      -20.982,
-      -47.725
-     ],
-     [
-      -20.736,
-      -48.516
-     ],
-     [
-      -20.448,
-      -49.592
-     ],
-     [
-      -20.138,
-      -50.691
-     ],
-     [
-      -20.118,
-      -50.977
-     ],
-     [
-      -19.829,
-      -54.097
-     ],
-     [
-      -19.973,
-      -55.173
-     ],
-     [
-      -20.262,
-      -57.151
-     ],
-     [
-      -20.571,
-      -57.986
-     ],
-     [
-      -21.514,
-      -57.832
-     ],
-     [
-      -22.025,
-      -57.964
-     ],
-     [
-      -22.187,
-      -57.59
-     ],
-     [
-      -22.309,
-      -56.953
-     ],
-     [
-      -22.187,
-      -56.47
-     ],
-     [
-      -22.208,
-      -56.096
-     ],
-     [
-      -22.411,
-      -55.767
-     ],
-     [
-      -22.796,
-      -55.591
-     ],
-     [
-      -23.403,
-      -55.569
-     ],
-     [
-      -23.826,
-      -55.371
-     ],
-     [
-      -24.026,
-      -55.107
-     ],
-     [
-      -23.826,
-      -54.624
-     ],
-     [
-      -24.006,
-      -54.338
-     ],
-     [
-      -24.507,
-      -54.207
-     ],
-     [
-      -25.086,
-      -54.426
-     ],
-     [
-      -25.542,
-      -54.646
-     ],
-     [
-      -25.681,
-      -54.426
-     ],
-     [
-      -25.542,
-      -53.987
-     ],
-     [
-      -25.938,
-      -53.833
-     ],
-     [
-      -26.254,
-      -53.635
-     ],
-     [
-      -26.765,
-      -53.745
-     ],
-     [
-      -27.176,
-      -53.811
      ]
     ]
    ]
