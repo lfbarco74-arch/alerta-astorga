@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-12T06:37-03:00",
+ "gerado_em": "2026-12-12T07:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
   "nome_24h": "Alerta",
-  "wmaxshear_24h": 510,
+  "wmaxshear_24h": 469,
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
@@ -22,7 +22,7 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 510,
+    "wmaxshear": 469,
     "cape": 1055,
     "cisalhamento_ms": 10.0,
     "precip_max_mm_h": 3.2,
@@ -31,10 +31,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 494,
+     "wmaxshear": 411,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 6,
+     "hora_pico": 7,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -64,20 +64,20 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.0392156862745098,
-    "p_severo": 0.0196078431372549
+    "p_alerta": 0.0196078431372549,
+    "p_severo": 0.0
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56675"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-12T06:00",
-   "fim": "2026-12-12T11:00",
+   "inicio": "2026-12-12T07:00",
+   "fim": "2026-12-12T12:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-12T09:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 286,
+   "direcao_celulas_graus": 287,
    "direcao_linha_graus": 255,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -104,7 +104,7 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 510,
+    "wmaxshear": 469,
     "cape": 1055,
     "cisalhamento_ms": 10.0,
     "precip_max_mm_h": 3.2,
@@ -113,10 +113,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 494,
+     "wmaxshear": 411,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 6,
+     "hora_pico": 7,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -146,20 +146,20 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.0392156862745098,
-    "p_severo": 0.0196078431372549
+    "p_alerta": 0.0196078431372549,
+    "p_severo": 0.0
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56675"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-12T06:00",
-   "fim": "2026-12-12T11:00",
+   "inicio": "2026-12-12T07:00",
+   "fim": "2026-12-12T12:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-12T09:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 286,
+   "direcao_celulas_graus": 287,
    "direcao_linha_graus": 255,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -174,7 +174,7 @@
    "nivel_modelos": 1,
    "motivos": [
     "2 de 4 modelos indicam nível 1 ou mais",
-    "96% dos 51 cenários do ECMWF com ambiente de alerta"
+    "94% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
     "raios",
@@ -189,7 +189,7 @@
     "cape": 1585,
     "cisalhamento_ms": 12.5,
     "precip_max_mm_h": 4.9,
-    "isoterma0_min_m": 5100
+    "isoterma0_min_m": 5110
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -227,20 +227,20 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.9607843137254902,
-    "p_severo": 0.3333333333333333
+    "p_alerta": 0.9411764705882353,
+    "p_severo": 0.1568627450980392
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56675"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-12T12:00",
-   "fim": "2026-12-13T05:00",
+   "inicio": "2026-12-12T13:00",
+   "fim": "2026-12-13T06:00",
    "hora_pico_local": "21:00",
    "hora_pico_iso": "2026-12-12T21:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 300,
+   "direcao_celulas_graus": 302,
    "direcao_linha_graus": 266,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -256,7 +256,7 @@
    "nivel_modelos": 1,
    "motivos": [
     "3 de 4 modelos indicam nível 1 ou mais",
-    "75% dos 51 cenários do ECMWF com ambiente de alerta"
+    "61% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
    "perigos": [
     "raios",
@@ -271,7 +271,7 @@
     "cape": 2375,
     "cisalhamento_ms": 10.3,
     "precip_max_mm_h": 4.1,
-    "isoterma0_min_m": 4930
+    "isoterma0_min_m": 4920
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -309,16 +309,16 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.7450980392156863,
-    "p_severo": 0.058823529411764705
+    "p_alerta": 0.6078431372549019,
+    "p_severo": 0.0196078431372549
    },
    "inmet": {
     "severidade": "Moderate",
     "id": "56670"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-13T06:00",
-   "fim": "2026-12-14T05:00",
+   "inicio": "2026-12-13T07:00",
+   "fim": "2026-12-14T06:00",
    "hora_pico_local": "12:00",
    "hora_pico_iso": "2026-12-13T12:00",
    "direcao_celulas": "noroeste",
@@ -446,11 +446,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-12T06:00",
-   "wmaxshear": 200,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-12T07:00",
    "wmaxshear": 205,
@@ -685,12 +680,17 @@
    "hora": "2026-12-14T05:00",
    "wmaxshear": 409,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-14T06:00",
+   "wmaxshear": 452,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
  "direcao_graus": 255,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 297,
+ "direcao_celulas_graus": 298,
  "avisos_inmet": [
   {
    "id": "56675",
