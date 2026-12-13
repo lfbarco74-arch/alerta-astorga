@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-12T22:37-03:00",
+ "gerado_em": "2026-12-12T23:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -20,7 +20,7 @@
     "cape": 350,
     "cisalhamento_ms": 5.9,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 5170
+    "isoterma0_min_m": 5130
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -33,10 +33,10 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 991,
+     "wmaxshear": 925,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 22,
+     "hora_pico": 23,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -66,13 +66,13 @@
     "id": "56675"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-12T22:00",
-   "fim": "2026-12-13T03:00",
-   "hora_pico_local": "00:00",
-   "hora_pico_iso": "2026-12-13T00:00",
+   "inicio": "2026-12-12T23:00",
+   "fim": "2026-12-13T04:00",
+   "hora_pico_local": "01:00",
+   "hora_pico_iso": "2026-12-13T01:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 287,
-   "direcao_linha_graus": 255,
+   "direcao_celulas_graus": 290,
+   "direcao_linha_graus": 256,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -96,7 +96,7 @@
     "cape": 350,
     "cisalhamento_ms": 5.9,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 5170
+    "isoterma0_min_m": 5130
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -109,10 +109,10 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 991,
+     "wmaxshear": 925,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 22,
+     "hora_pico": 23,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -142,13 +142,13 @@
     "id": "56675"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-12T22:00",
-   "fim": "2026-12-13T03:00",
-   "hora_pico_local": "00:00",
-   "hora_pico_iso": "2026-12-13T00:00",
+   "inicio": "2026-12-12T23:00",
+   "fim": "2026-12-13T04:00",
+   "hora_pico_local": "01:00",
+   "hora_pico_iso": "2026-12-13T01:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 287,
-   "direcao_linha_graus": 255,
+   "direcao_celulas_graus": 290,
+   "direcao_linha_graus": 256,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -220,12 +220,12 @@
     "id": "56688"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-13T04:00",
-   "fim": "2026-12-13T21:00",
+   "inicio": "2026-12-13T05:00",
+   "fim": "2026-12-13T22:00",
    "hora_pico_local": "13:00",
    "hora_pico_iso": "2026-12-13T13:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 308,
+   "direcao_celulas_graus": 313,
    "direcao_linha_graus": 277,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -255,7 +255,7 @@
     "cape": 3910,
     "cisalhamento_ms": 10.6,
     "precip_max_mm_h": 3.7,
-    "isoterma0_min_m": 5000
+    "isoterma0_min_m": 4950
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -301,12 +301,12 @@
     "id": "56688"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-13T22:00",
-   "fim": "2026-12-14T21:00",
+   "inicio": "2026-12-13T23:00",
+   "fim": "2026-12-14T22:00",
    "hora_pico_local": "15:00",
    "hora_pico_iso": "2026-12-14T15:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 325,
+   "direcao_celulas_graus": 324,
    "direcao_linha_graus": 298,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -426,11 +426,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-12T22:00",
-   "wmaxshear": 0,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-12T23:00",
    "wmaxshear": 0,
@@ -665,12 +660,17 @@
    "hora": "2026-12-14T21:00",
    "wmaxshear": 769,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-14T22:00",
+   "wmaxshear": 688,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 255,
+ "direcao_graus": 256,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 303,
+ "direcao_celulas_graus": 307,
  "avisos_inmet": [
   {
    "id": "56675",
