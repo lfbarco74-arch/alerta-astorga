@@ -1074,6 +1074,11 @@ const CANAL = (() => {
     if (salvo) return salvo;
     const q = new URLSearchParams(location.search);
     let c = (q.get("utm_source") || (q.get("origem") === "app" ? "app" : "")).toLowerCase();
+    // navegador interno dos apps da Meta: o Instagram e o Facebook se identificam no user agent e quase nunca mandam o site de origem
+    const ua = navigator.userAgent || "";
+    if (!c && /Instagram/i.test(ua)) c = "instagram";
+    else if (!c && /FBAN|FBAV|FB_IAB|FBIOS/.test(ua)) c = "facebook";
+    else if (!c && q.has("fbclid")) c = "facebook";  // link aberto fora do app, mas vindo do Facebook ou do Instagram
     if (!c){
       const r = document.referrer || "";
       if (!r || r.includes(location.host)) c = "direto";
@@ -1091,7 +1096,7 @@ const CANAL = (() => {
 // tira as marcas de origem do endereço: quem copiar o link daqui não leva o canal de quem chegou
 try{
   const u = new URL(location.href), antes = u.search;
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "origem"].forEach(k => u.searchParams.delete(k));
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "origem", "fbclid", "igshid"].forEach(k => u.searchParams.delete(k));
   if (u.search !== antes) history.replaceState(null, "", u.pathname + u.search + u.hash);
 }catch(e){}
 // primeira visita ou retorno: só uma data no próprio aparelho, nada é enviado além de "nova"/"retorno"
