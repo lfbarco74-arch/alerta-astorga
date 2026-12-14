@@ -30,6 +30,8 @@ Projeto pessoal, não oficial, sem fins comerciais.
 ## Arquivo para calibração
 - Cada rodada grava uma linha em `data/arquivo/AAAA-MM-DD.jsonl` (branch `dados`): níveis por janela, ingredientes, nível e índice de cada modelo, probabilidade do ensemble, avisos do INMET e a série horária.
 - Relatos de campo ficam em `observacoes/relatos.csv` (manuais) e `data/relatos/` (enviados pela página).
+- Grade PR/MS: cada rodada grava os níveis por bloco fixo de Brasília em `data/arquivo/grade/AAAA-MM-DD.jsonl` (base da retrospectiva de 7 dias).
+- Avisos do INMET do PR/MS: cada aviso uma vez, com as áreas, em `data/arquivo/inmet/AAAA-MM.jsonl`.
 
 ## Testar localmente
 ```bash

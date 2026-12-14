@@ -166,6 +166,29 @@ def arquivar(status: dict, agora: datetime) -> None:
         f.write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
+def arquivar_avisos(avisos_estado: list[dict], agora: datetime) -> int:
+    """Guarda cada aviso do INMET do PR/MS uma vez (com as áreas) em data/arquivo/inmet/AAAA-MM.jsonl.
+    O feed some com o aviso; o arquivo permite dizer depois se um lugar estava sob aviso (retrospectiva)."""
+    if not avisos_estado:
+        return 0
+    pasta = DIR_ARQUIVO / "inmet"
+    pasta.mkdir(parents=True, exist_ok=True)
+    vistos = set()
+    for arq in sorted(pasta.glob("*.jsonl"))[-2:]:  # mês atual e anterior bastam (avisos duram dias)
+        for linha in arq.read_text(encoding="utf-8").splitlines():
+            try:
+                vistos.add(json.loads(linha)["id"])
+            except (ValueError, KeyError):
+                pass
+    novos = [a for a in avisos_estado if a.get("id") and a["id"] not in vistos]
+    with (pasta / f"{agora:%Y-%m}.jsonl").open("a", encoding="utf-8") as f:
+        for a in novos:
+            reg = {k: a.get(k) for k in ("id", "evento", "severidade", "inicio", "fim", "link", "poligonos")}
+            reg["visto_em"] = agora.isoformat(timespec="minutes")
+            f.write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return len(novos)
+
+
 def coletar_relatos(agora: datetime) -> int:
     """Copia os relatos de campo das últimas horas (enviados pela página) para data/relatos/AAAA-MM.jsonl."""
     req = urllib.request.Request(URL_RELATOS, headers={"User-Agent": "alerta-tempo-astorga/0.1"})
@@ -332,6 +355,12 @@ def rodar(enviar_telegram: bool = True) -> dict:
             arquivar(status, agora)
     except Exception as e:  # noqa: BLE001
         print(f"[arquivo] falhou: {e}")
+    try:
+        n = arquivar_avisos(avisos_estado, agora)
+        if n:
+            print(f"[arquivo] {n} aviso(s) novo(s) do INMET")
+    except Exception as e:  # noqa: BLE001
+        print(f"[arquivo INMET] falhou: {e}")
     try:
         n = coletar_relatos(agora)
         print(f"[relatos] {n} novo(s)")

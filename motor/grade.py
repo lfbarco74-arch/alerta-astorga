@@ -16,6 +16,7 @@ import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import fontes, indice
 
@@ -24,6 +25,12 @@ CFG = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
 LIM = CFG["limiares"]
 G = CFG.get("grade", {})
 ARQ = RAIZ / "data" / "grade.json"
+# Arquivo para a retrospectiva de 7 dias: uma linha por rodada, em blocos FIXOS de 6 h no horário de Brasília
+# (0-6h, 6-12h, 12-18h, 18-24h = 3, 9, 15 e 21 UTC). A retrospectiva escolhe, para cada bloco, a última
+# rodada gravada antes de o bloco começar (o que a pessoa via antes do temporal); nada é recalculado depois.
+DIR_ARQ = RAIZ / "data" / "arquivo" / "grade"
+ANCORA_UTC = 3        # 0h em Brasília (sem horário de verão)
+HORAS_EXTRA = 6       # horizonte da consulta além das 24 h exibidas, para cobrir os blocos fixos
 MUNICIPIOS = RAIZ / "docs" / "data" / "municipios.json"
 
 VARS = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"] + \
@@ -59,6 +66,46 @@ def _consultar(pts, modelo, horas):
             raise RuntimeError(d.get("reason"))
         d = [d]
     return d
+
+
+def blocos_fixos(inicio_utc: datetime, n_horas: int, horas_bloco: int = 6) -> list[int]:
+    """Índices (horas desde o início da série) dos blocos fixos de Brasília que cabem inteiros na série."""
+    ini = (ANCORA_UTC - inicio_utc.hour) % horas_bloco
+    out = []
+    while ini + horas_bloco <= n_horas:
+        out.append(ini)
+        ini += horas_bloco
+    return out
+
+
+def avaliar_fixos(h: dict, inis: list[int], horas_bloco: int):
+    """Nível, WMAXSHEAR de pico e gatilho (0/1) em cada bloco fixo."""
+    s = indice.SerieModelo(cape=h.get("cape", []), v10=h.get("wind_speed_10m", []),
+                           d10=h.get("wind_direction_10m", []), v500=h.get("wind_speed_500hPa", []),
+                           d500=h.get("wind_direction_500hPa", []), precip=h.get("precipitation", []),
+                           wcode=h.get("weather_code", []))
+    niveis, ws, gats = [], [], []
+    for ini in inis:
+        amb = indice.ambiente_na_janela(s, ini, ini + horas_bloco, LIM)
+        gat = indice.gatilho_na_janela(s, ini, ini + horas_bloco, LIM)
+        niveis.append(indice.nivel_do_modelo(amb["ws"], gat, LIM))
+        ws.append(int(round(amb["ws"])))
+        gats.append(int(gat))
+    return niveis, ws, gats
+
+
+def arquivar(agora: datetime, modelo: str, blocos_ini: list[str], hb: int, pontos: list) -> Path | None:
+    """Acrescenta a rodada em data/arquivo/grade/AAAA-MM-DD.jsonl (data de Brasília). Falha não derruba a grade."""
+    if not pontos or not blocos_ini:
+        return None
+    reg = {"rodada": agora.isoformat(timespec="seconds"), "modelo": modelo, "horas_bloco": hb,
+           "blocos": blocos_ini, "campos": ["lat", "lon", "nivel", "wmaxshear", "gatilho"], "pontos": pontos}
+    dia = agora.astimezone(ZoneInfo(CFG.get("fuso", "America/Sao_Paulo"))).strftime("%Y-%m-%d")
+    DIR_ARQ.mkdir(parents=True, exist_ok=True)
+    arq = DIR_ARQ / f"{dia}.jsonl"
+    with arq.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return arq
 
 
 def avaliar_ponto(h: dict, blocos: int, horas_bloco: int):
@@ -114,13 +161,13 @@ def rodar(forcar: bool = False) -> dict | None:
     pts = pontos_da_grade(G.get("passo_graus", 0.5), G.get("raio_km", 40), area)
     lote = G.get("pontos_por_consulta", 60)
 
-    saida, falhas, horas = [], [], None
+    saida, fixos, falhas, horas = [], [], [], None
     for k in range(0, len(pts), lote):
         if k:
             time.sleep(3)
         parte = pts[k:k + lote]
         try:
-            dados = _consultar(parte, modelo, blocos * hb + 1)
+            dados = _consultar(parte, modelo, blocos * hb + 1 + HORAS_EXTRA)
         except Exception as e:  # noqa: BLE001
             falhas.append(f"pontos {k}-{k + len(parte) - 1}: {e}")
             continue
@@ -131,6 +178,9 @@ def rodar(forcar: bool = False) -> dict | None:
                 continue
             niveis, pico, ip, dirs, ambs, ventos = avaliar_ponto(h, blocos, hb)
             saida.append([lat, lon, niveis, pico, ip, dirs, ambs, ventos])
+            if horas:
+                inis = blocos_fixos(datetime.fromisoformat(horas[0]), len(h.get("time", [])), hb)
+                fixos.append([lat, lon, *avaliar_fixos(h, inis, hb)])
 
     if not saida:
         print("grade: nenhum ponto avaliado; anterior mantida. " + "; ".join(falhas), file=sys.stderr)
@@ -152,6 +202,13 @@ def rodar(forcar: bool = False) -> dict | None:
     }
     ARQ.parent.mkdir(parents=True, exist_ok=True)
     ARQ.write_text(json.dumps(grade, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    try:
+        inis = blocos_fixos(inicio, len(horas or []), hb)
+        arq = arquivar(agora, modelo, [(inicio + timedelta(hours=i)).isoformat(timespec="minutes") for i in inis], hb, fixos)
+        if arq:
+            print(f"grade: arquivada em {arq.relative_to(RAIZ)} ({len(inis)} blocos fixos)")
+    except Exception as e:  # noqa: BLE001
+        print(f"grade: arquivo falhou: {e}", file=sys.stderr)
     cont = [sum(1 for p in saida if max(p[2]) == n) for n in range(4)]
     print(f"grade: {len(saida)}/{len(pts)} pontos, {modelo}; potencial máx. 24 h por nível {cont}; falhas {len(falhas)}")
     return grade

@@ -45,7 +45,10 @@ class TestGrade(unittest.TestCase):
         def falso(pts, modelo, horas):
             return [{"hourly": _hora(horas, 3000.0 if p[0] > -24 else 100.0, prec=8.0)} for p in pts]
         with mock.patch.object(grade, "_consultar", falso), mock.patch.object(grade.time, "sleep", lambda s: None), \
-             mock.patch.object(grade, "ARQ", grade.RAIZ / "tests" / "_grade_sim.json"):
+             mock.patch.object(grade, "ARQ", grade.RAIZ / "tests" / "_grade_sim.json"), \
+             mock.patch.object(grade, "DIR_ARQ", grade.RAIZ / "tests" / "_arquivo_grade"):
+            for velho in (grade.RAIZ / "tests" / "_arquivo_grade").glob("*.jsonl"):
+                velho.unlink()
             g = grade.rodar(forcar=True)
             self.assertIsNotNone(g)
             self.assertEqual(len(g["blocos"]), 4)
@@ -55,8 +58,35 @@ class TestGrade(unittest.TestCase):
             self.assertTrue(all(max(p[2]) == 3 for p in norte))
             self.assertTrue(all(max(p[2]) == 0 for p in sul))
             json.loads((grade.RAIZ / "tests" / "_grade_sim.json").read_text())
+            # arquivo da retrospectiva: blocos fixos de Brasília (início 18 UTC = 15h; próximo bloco às 21 UTC = 18h)
+            linhas = [json.loads(l) for f in (grade.RAIZ / "tests" / "_arquivo_grade").glob("*.jsonl")
+                      for l in f.read_text().splitlines()]
+            self.assertEqual(len(linhas), 1)
+            reg = linhas[0]
+            self.assertEqual(reg["blocos"][0], "2026-12-02T21:00+00:00")
+            self.assertEqual(len(reg["blocos"]), 4)  # 31 h de série a partir das 18 UTC: 21, 03, 09, 15 UTC
+            self.assertEqual(len(reg["pontos"]), len(g["pontos"]))
+            norte = [p for p in reg["pontos"] if p[0] > -24]
+            self.assertTrue(all(p[2] == [3, 3, 3, 3] and p[4] == [1, 1, 1, 1] for p in norte))
             # refeita há pouco: não repete
             self.assertIsNone(grade.rodar())
+
+    def test_blocos_fixos_de_brasilia(self):
+        from datetime import datetime
+        self.assertEqual(grade.blocos_fixos(datetime(2026, 12, 2, 3), 31), [0, 6, 12, 18, 24])  # 0h em Brasília
+        self.assertEqual(grade.blocos_fixos(datetime(2026, 12, 2, 4), 31), [5, 11, 17, 23])
+        self.assertEqual(grade.blocos_fixos(datetime(2026, 12, 2, 18), 31), [3, 9, 15, 21])
+        self.assertEqual(grade.blocos_fixos(datetime(2026, 12, 2, 18), 8), [])
+
+    def test_fixos_batem_com_o_indice(self):
+        h = _hora(31, 0)
+        for i in range(3, 9):  # o bloco fixo das 21 UTC (18h em Brasília) com ambiente forte e gatilho
+            h["cape"][i], h["precipitation"][i] = 2500.0, 12.0
+        niveis, ws, gats = grade.avaliar_fixos(h, [3, 9, 15, 21], 6)
+        self.assertGreaterEqual(niveis[0], 2)
+        self.assertEqual(niveis[1:], [0, 0, 0])
+        self.assertEqual(gats, [1, 0, 0, 0])
+        self.assertGreater(ws[0], 800)
 
 
 if __name__ == "__main__":
