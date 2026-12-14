@@ -168,6 +168,15 @@ Um relato pode não sair sem chegar ao servidor: localização negada, imprecisa
 
 Uso: medir a perda de relatos por motivo e por plataforma. Se "impreciso" no iPhone for alto, isso pesa na decisão sobre o limite de 2 km, que continua o mesmo; mudar esse limite exige aprovação, porque afeta a regra de concordância de 5 km.
 
+### 5.5 Métricas de uso (desde 14/12/2026)
+Antes de divulgar, o portal passou a medir o próprio uso, sem identificar ninguém:
+- **Funil do relato** (`/api/evento`, totais em `/api/eventos?dias=N`): visita → abriu o formulário → localização ok → enviou → aceito, mais "compartilhou". Cada etapa guarda só a etapa, o tipo de aparelho, o canal de chegada e se é primeira visita ou retorno (uma data no próprio aparelho; só "nova"/"retorno" sai dele). Sem posição, sem código do aparelho, sem IP. O mesmo endpoint soma, por dia, os relatos gravados, os que passaram nas regras, os confirmados (3+ aparelhos) e os severos, recalculando as regras sobre os relatos brutos.
+- **Canal de chegada:** links curtos `/ig`, `/zap`, `/radio` e `/fb` (redirecionam com a marca de origem; a página guarda o canal na visita e limpa o endereço, para quem copiar o link não herdar o canal). Sem marca, o canal sai do site de origem (busca, Facebook etc.) ou fica "direto".
+- **Painel interno:** `/metricas` (fora dos buscadores), com o funil, canais, aparelhos, dias, envios barrados e a saúde do motor.
+- **Saúde:** `/api/saude` responde 503 quando o motor de Astorga passa de 75 min sem rodar, quando a grade PR/MS passa de 4 h 30 ou quando o armazenamento dos relatos não responde. Serve para um monitor externo avisar por e-mail.
+- **Visitas e origem geográfica:** Umami (sem cookie), ligado ao preencher o ID nas páginas.
+- **Compartilhamento:** imagem de prévia (`img/capa.png`, gerada por `ferramentas/gerar_imagens.py`), cartão do X, ícones e manifesto para "Adicionar à tela inicial" (o app instalado abre com `?origem=app`, contado como canal "app"), `sitemap.xml` e `robots.txt`. O endereço antigo `alerta-tempo-astorga.netlify.app` redireciona para o domínio novo.
+
 ## 6. Limites conhecidos
 - Sem observações em tempo real (estações, raios, radar quantitativo) no motor. O radar aparece só no painel.
 - A rede aberta de radares do Simepar não tem API pública. O radar de banda S previsto para Jandaia do Sul (~30 km) muda o jogo se os dados forem abertos.

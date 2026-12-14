@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métricas de uso — Relato do Tempo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/quero-quero.svg" type="image/svg+xml">
+<style>
+  :root{ --bg:#f4f2ee; --card:#fffdf9; --ink:#1d1b18; --muted:#6b665e; --line:#e3ded5; --ok:#2f8f5b; --ruim:#c62828; --barra:#2a6fb0; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#141311; --card:#1d1c19; --ink:#f1ede6; --muted:#a39d93; --line:#2f2d29; } }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+  h1{font-size:1.3rem;margin:0}
+  h2{font-size:1rem;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:.85rem;margin:2px 0 14px}
+  .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .kpi b{display:block;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .kpi span{color:var(--muted);font-size:.8rem}
+  .card{margin-top:12px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:.8rem}
+  .funil td.barra{width:45%;text-align:left}
+  .funil .b{height:12px;border-radius:6px;background:var(--barra);min-width:2px}
+  .ok{color:var(--ok);font-weight:700} .ruim{color:var(--ruim);font-weight:700}
+  .nota{color:var(--muted);font-size:.8rem;margin-top:8px}
+  a{color:var(--barra)}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <div><h1>Métricas de uso</h1><p class="sub">Contagens anônimas: etapas, canal e tipo de aparelho. Ninguém é identificado. <a href="/">voltar ao mapa</a></p></div>
+    <label>Período <select id="dias"><option value="1">hoje</option><option value="7" selected>7 dias</option><option value="14">14 dias</option><option value="30">30 dias</option></select></label>
+  </div>
+  <div id="saude" class="card">Verificando o motor…</div>
+  <div class="grade" id="kpis"></div>
+  <div class="card"><h2>Funil do relato</h2><table class="funil" id="funil"></table>
+    <p class="nota">Cada etapa conta uma vez por visita. "Localização ok" é quando o aparelho entregou a posição; o servidor ainda pode recusar por precisão ou área (veja "Envios barrados").</p></div>
+  <div class="card"><h2>Por canal de chegada</h2><table id="canal"></table>
+    <p class="nota">Canal vem dos links curtos (/ig, /zap, /radio, /fb) ou do site de origem. Visitas pelo navegador do Instagram sem link curto costumam aparecer como "direto".</p></div>
+  <div class="card"><h2>Por tipo de aparelho</h2><table id="plataforma"></table></div>
+  <div class="card"><h2>Por dia</h2><table id="dia"></table>
+    <p class="nota">Relatos "no cálculo" passaram pelas regras de entrada; "confirmados" tiveram 3 ou mais aparelhos a até 5 km e 1 h.</p></div>
+  <div class="card"><h2>Envios barrados no aparelho</h2><table id="barrados"></table></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ETAPAS = [["visita", "Visitas"], ["abriu_form", "Abriu o formulário"], ["localizacao_ok", "Localização ok"], ["enviou", "Enviou"], ["aceito", "Relato aceito"]];
+const MOTIVOS = {aguardando_gps: "esperando localização", sem_permissao: "localização negada", gps_indisponivel: "localização indisponível",
+  sem_suporte: "navegador sem localização", impreciso: "localização imprecisa", fora_area: "fora do PR/MS", nada_marcado: "nada marcado",
+  limite_envios: "envios demais", recusado_servidor: "recusado pelo servidor", sem_conexao: "sem conexão"};
+const pct = v => v == null ? "–" : v.toLocaleString("pt-BR") + "%";
+const n = v => (v || 0).toLocaleString("pt-BR");
+function tabela(el, cab, linhas){ el.innerHTML = `<tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr>` + (linhas.length ? linhas.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cab.length}">sem dados no período</td></tr>`); }
+
+async function saude(){
+  try{
+    const r = await fetch("/api/saude", {cache: "no-store"}), j = await r.json(), c = j.checagens;
+    const item = (nome, x) => `${nome}: <span class="${x.ok ? "ok" : "ruim"}">${x.ok ? "ok" : "atrasado"}</span>${x.idade_min != null ? ` (última há ${x.idade_min} min)` : ""}`;
+    $("saude").innerHTML = `<b class="${j.ok ? "ok" : "ruim"}">${j.ok ? "Tudo em dia" : "Atenção"}</b> · ${item("motor de Astorga", c.motor)} · ${item("grade PR/MS", c.grade)} · relatos: <span class="${c.relatos.ok ? "ok" : "ruim"}">${c.relatos.ok ? "ok" : "fora"}</span>`;
+  }catch(e){ $("saude").innerHTML = '<b class="ruim">Não foi possível verificar o motor.</b>'; }
+}
+
+async function carregar(){
+  const dias = $("dias").value;
+  const [ev, ba] = await Promise.all([
+    fetch(`/api/eventos?dias=${dias}`).then(r => r.json()).catch(() => ({})),
+    fetch(`/api/barrados?dias=${dias}`).then(r => r.json()).catch(() => ({})),
+  ]);
+  const t = ev.total || {}, c = ev.conversao || {}, rel = Object.values(ev.relatos_por_dia || {});
+  const somaRel = k => rel.reduce((a, x) => a + (x[k] || 0), 0);
+  $("kpis").innerHTML = [
+    [n(t.visita), "visitas"], [pct(c.retorno_por_visita), "voltaram (outro dia)"], [pct(c.abriu_form_por_visita), "abriram o formulário"],
+    [pct(c.aceito_por_visita), "visitas que viraram relato"], [n(somaRel("no_calculo")), "relatos válidos"], [n(somaRel("confirmados")), "relatos confirmados"],
+  ].map(([v, r]) => `<div class="kpi"><b>${v}</b><span>${r}</span></div>`).join("");
+  const topo = Math.max(1, t.visita || 0);
+  $("funil").innerHTML = ETAPAS.map(([k, nome], i) => {
+    const v = t[k] || 0, ant = i ? (t[ETAPAS[i - 1][0]] || 0) : null;
+    return `<tr><td>${nome}</td><td>${n(v)}</td><td>${i ? pct(ant ? Math.round(1000 * v / ant) / 10 : null) : ""}</td><td class="barra"><div class="b" style="width:${Math.round(100 * v / topo)}%"></div></td></tr>`;
+  }).join("") + `<tr><td>Compartilhou o portal</td><td>${n(t.compartilhou)}</td><td></td><td></td></tr>`;
+  const porGrupo = (el, obj, rot) => tabela(el, [rot, "Visitas", "Abriu form.", "Localização ok", "Aceitos", "Visita → relato"],
+    Object.entries(obj || {}).sort((a, b) => (b[1].visita || 0) - (a[1].visita || 0))
+      .map(([k, x]) => [k, n(x.visita), n(x.abriu_form), n(x.localizacao_ok), n(x.aceito), pct(x.visita ? Math.round(1000 * (x.aceito || 0) / x.visita) / 10 : null)]));
+  porGrupo($("canal"), ev.por_canal, "Canal");
+  porGrupo($("plataforma"), ev.por_plataforma, "Aparelho");
+  const diasTodos = [...new Set([...Object.keys(ev.por_dia || {}), ...Object.keys(ev.relatos_por_dia || {})])].sort().reverse();
+  tabela($("dia"), ["Dia", "Visitas", "Abriu form.", "Aceitos", "Relatos no cálculo", "Confirmados", "Severos"],
+    diasTodos.map(d => { const x = (ev.por_dia || {})[d] || {}, r = (ev.relatos_por_dia || {})[d] || {};
+      return [d.split("-").reverse().join("/"), n(x.visita), n(x.abriu_form), n(x.aceito), n(r.no_calculo), n(r.confirmados), n(r.severos)]; }));
+  tabela($("barrados"), ["Motivo", "Total"], Object.entries(ba.total || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => [MOTIVOS[k] || k, n(v)]));
+}
+$("dias").addEventListener("change", carregar);
+saude(); carregar();
+</script>
+</body>
+</html>

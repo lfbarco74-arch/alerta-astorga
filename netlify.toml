@@ -13,3 +13,34 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Endereço antigo: tudo vai para o domínio novo (o motor e as páginas já usam relatodotempo.com.br).
+[[redirects]]
+  from = "https://alerta-tempo-astorga.netlify.app/*"
+  to = "https://relatodotempo.com.br/:splat"
+  status = 301
+  force = true
+
+# Links curtos por canal: fáceis de falar e de pôr no story, e já marcam de onde a pessoa veio
+# (a página lê a marca, guarda só o canal e limpa o endereço). 302 para poder mudar a campanha depois.
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_medium=stories"
+  status = 302
+[[redirects]]
+  from = "/zap"
+  to = "/?utm_source=whatsapp&utm_medium=mensagem"
+  status = 302
+[[redirects]]
+  from = "/radio"
+  to = "/?utm_source=radio&utm_medium=citacao"
+  status = 302
+[[redirects]]
+  from = "/fb"
+  to = "/?utm_source=facebook&utm_medium=post"
+  status = 302
+
+[[headers]]
+  for = "/metricas*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

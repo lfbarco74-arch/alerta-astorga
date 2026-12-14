@@ -9,8 +9,23 @@
 <meta property="og:description" content="Está ventando forte, chovendo pesado ou caindo granizo aí? Marque no mapa em 10 segundos e veja o que os vizinhos estão relatando.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://relatodotempo.com.br/">
+<link rel="canonical" href="https://relatodotempo.com.br/">
+<meta property="og:site_name" content="Relato do Tempo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://relatodotempo.com.br/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quero-quero, mascote do Relato do Tempo, ao lado do texto: Ventou forte? Caiu granizo? Relate em 10 segundos.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relato do Tempo — PR e MS">
+<meta name="twitter:description" content="Está ventando forte, chovendo pesado ou caindo granizo aí? Marque no mapa em 10 segundos e veja o que os vizinhos estão relatando.">
+<meta name="twitter:image" content="https://relatodotempo.com.br/img/capa.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Relato do Tempo">
 <meta name="theme-color" content="#1d1b18">
 <link rel="icon" href="img/quero-quero.svg" type="image/svg+xml">
+<script>/* Umami: estatísticas de visitas sem cookie. Para ligar, coloque o "Website ID" entre as aspas no fim desta linha. */(function(id){if(!id)return;var s=document.createElement("script");s.defer=true;s.src="https://cloud.umami.is/script.js";s.setAttribute("data-website-id",id);s.setAttribute("data-domains","relatodotempo.com.br");document.head.appendChild(s);})("");</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
   :root{
@@ -244,7 +259,7 @@
       <p class="small muted" id="graf-vazio" style="margin:4px 0 0" hidden></p>
       <p class="small muted graf-nota">Barras: energia × vento em altitude (mediana de 4 modelos). ⚡ = tempestade simulada no local.</p>
       <div class="resumo" id="resumo" aria-live="polite"><span class="num muted">carregando relatos…</span></div>
-      <button type="button" class="btn relatar-lado" id="abrir-lado">📍 Relatar o tempo aqui</button>
+      <button type="button" class="btn relatar-lado" id="abrir-lado" data-umami-event="abrir-relato" data-umami-event-local="lateral">📍 Relatar o tempo aqui</button>
     </div>
 
     <div class="mapa-col">
@@ -301,11 +316,11 @@
     Avisos: <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>. Radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>.
     Municípios: IBGE (<a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a>, MIT). Mapa: Esri, Leaflet.
     <br><a href="sobre.html">Sobre o projeto, metodologia e privacidade</a>
-    <br><button type="button" class="btn sec" id="compartilhar" style="margin-top:8px;padding:7px 14px;font-size:.85rem">Compartilhar o portal</button>
+    <br><button type="button" class="btn sec" id="compartilhar" data-umami-event="compartilhar" style="margin-top:8px;padding:7px 14px;font-size:.85rem">Compartilhar o portal</button>
   </div>
 </main>
 
-<button type="button" class="relatar" id="abrir">📍 Relatar agora</button>
+<button type="button" class="relatar" id="abrir" data-umami-event="abrir-relato" data-umami-event-local="flutuante">📍 Relatar agora</button>
 
 <div class="bv-fundo" id="bv" hidden role="dialog" aria-modal="true" aria-labelledby="bv-titulo">
   <div class="bv">
@@ -940,6 +955,57 @@ function contarBarrado(motivo){
     else fetch("/api/barrado", {method: "POST", headers: {"Content-Type": "application/json"}, body: corpo, keepalive: true}).catch(() => {});
   }catch(e){}
 }
+/* ---------------- métricas anônimas de uso (funil do relato) ----------------
+   Conta etapas, não pessoas: etapa, tipo de aparelho, canal de chegada e se é a primeira visita.
+   Sem posição, sem código do aparelho, sem IP, sem cookie. Totais em /api/eventos e em /metricas. */
+const CANAIS = ["instagram", "whatsapp", "radio", "facebook", "busca", "app", "direto", "outro"];
+const CANAL = (() => {
+  try{
+    const salvo = sessionStorage.getItem("relatodotempo:canal");
+    if (salvo) return salvo;
+    const q = new URLSearchParams(location.search);
+    let c = (q.get("utm_source") || (q.get("origem") === "app" ? "app" : "")).toLowerCase();
+    if (!c){
+      const r = document.referrer || "";
+      if (!r || r.includes(location.host)) c = "direto";
+      else if (/google\.|bing\.|duckduckgo|yahoo|ecosia/.test(r)) c = "busca";
+      else if (/instagram/.test(r)) c = "instagram";
+      else if (/facebook|fb\.|messenger/.test(r)) c = "facebook";
+      else if (/whatsapp|wa\.me/.test(r)) c = "whatsapp";
+      else c = "outro";
+    }
+    if (!CANAIS.includes(c)) c = "outro";
+    sessionStorage.setItem("relatodotempo:canal", c);
+    return c;
+  }catch(e){ return "outro"; }
+})();
+// tira as marcas de origem do endereço: quem copiar o link daqui não leva o canal de quem chegou
+try{
+  const u = new URL(location.href), antes = u.search;
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "origem"].forEach(k => u.searchParams.delete(k));
+  if (u.search !== antes) history.replaceState(null, "", u.pathname + u.search + u.hash);
+}catch(e){}
+// primeira visita ou retorno: só uma data no próprio aparelho, nada é enviado além de "nova"/"retorno"
+const RETORNO = (() => {
+  try{
+    const k = "relatodotempo:primeira-visita", hoje = new Date().toISOString().slice(0, 10), v = localStorage.getItem(k);
+    if (!v){ localStorage.setItem(k, hoje); return "nova"; }
+    return v === hoje ? "nova" : "retorno";
+  }catch(e){ return "nova"; }
+})();
+const etapaContada = new Set();
+function contarEtapa(etapa){
+  if (etapaContada.has(etapa)) return;  // uma vez por etapa a cada visita
+  etapaContada.add(etapa);
+  if (etapa === "visita"){
+    try{ if (sessionStorage.getItem("relatodotempo:visita")) return; sessionStorage.setItem("relatodotempo:visita", "1"); }catch(e){}
+  }
+  const corpo = JSON.stringify({etapa, plataforma: PLATAFORMA, canal: CANAL, retorno: RETORNO});
+  try{
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/evento", new Blob([corpo], {type: "application/json"}));
+    else fetch("/api/evento", {method: "POST", headers: {"Content-Type": "application/json"}, body: corpo, keepalive: true}).catch(() => {});
+  }catch(e){}
+}
 function avisar(titulo, texto, tipo, comBotao){
   const a = $("aviso");
   a.className = "aviso-envio" + (tipo === "espera" ? " espera" : "");
@@ -970,7 +1036,7 @@ function pedirLocalizacao(){
   gpsPedindo = true; gpsErro = null;
   el.textContent = "Obtendo sua localização…";
   navigator.geolocation.getCurrentPosition(
-    p => { gpsPedindo = false; gps = {lat: p.coords.latitude, lon: p.coords.longitude, precisao: p.coords.accuracy, t: Date.now()}; mostrarLocal(); },
+    p => { gpsPedindo = false; gps = {lat: p.coords.latitude, lon: p.coords.longitude, precisao: p.coords.accuracy, t: Date.now()}; contarEtapa("localizacao_ok"); mostrarLocal(); },
     err => {
       gpsPedindo = false;
       gpsErro = err && err.code === 1 ? "sem_permissao" : "gps_indisponivel";
@@ -1034,6 +1100,7 @@ function destacarNovo(pos){
 }
 function abrir(){
   $("fundo").hidden = false; $("msg").textContent = ""; $("enviar").disabled = false; limparAviso(); enviarQuandoChegar = false;
+  contarEtapa("abriu_form");
   pedirLocalizacao();  // o navegador pede o consentimento aqui, depois do toque no botão
 }
 function fechar(){ $("fundo").hidden = true; enviarQuandoChegar = false; }
@@ -1075,6 +1142,7 @@ $("form").addEventListener("submit", async e => {
   if (motivoBarrado()) return;
   limparAviso();
   $("enviar").disabled = true; msg.textContent = "Enviando…";
+  contarEtapa("enviou");
   try{
     const r = await fetch("/api/relato", {method: "POST", headers: {"Content-Type": "application/json"},
       // arredondado no próprio aparelho (~1 km): a coordenada exata nunca sai do celular
@@ -1085,6 +1153,7 @@ $("form").addEventListener("submit", async e => {
     if (r.status === 429){ contarBarrado("limite_envios"); avisar("Muitos envios seguidos.", "Aguarde um minuto e tente de novo.", "erro", false); $("enviar").disabled = false; return; }
     if (!r.ok || !j.ok){ contarBarrado("recusado_servidor"); avisar("O relato não foi aceito.", esc(j.erro || "Não foi possível enviar agora."), "erro", false); $("enviar").disabled = false; return; }
     msg.textContent = "Obrigado! Relato registrado.";
+    contarEtapa("aceito");
     const pos = [Math.round(gps.lat * 100) / 100, Math.round(gps.lon * 100) / 100];
     limpar();
     if (j.relato){ PROPRIOS.push({r: {...j.relato, ap: j.relato.ap || "este-aparelho"}, chegou: Date.now()}); juntarProprios(); desenharRelatos(); resumir(); }
@@ -1097,6 +1166,7 @@ $("form").addEventListener("submit", async e => {
 $("compartilhar").addEventListener("click", async () => {
   const dados = {title: "Relato do Tempo", text: "Está ventando forte, chovendo pesado ou caindo granizo aí? Marque no mapa e veja o que os vizinhos estão relatando.", url: "https://relatodotempo.com.br/"};
   try{
+    contarEtapa("compartilhou");
     if (navigator.share) await navigator.share(dados);
     else { await navigator.clipboard.writeText(dados.url); $("compartilhar").textContent = "Link copiado!"; }
   }catch(e){}
@@ -1125,6 +1195,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("bv").h
 $("abrir-ajuda").addEventListener("click", bvAbrir);
 try{ if (!localStorage.getItem(CHAVE_BV) && !/[?&]sem-boas-vindas/.test(location.search)) setTimeout(bvAbrir, 400); }catch(e){}
 
+contarEtapa("visita");
 carregarGrade(); carregarAvisos(); carregarRelatos(); municipios(); atualizarWindy();
 // a primeira dobra nunca fica vazia: última cidade escolhida ou Astorga (piloto)
 (() => {
