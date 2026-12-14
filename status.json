@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-14T16:46-03:00",
+ "gerado_em": "2026-12-14T17:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -77,12 +77,12 @@
     "id": "56705"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-14T16:00",
-   "fim": "2026-12-14T21:00",
+   "inicio": "2026-12-14T17:00",
+   "fim": "2026-12-14T22:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-14T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 313,
+   "direcao_celulas_graus": 312,
    "direcao_linha_graus": 296,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -165,12 +165,12 @@
     "id": "56705"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-14T16:00",
-   "fim": "2026-12-14T21:00",
+   "inicio": "2026-12-14T17:00",
+   "fim": "2026-12-14T22:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-14T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 313,
+   "direcao_celulas_graus": 312,
    "direcao_linha_graus": 296,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -250,8 +250,8 @@
     "id": "56705"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-14T22:00",
-   "fim": "2026-12-15T15:00",
+   "inicio": "2026-12-14T23:00",
+   "fim": "2026-12-15T16:00",
    "hora_pico_local": "13:00",
    "hora_pico_iso": "2026-12-15T13:00",
    "direcao_celulas": "noroeste",
@@ -270,7 +270,7 @@
    "nome": "Alerta",
    "nivel_modelos": 2,
    "motivos": [
-    "3 de 4 modelos indicam nível 2 ou mais"
+    "2 de 4 modelos indicam nível 2 ou mais"
    ],
    "perigos": [
     "raios",
@@ -283,8 +283,8 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 940,
-    "cape": 1445,
+    "wmaxshear": 925,
+    "cape": 1430,
     "cisalhamento_ms": 18.4,
     "precip_max_mm_h": 9.6,
     "isoterma0_min_m": 4710
@@ -307,38 +307,38 @@
      "localidade_pico": "icara"
     },
     "gfs_seamless": {
-     "nivel": 2,
-     "wmaxshear": 824,
+     "nivel": 1,
+     "wmaxshear": 793,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 40,
+     "hora_pico": 42,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 1,
-     "wmaxshear": 743,
+     "wmaxshear": 736,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 40,
+     "hora_pico": 41,
      "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
     "p_alerta": 0.9607843137254902,
-    "p_severo": 0.29411764705882354
+    "p_severo": 0.27450980392156865
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56708"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-15T16:00",
-   "fim": "2026-12-16T15:00",
-   "hora_pico_local": "17:00",
-   "hora_pico_iso": "2026-12-15T17:00",
+   "inicio": "2026-12-15T17:00",
+   "fim": "2026-12-16T16:00",
+   "hora_pico_local": "18:00",
+   "hora_pico_iso": "2026-12-15T18:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 295,
+   "direcao_celulas_graus": 294,
    "direcao_linha_graus": 314,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -477,11 +477,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-14T16:00",
-   "wmaxshear": 719,
-   "gatilho": true
-  },
   {
    "hora": "2026-12-14T17:00",
    "wmaxshear": 844,
@@ -715,6 +710,11 @@
   {
    "hora": "2026-12-16T15:00",
    "wmaxshear": 596,
+   "gatilho": true
+  },
+  {
+   "hora": "2026-12-16T16:00",
+   "wmaxshear": 629,
    "gatilho": true
   }
  ],
