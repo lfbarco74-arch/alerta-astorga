@@ -149,6 +149,34 @@
   .q{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;opacity:.75}
   .b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #333}
   .b.nc{border-style:dashed;opacity:.6} .b.ds{opacity:.35}
+  /* previsão de 10 dias: colunas no computador, lista no celular */
+  .p10{margin-top:14px}
+  .p10-cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .p10-cab h2{margin:0;font-size:1.05rem}
+  .p10-grade{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:10px}
+  .p10-dia{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:var(--bg);text-align:center;font-variant-numeric:tabular-nums}
+  .p10-dia.tend{opacity:.62;background:none;border:1.5px dashed var(--line)}
+  .p10-nome{font-size:.8rem;font-weight:700;white-space:nowrap}
+  .p10-ico{width:34px;height:34px;color:var(--ink)}
+  .p10-max{font-weight:700;font-size:1.05rem}
+  .p10-min{color:var(--muted);font-size:.9rem}
+  .p10-chuva{font-size:.78rem;color:var(--azul);font-weight:600;white-space:nowrap}
+  .p10-mm{font-size:.74rem;color:var(--muted);white-space:nowrap}
+  .p10-nota{margin:8px 0 0}
+  .p10-inmet{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .p10-inmet ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px}
+  .p10-inmet li{font-size:.85rem;line-height:1.35}
+  .p10-inmet li b{white-space:nowrap}
+  @media (max-width:700px){
+    .p10-grade{grid-template-columns:minmax(0,1fr);gap:0;margin-top:6px}
+    .p10-dia{display:grid;grid-template-columns:62px 34px minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:8px 2px;border-radius:0;background:none;border-top:1px solid var(--line);text-align:left}
+    .p10-dia .p10-temp{display:flex;gap:8px;justify-content:flex-end;align-items:baseline}
+    .p10-ico{width:30px;height:30px}
+    .p10-dia .p10-ch{display:flex;gap:8px;align-items:baseline;min-width:0}
+    .p10-dia.tend{border:0;border-top:1px solid var(--line)}
+    .p10-dia.primeira-tend{border-top:2px dashed var(--muted)}
+  }
+  @media (min-width:701px){ .p10-dia .p10-temp, .p10-dia .p10-ch{display:flex;flex-direction:column;align-items:center;gap:2px} }
   .avisos{margin-top:14px;font-size:.9rem}
   .av-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .avisos ul{margin:8px 0 0;padding-left:0;list-style:none}
@@ -282,7 +310,17 @@
     </div>
   </section>
 
-  <div class="card avisos" id="avisos" hidden>
+  <section class="card p10" id="p10" aria-labelledby="p10-titulo">
+  <div class="p10-cab">
+    <h2 id="p10-titulo">Próximos 10 dias <span class="muted" id="p10-cidade"></span></h2>
+    <span class="small muted">Dias 6 a 10: tendência, com menos certeza</span>
+  </div>
+  <div class="p10-grade" id="p10-grade"><p class="small muted" style="grid-column:1/-1;margin:6px 0">Carregando a previsão…</p></div>
+  <div class="p10-inmet" id="p10-inmet" hidden></div>
+  <p class="small muted p10-nota">Previsão de modelos combinados (Open-Meteo). Chance de chuva = parte das simulações que preveem chuva no dia. Para temporais, valem o mapa acima e os avisos oficiais.</p>
+</section>
+
+<div class="card avisos" id="avisos" hidden>
     <div class="av-topo"><span id="av-resumo"></span>
       <label class="alterna"><input type="checkbox" id="ver-avisos"> mostrar áreas no mapa</label></div>
     <p class="small muted" id="av-local" style="margin:6px 0 0" hidden></p>
@@ -675,7 +713,7 @@ async function analisarCidade(m){
   CIDADE = {lat: m.lat, lon: m.lon, nome: m.nome, carregando: true, dir: null, pico: null};
   $("cidade-nome").textContent = m.nome;
   $("cidade-det").href = `painel.html#p=${m.lat.toFixed(3)},${m.lon.toFixed(3)}`;
-  textoCidade(); desenharSeta();
+  textoCidade(); desenharSeta(); carregarPrevisao(m);
   try{
     const vars = ["cape", "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m",
       ...[850, 700, 500, 300].flatMap(n => [`wind_speed_${n}hPa`, `wind_direction_${n}hPa`])];
@@ -721,6 +759,77 @@ async function analisarCidade(m){
     CIDADE = {...CIDADE, carregando: false, dir, serie, vento, pico: pk !== null && h.time ? h.time[pk] + ":00Z" : null};
   }catch(e){ if (meu === pedidoCidade) CIDADE = {...CIDADE, carregando: false}; }
   if (meu === pedidoCidade) textoCidade();
+}
+
+/* ---------------- previsão de 10 dias (Open-Meteo no navegador) + previsão oficial do INMET (via /api/inmet) ---------------- */
+let pedidoP10 = 0;
+const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+function iconeTempo(c){
+  const sol = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>';
+  const nuvem = d => `<path d="${d}"/>`;
+  const nv = "M7 18.5h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.8 11 3.8 3.8 0 0 0 7 18.5z";
+  let corpo, rotulo;
+  if (c <= 1){ corpo = sol; rotulo = "céu limpo"; }
+  else if (c === 2){ corpo = '<circle cx="8" cy="8" r="3.2"/><path d="M8 2.2v1.2M2.2 8h1.2M3.9 3.9l.9.9M12.1 3.9l-.9.9"/>' + nuvem("M9 19h9a3.5 3.5 0 0 0 .3-7A4.8 4.8 0 0 0 9 12.6 3.2 3.2 0 0 0 9 19z"); rotulo = "parcialmente nublado"; }
+  else if (c === 3){ corpo = nuvem(nv); rotulo = "nublado"; }
+  else if (c === 45 || c === 48){ corpo = '<path d="M4 9h16M3 13h18M5 17h14"/>'; rotulo = "neblina"; }
+  else if (c >= 95){ corpo = nuvem("M7 15.5h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.8 8 3.8 3.8 0 0 0 7 15.5z") + '<path d="m12.5 15.5-2 3.5h3l-2 3.5"/>'; rotulo = "trovoada"; }
+  else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)){ corpo = nuvem("M7 14.5h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.8 7 3.8 3.8 0 0 0 7 14.5z") + '<path d="M8.5 17.5 7.5 20M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>'; rotulo = "chuva"; }
+  else { corpo = nuvem(nv); rotulo = "nublado"; }
+  return `<svg class="p10-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${rotulo}">${corpo}</svg>`;
+}
+function nomeDia(iso, k){
+  if (k === 0) return "Hoje";
+  if (k === 1) return "Amanhã";
+  const [a, m, d] = iso.split("-").map(Number), dt = new Date(a, m - 1, d);
+  return `${SEMANA[dt.getDay()]} ${d}`;
+}
+const faixaChance = p => p == null ? "–" : p < 30 ? "baixa" : p < 60 ? "média" : "alta";
+const mm = v => v == null ? "" : v < 0.5 ? "sem chuva" : v < 1 ? "<1 mm" : `${Math.round(v)} mm`;
+async function carregarPrevisao(m){
+  const meu = ++pedidoP10, grade = $("p10-grade");
+  $("p10-cidade").textContent = "· " + m.nome;
+  grade.innerHTML = '<p class="small muted" style="grid-column:1/-1;margin:6px 0">Carregando a previsão…</p>';
+  $("p10-inmet").hidden = true;
+  // previsão oficial do INMET (até 5 dias), em paralelo; precisa do código IBGE do município
+  (async () => {
+    try{
+      await municipios();
+      const mun = m.cod ? m : maisPerto(m.lat, m.lon);
+      if (!mun || !mun.cod || (mun.km || 0) > 30) return;
+      const j = await fetch(`/api/inmet?ibge=${mun.cod}`).then(r => r.ok ? r.json() : null);
+      if (meu !== pedidoP10 || !j || !j.dias || !j.dias.length) return;
+      const hoje = new Date().toLocaleDateString("sv-SE");
+      const diasDeHoje = iso => Math.round((Date.parse(iso + "T12:00:00") - Date.parse(hoje + "T12:00:00")) / 864e5);
+      const itens = j.dias.filter(d => d.data >= hoje).slice(0, 5).map(d => {
+        const t = d.min != null && d.max != null ? ` · ${d.min}° a ${d.max}°` : "";
+        return `<li><b>${esc(nomeDia(d.data, diasDeHoje(d.data)))}</b> · ${esc(d.resumo)}${t}</li>`;
+      });
+      if (!itens.length) return;
+      $("p10-inmet").innerHTML = `<b class="small">Previsão oficial do INMET para ${esc(mun.nome)}</b> <a class="small" href="https://portal.inmet.gov.br/" target="_blank" rel="noopener">inmet.gov.br ↗</a><ul>${itens.join("")}</ul>`;
+      $("p10-inmet").hidden = false;
+    }catch(e){}
+  })();
+  try{
+    const q = new URLSearchParams({latitude: m.lat, longitude: m.lon, timezone: "auto", forecast_days: 10,
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max"});
+    const j = await fetch("https://api.open-meteo.com/v1/forecast?" + q).then(r => r.json());
+    if (meu !== pedidoP10) return;
+    const d = j.daily; if (!d || !d.time) throw new Error("sem dados");
+    const r = v => v == null ? "–" : Math.round(v) + "°";
+    grade.innerHTML = d.time.map((t, k) => {
+      const tend = k >= 5, p = d.precipitation_probability_max?.[k];
+      const chance = tend ? `chuva ${faixaChance(p)}` : p == null ? "" : `${Math.round(p)}% chuva`;
+      const quant = tend ? "" : mm(d.precipitation_sum?.[k]);
+      return `<div class="p10-dia${tend ? " tend" : ""}${k === 5 ? " primeira-tend" : ""}">
+        <span class="p10-nome">${nomeDia(t, k)}</span>${iconeTempo(tend && (d.weather_code?.[k] ?? 0) >= 95 ? 61 : (d.weather_code?.[k] ?? 3))}
+        <span class="p10-ch"><span class="p10-chuva">${chance}</span><span class="p10-mm">${quant}</span></span>
+        <span class="p10-temp"><span class="p10-max">${r(d.temperature_2m_max?.[k])}</span><span class="p10-min">${r(d.temperature_2m_min?.[k])}</span></span>
+      </div>`;
+    }).join("");
+  }catch(e){
+    if (meu === pedidoP10) grade.innerHTML = '<p class="small muted" style="grid-column:1/-1;margin:6px 0">Previsão indisponível agora. Tente de novo em alguns minutos.</p>';
+  }
 }
 
 /* ---------------- camada de vento (rajada prevista por quadrado) ---------------- */

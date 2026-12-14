@@ -177,6 +177,9 @@ Antes de divulgar, o portal passou a medir o próprio uso, sem identificar ningu
 - **Visitas e origem geográfica:** Umami (sem cookie), ligado ao preencher o ID nas páginas.
 - **Compartilhamento:** imagem de prévia (`img/capa.png`, gerada por `ferramentas/gerar_imagens.py`), cartão do X, ícones e manifesto para "Adicionar à tela inicial" (o app instalado abre com `?origem=app`, contado como canal "app"), `sitemap.xml` e `robots.txt`. O endereço antigo `alerta-tempo-astorga.netlify.app` redireciona para o domínio novo.
 
+### 5.6 Previsão de 10 dias (desde 14/12/2026)
+Bloco abaixo do mapa, para a cidade em foco: Open-Meteo (modelos combinados, consulta feita pelo navegador de quem visita, sem gastar consultas do motor), com ícone, máxima e mínima, chance de chuva (parte das simulações com chuva no dia) e chuva prevista. **Dias 1 a 5** com números; **dias 6 a 10 como tendência**: esmaecidos, chance em faixas (baixa < 30%, média 30-60%, alta ≥ 60%), sem milímetros, e trovoada mostrada como chuva, porque o acerto cai depois de 5 a 7 dias. Ao lado, a **previsão oficial do INMET** (até 5 dias) por código IBGE do município, via `/api/inmet` (enxuga a resposta do INMET de ~270 kB para data, resumo, máxima e mínima; cache de 1 h por cidade). Se o INMET estiver fora, o bloco oficial some sem erro. No computador, 10 colunas; no celular, lista com um dia por linha.
+
 ## 6. Limites conhecidos
 - Sem observações em tempo real (estações, raios, radar quantitativo) no motor. O radar aparece só no painel.
 - A rede aberta de radares do Simepar não tem API pública. O radar de banda S previsto para Jandaia do Sul (~30 km) muda o jogo se os dados forem abertos.
