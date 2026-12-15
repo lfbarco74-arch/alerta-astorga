@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-15T16:07-03:00",
+ "gerado_em": "2026-12-15T16:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -252,17 +252,20 @@
    ]
   },
   {
-   "nivel": 1,
-   "nome": "Atenção",
+   "nivel": 2,
+   "nome": "Alerta",
    "nivel_modelos": 1,
    "motivos": [
-    "2 de 4 modelos indicam nível 1 ou mais"
+    "2 de 4 modelos indicam nível 1 ou mais",
+    "Aviso oficial do INMET: Perigo (laranja)"
    ],
    "perigos": [
-    "raios"
+    "raios",
+    "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
-    "raios": "provável"
+    "raios": "provável",
+    "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
     "wmaxshear": 648,
@@ -311,8 +314,8 @@
     "p_severo": 0.0
    },
    "inmet": {
-    "severidade": "Moderate",
-    "id": "56716"
+    "severidade": "Severe",
+    "id": "56723"
    },
    "rotulo": "Amanhã (24-48 h)",
    "inicio": "2026-12-16T16:00",
@@ -744,6 +747,16 @@
    "link": "https://avisos.inmet.gov.br/56712"
   },
   {
+   "id": "56723",
+   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
+   "evento": "Tempestade",
+   "severidade": "Severe",
+   "inicio": "2026-12-16T00:00:00-03:00",
+   "fim": "2026-12-16T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 16/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
+   "link": "https://avisos.inmet.gov.br/56723"
+  },
+  {
    "id": "56716",
    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
    "evento": "Tempestade",
@@ -785,6 +798,310 @@
   }
  ],
  "avisos_estado": [
+  {
+   "id": "56723",
+   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
+   "evento": "Tempestade",
+   "severidade": "Severe",
+   "inicio": "2026-12-16T00:00:00-03:00",
+   "fim": "2026-12-16T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 16/12/2026 00:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
+   "link": "https://avisos.inmet.gov.br/56723",
+   "poligonos": [
+    [
+     [
+      -18.49,
+      -51.866
+     ],
+     [
+      -19.0,
+      -51.823
+     ],
+     [
+      -19.207,
+      -51.372
+     ],
+     [
+      -19.394,
+      -51.13
+     ],
+     [
+      -19.58,
+      -51.053
+     ],
+     [
+      -19.891,
+      -50.79
+     ],
+     [
+      -21.984,
+      -51.339
+     ],
+     [
+      -23.024,
+      -51.196
+     ],
+     [
+      -23.211,
+      -51.669
+     ],
+     [
+      -23.282,
+      -52.185
+     ],
+     [
+      -23.373,
+      -54.207
+     ],
+     [
+      -22.948,
+      -55.651
+     ],
+     [
+      -22.802,
+      -55.668
+     ],
+     [
+      -22.688,
+      -55.599
+     ],
+     [
+      -22.53,
+      -55.717
+     ],
+     [
+      -22.304,
+      -55.833
+     ],
+     [
+      -22.264,
+      -56.239
+     ],
+     [
+      -22.075,
+      -56.431
+     ],
+     [
+      -22.233,
+      -56.613
+     ],
+     [
+      -22.269,
+      -56.838
+     ],
+     [
+      -22.228,
+      -57.354
+     ],
+     [
+      -22.111,
+      -57.651
+     ],
+     [
+      -22.126,
+      -57.953
+     ],
+     [
+      -21.535,
+      -57.92
+     ],
+     [
+      -20.941,
+      -57.843
+     ],
+     [
+      -20.159,
+      -58.184
+     ],
+     [
+      -19.953,
+      -57.942
+     ],
+     [
+      -19.746,
+      -58.101
+     ],
+     [
+      -18.963,
+      -57.761
+     ],
+     [
+      -18.597,
+      -57.667
+     ],
+     [
+      -18.235,
+      -57.53
+     ],
+     [
+      -17.89,
+      -57.689
+     ],
+     [
+      -17.466,
+      -57.816
+     ],
+     [
+      -17.482,
+      -58.046
+     ],
+     [
+      -17.261,
+      -58.337
+     ],
+     [
+      -16.931,
+      -58.469
+     ],
+     [
+      -16.605,
+      -58.436
+     ],
+     [
+      -16.31,
+      -58.271
+     ],
+     [
+      -16.531,
+      -56.206
+     ],
+     [
+      -17.204,
+      -54.382
+     ],
+     [
+      -17.979,
+      -52.778
+     ],
+     [
+      -18.49,
+      -51.866
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "56722",
+   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo",
+   "evento": "Tempestade",
+   "severidade": "Severe",
+   "inicio": "2026-12-16T12:00:00-03:00",
+   "fim": "2026-12-16T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 16/12/2026 12:00. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos.",
+   "link": "https://avisos.inmet.gov.br/56722",
+   "poligonos": [
+    [
+     [
+      -20.961,
+      -51.152
+     ],
+     [
+      -22.004,
+      -51.361
+     ],
+     [
+      -23.039,
+      -51.218
+     ],
+     [
+      -24.507,
+      -49.614
+     ],
+     [
+      -25.423,
+      -47.977
+     ],
+     [
+      -24.487,
+      -46.769
+     ],
+     [
+      -24.026,
+      -45.176
+     ],
+     [
+      -23.393,
+      -44.319
+     ],
+     [
+      -23.161,
+      -43.022
+     ],
+     [
+      -23.1,
+      -41.946
+     ],
+     [
+      -22.391,
+      -41.484
+     ],
+     [
+      -22.014,
+      -40.902
+     ],
+     [
+      -21.443,
+      -40.869
+     ],
+     [
+      -21.105,
+      -40.693
+     ],
+     [
+      -20.807,
+      -41.133
+     ],
+     [
+      -20.571,
+      -41.77
+     ],
+     [
+      -20.509,
+      -42.275
+     ],
+     [
+      -20.303,
+      -44.868
+     ],
+     [
+      -19.725,
+      -47.505
+     ],
+     [
+      -18.73,
+      -49.878
+     ],
+     [
+      -18.271,
+      -51.317
+     ],
+     [
+      -18.459,
+      -51.833
+     ],
+     [
+      -18.73,
+      -51.943
+     ],
+     [
+      -19.01,
+      -51.833
+     ],
+     [
+      -19.104,
+      -51.504
+     ],
+     [
+      -19.891,
+      -50.812
+     ],
+     [
+      -20.961,
+      -51.152
+     ]
+    ]
+   ]
+  },
   {
    "id": "56721",
    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
