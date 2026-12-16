@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-16T06:07-03:00",
+ "gerado_em": "2026-12-16T06:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -236,9 +236,9 @@
   {
    "nivel": 1,
    "nome": "Atenção",
-   "nivel_modelos": 1,
+   "nivel_modelos": 0,
    "motivos": [
-    "2 de 4 modelos indicam nível 1 ou mais"
+    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
    ],
    "perigos": [
     "raios"
@@ -248,8 +248,8 @@
    },
    "ingredientes": {
     "wmaxshear": 684,
-    "cape": 1705,
-    "cisalhamento_ms": 10.7,
+    "cape": 1480,
+    "cisalhamento_ms": 10.8,
     "precip_max_mm_h": 1.4,
     "isoterma0_min_m": 4740
    },
@@ -279,11 +279,11 @@
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
-     "nivel": 1,
-     "wmaxshear": 539,
+     "nivel": 0,
+     "wmaxshear": 470,
      "gatilho_local": false,
-     "gatilho_regional": true,
-     "hora_pico": 40,
+     "gatilho_regional": false,
+     "hora_pico": 42,
      "localidade_pico": "tupinamba"
     }
    },
@@ -299,8 +299,8 @@
    "rotulo": "Amanhã (24-48 h)",
    "inicio": "2026-12-17T06:00",
    "fim": "2026-12-18T05:00",
-   "hora_pico_local": "15:00",
-   "hora_pico_iso": "2026-12-17T15:00",
+   "hora_pico_local": "16:00",
+   "hora_pico_iso": "2026-12-17T16:00",
    "direcao_celulas": "oeste",
    "direcao_celulas_graus": 290,
    "direcao_linha_graus": 268,
@@ -573,7 +573,7 @@
   },
   {
    "hora": "2026-12-17T12:00",
-   "wmaxshear": 436,
+   "wmaxshear": 425,
    "gatilho": false
   },
   {
@@ -599,7 +599,7 @@
   {
    "hora": "2026-12-17T17:00",
    "wmaxshear": 626,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-17T18:00",
@@ -628,12 +628,12 @@
   },
   {
    "hora": "2026-12-17T23:00",
-   "wmaxshear": 460,
+   "wmaxshear": 467,
    "gatilho": false
   },
   {
    "hora": "2026-12-18T00:00",
-   "wmaxshear": 446,
+   "wmaxshear": 447,
    "gatilho": false
   },
   {
@@ -648,17 +648,17 @@
   },
   {
    "hora": "2026-12-18T03:00",
-   "wmaxshear": 444,
-   "gatilho": false
-  },
-  {
-   "hora": "2026-12-18T04:00",
    "wmaxshear": 455,
    "gatilho": false
   },
   {
+   "hora": "2026-12-18T04:00",
+   "wmaxshear": 479,
+   "gatilho": false
+  },
+  {
    "hora": "2026-12-18T05:00",
-   "wmaxshear": 484,
+   "wmaxshear": 512,
    "gatilho": false
   }
  ],
