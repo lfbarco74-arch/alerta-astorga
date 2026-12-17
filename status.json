@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-16T22:37-03:00",
+ "gerado_em": "2026-12-16T23:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -66,12 +66,12 @@
     "id": "56724"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-16T22:00",
-   "fim": "2026-12-17T03:00",
+   "inicio": "2026-12-16T23:00",
+   "fim": "2026-12-17T04:00",
    "hora_pico_local": "01:00",
    "hora_pico_iso": "2026-12-17T01:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 313,
+   "direcao_celulas_graus": 317,
    "direcao_linha_graus": 298,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -143,12 +143,12 @@
     "id": "56724"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-16T22:00",
-   "fim": "2026-12-17T03:00",
+   "inicio": "2026-12-16T23:00",
+   "fim": "2026-12-17T04:00",
    "hora_pico_local": "01:00",
    "hora_pico_iso": "2026-12-17T01:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 313,
+   "direcao_celulas_graus": 317,
    "direcao_linha_graus": 298,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -218,12 +218,12 @@
     "id": "56730"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-17T04:00",
-   "fim": "2026-12-17T21:00",
+   "inicio": "2026-12-17T05:00",
+   "fim": "2026-12-17T22:00",
    "hora_pico_local": "16:00",
    "hora_pico_iso": "2026-12-17T16:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 282,
+   "direcao_celulas_graus": 280,
    "direcao_linha_graus": 271,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -289,7 +289,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3137254901960784,
+    "p_alerta": 0.29411764705882354,
     "p_severo": 0.0
    },
    "inmet": {
@@ -297,8 +297,8 @@
     "id": "56730"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-17T22:00",
-   "fim": "2026-12-18T21:00",
+   "inicio": "2026-12-17T23:00",
+   "fim": "2026-12-18T22:00",
    "hora_pico_local": "05:00",
    "hora_pico_iso": "2026-12-18T05:00",
    "direcao_celulas": "noroeste",
@@ -421,11 +421,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-16T22:00",
-   "wmaxshear": 0,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-16T23:00",
    "wmaxshear": 0,
@@ -659,6 +654,11 @@
   {
    "hora": "2026-12-18T21:00",
    "wmaxshear": 340,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-18T22:00",
+   "wmaxshear": 316,
    "gatilho": false
   }
  ],
