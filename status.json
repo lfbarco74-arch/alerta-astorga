@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-16T21:37-03:00",
+ "gerado_em": "2026-12-16T22:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -20,7 +20,7 @@
     "cape": 0,
     "cisalhamento_ms": 0.0,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 4850
+    "isoterma0_min_m": 4830
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -66,16 +66,17 @@
     "id": "56724"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-16T21:00",
-   "fim": "2026-12-17T02:00",
+   "inicio": "2026-12-16T22:00",
+   "fim": "2026-12-17T03:00",
    "hora_pico_local": "00:00",
    "hora_pico_iso": "2026-12-17T00:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 299,
+   "direcao_celulas_graus": 310,
    "direcao_linha_graus": 300,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
+    "anel000",
     "anel270",
     "anel315"
    ]
@@ -96,7 +97,7 @@
     "cape": 0,
     "cisalhamento_ms": 0.0,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 4850
+    "isoterma0_min_m": 4830
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -142,16 +143,17 @@
     "id": "56724"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-16T21:00",
-   "fim": "2026-12-17T02:00",
+   "inicio": "2026-12-16T22:00",
+   "fim": "2026-12-17T03:00",
    "hora_pico_local": "00:00",
    "hora_pico_iso": "2026-12-17T00:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 299,
+   "direcao_celulas_graus": 310,
    "direcao_linha_graus": 300,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
+    "anel000",
     "anel270",
     "anel315"
    ]
@@ -208,7 +210,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3333333333333333,
+    "p_alerta": 0.45098039215686275,
     "p_severo": 0.0
    },
    "inmet": {
@@ -216,16 +218,17 @@
     "id": "56730"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-17T03:00",
-   "fim": "2026-12-17T20:00",
+   "inicio": "2026-12-17T04:00",
+   "fim": "2026-12-17T21:00",
    "hora_pico_local": "16:00",
    "hora_pico_iso": "2026-12-17T16:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 285,
+   "direcao_celulas_graus": 282,
    "direcao_linha_graus": 271,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
+    "anel225",
     "anel270",
     "anel315"
    ]
@@ -244,9 +247,9 @@
     "raios": "provável"
    },
    "ingredientes": {
-    "wmaxshear": 665,
-    "cape": 1625,
-    "cisalhamento_ms": 11.1,
+    "wmaxshear": 658,
+    "cape": 1885,
+    "cisalhamento_ms": 10.8,
     "precip_max_mm_h": 11.4,
     "isoterma0_min_m": 4820
    },
@@ -261,11 +264,11 @@
     },
     "gem_seamless": {
      "nivel": 1,
-     "wmaxshear": 639,
+     "wmaxshear": 625,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 45,
-     "localidade_pico": "sede"
+     "hora_pico": 56,
+     "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
      "nivel": 1,
@@ -286,7 +289,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.2549019607843137,
+    "p_alerta": 0.3137254901960784,
     "p_severo": 0.0
    },
    "inmet": {
@@ -294,13 +297,13 @@
     "id": "56730"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-17T21:00",
-   "fim": "2026-12-18T20:00",
-   "hora_pico_local": "01:00",
-   "hora_pico_iso": "2026-12-18T01:00",
+   "inicio": "2026-12-17T22:00",
+   "fim": "2026-12-18T21:00",
+   "hora_pico_local": "05:00",
+   "hora_pico_iso": "2026-12-18T05:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 289,
-   "direcao_linha_graus": 255,
+   "direcao_celulas_graus": 291,
+   "direcao_linha_graus": 249,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -418,11 +421,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-16T21:00",
-   "wmaxshear": 0,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-16T22:00",
    "wmaxshear": 0,
@@ -657,6 +655,11 @@
    "hora": "2026-12-18T20:00",
    "wmaxshear": 324,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-18T21:00",
+   "wmaxshear": 340,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "noroeste",
