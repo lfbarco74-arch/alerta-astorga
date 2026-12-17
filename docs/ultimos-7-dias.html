@@ -200,8 +200,8 @@ function resumoDia(pts){
   return [...p, ...ef].join(" · ");
 }
 function modelo(){
-  const q = noDe(CIDADE.lat, CIDADE.lon);
-  if (!q) return null;
+  const q = DADOS.centro ? DADOS.centro.quadrado : noDe(CIDADE.lat, CIDADE.lon);
+  if (!q || !DADOS.quadrados[q]) return null;
   const Q = DADOS.quadrados[q], t0 = Date.parse(DADOS.inicio_utc), agora = Date.now(), n = DADOS.dias.length;
   const pts = DADOS.relatos.filter(x => x.q === q);
   const dias = DADOS.dias.map((data, d) => {
@@ -329,6 +329,8 @@ function desenharMapa(m){
   camada.clearLayers();
   const [a, o] = m.q.split(",").map(Number), meio = .25;
   const ret = L.rectangle([[a - meio, o - meio], [a + meio, o + meio]], {color: escuro ? "#f1ede6" : "#1d1b18", weight: 1.5, dashArray: "5 5", fill: false, interactive: false}).addTo(camada);
+  const km = DADOS.centro ? DADOS.centro.km : 5;
+  L.circle([CIDADE.lat, CIDADE.lon], {radius: km * 1000, color: "#2a6fb0", weight: 2, fillColor: "#2a6fb0", fillOpacity: .08, interactive: false}).addTo(camada);
   L.circleMarker([CIDADE.lat, CIDADE.lon], {radius: 6, color: "#fff", weight: 2, fillColor: "#2a6fb0", fillOpacity: 1, interactive: false}).addTo(camada);
   const dia = m.dias[DIA_SEL];
   const hora = iso => new Date(iso).toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
@@ -339,11 +341,11 @@ function desenharMapa(m){
       .bindPopup(`<div class="pop"><b>${esc(hora(x.quando))}</b>${esc(descrever(x))}${nc ? "<br><i>não confirmado por outras pessoas por perto</i>" : ds ? "<br><i>destoou dos vizinhos</i>" : ""}</div>`)
       .addTo(camada);
   }
-  M.fitBounds(ret.getBounds(), {padding: [10, 10]});
+  M.fitBounds(ret.getBounds().extend(L.latLng(CIDADE.lat, CIDADE.lon).toBounds(2 * km * 1000)), {padding: [10, 10]});
   $("det-titulo").textContent = `${dia.rot.nome === "Hoje" || dia.rot.nome === "Ontem" ? dia.rot.nome + ", " : ""}${dia.rot.curto}`;
   $("det-nota").innerHTML = dia.pts.length
-    ? `${dia.pts.length} relato${dia.pts.length > 1 ? "s" : ""} de ${dia.ap} aparelho${dia.ap > 1 ? "s" : ""} no quadrado tracejado (posição arredondada a ~1 km). Toque num ponto para ver o que foi relatado.`
-    : `Ninguém relatou neste dia no quadrado tracejado.`;
+    ? `${dia.pts.length} relato${dia.pts.length > 1 ? "s" : ""} de ${dia.ap} aparelho${dia.ap > 1 ? "s" : ""} no círculo azul, a até ${km} km de ${esc(CIDADE.nome)} (posição arredondada a ~1 km). Toque num ponto para ver o que foi relatado. O quadrado tracejado é a área da previsão.`
+    : `Ninguém relatou neste dia a até ${km} km de ${esc(CIDADE.nome)} (círculo azul). O quadrado tracejado é a área da previsão.`;
 }
 
 function selecionar(d, rolar){
@@ -364,7 +366,7 @@ function desenhar(){
     $("dias").innerHTML = $("grade7").innerHTML = "";
     return;
   }
-  $("sub").textContent = `Região de ${CIDADE.nome} · quadrado de ~55 km · horário de Brasília`;
+  $("sub").textContent = `${CIDADE.nome} · relatos a até ${DADOS.centro ? DADOS.centro.km : 5} km · previsão da região (~55 km) · horário de Brasília`;
   if (DIA_SEL === null){
     // começa no dia mais recente com relato; sem relatos, ontem
     const comRel = m.dias.filter(d => d.pts.length).map(d => d.d);
@@ -375,7 +377,7 @@ function desenhar(){
   desenharMapa(m);
   const p0 = DADOS.primeiro_bloco_com_previsao;
   const desde = p0 === null ? null : new Date(Date.parse(DADOS.inicio_utc) + p0 * 6 * H);
-  $("nota").innerHTML = `Como ler: <b>previsto</b> é o potencial de tempestade que o mapa da página inicial mostrava antes de cada período começar (um modelo, ECMWF); <b>relatado</b> é a maior intensidade relatada por pessoas no quadrado, com o número de aparelhos. ` +
+  $("nota").innerHTML = `Como ler: <b>previsto</b> é o potencial de tempestade que o mapa da página inicial mostrava antes de cada período começar (um modelo, ECMWF); <b>relatado</b> é a maior intensidade relatada por pessoas a até ${DADOS.centro ? DADOS.centro.km : 5} km da cidade, com o número de aparelhos. ` +
     `Granizo, vendaval, galhos caídos, estragos, alagamento e chuva muito forte só aparecem em vermelho quando confirmados por 3 ou mais aparelhos a até 5 km. ` +
     (desde ? `A previsão começou a ser gravada em ${desde.toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit"})}, às ${desde.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})}; antes disso aparece "sem previsão gravada". ` : "") +
     `Alertas oficiais: Defesa Civil e INMET. <a href="sobre.html">Sobre o projeto</a>.`;
@@ -397,19 +399,22 @@ $("busca").addEventListener("change", async e => {
   try{ localStorage.setItem(CHAVE_LOCAL, JSON.stringify(CIDADE)); }catch(e){}
   history.replaceState(null, "", `?lat=${m.lat}&lon=${m.lon}&c=${encodeURIComponent(m.nome)}`);
   DIA_SEL = null; e.target.value = ""; e.target.blur();
-  desenhar();
+  carregar();
 });
 
-(async () => {
+async function carregar(){
+  $("sub").textContent = `${CIDADE.nome} · carregando…`;
   try{
-    const r = await fetch("/api/retrospectiva", {cache: "no-store"});
+    const r = await fetch(`/api/retrospectiva?lat=${CIDADE.lat.toFixed(3)}&lon=${CIDADE.lon.toFixed(3)}`);
+    if (r.status === 400){ $("sub").textContent = `${CIDADE.nome}: fora da área do mapa (PR e MS).`; return; }
     if (!r.ok) throw new Error(r.status);
     DADOS = await r.json();
     desenhar();
   }catch(e){
     $("sub").textContent = "Não foi possível carregar agora. Tente de novo em alguns minutos.";
   }
-})();
+}
+carregar();
 </script>
 </body>
 </html>

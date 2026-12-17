@@ -3,7 +3,9 @@
 //
 // Regras aprovadas em 14/12/2026 (spec-retrospectiva-7-dias-v0.1):
 // - Previsto do bloco = nível do nó na ÚLTIMA rodada gravada ANTES de o bloco começar (nunca recalculado).
-// - Relatado do bloco = maior classe sustentada entre os aparelhos do quadrado (não a mediana: o quadrado tem ~3.000 km²).
+// - Relatado do bloco = maior classe sustentada entre os aparelhos (não a mediana). Com `centro`, conta os relatos a até
+//   `km` da cidade (decisão de 17/12/2026: 5 km, a mesma distância da concordância), e não o quadrado inteiro, porque
+//   a borda entre quadrados passa por dentro de cidades (a sede de Astorga fica em cima da latitude −23,25).
 // - Vermelho só com relato confirmado (3+ aparelhos a até 5 km e ±1 h); severo não confirmado entra como laranja.
 // - Relato que "destoa da região" é contado, mas não define a cor.
 // - INMET só como contexto: severidade do aviso que cobre o centro do quadrado no bloco.
@@ -56,6 +58,12 @@ export function diasAte(agora: number, n = 7): string[] {
 
 export const chaveNo = (lat: number, lon: number) => `${lat.toFixed(1)},${lon.toFixed(1)}`;
 
+export function distKm(a1: number, o1: number, a2: number, o2: number): number {
+  const r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r;
+  const h = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
 function dentro(lat: number, lon: number, pol: number[][]): boolean {
   let ok = false;
   for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) {
@@ -73,7 +81,8 @@ type Rodada = { rodada: string; blocos: string[]; pontos: [number, number, numbe
  * @param relatos  relatos já passados por regras.aplicar() (com `aparelho` ou `ap`, `calc`, `confirmado`, `destoa`)
  * @param avisos   linhas de arquivo/inmet/*.jsonl
  */
-export function montar(rodadas: Rodada[], relatos: any[], avisos: any[], agora: number, nDias = 7) {
+export function montar(rodadas: Rodada[], relatos: any[], avisos: any[], agora: number, nDias = 7,
+                       centro?: { lat: number; lon: number; km: number }) {
   const dias = diasAte(agora, nDias);
   const t0 = inicioDia(dias[0]);
   const nb = nDias * (24 / BLOCO_H);
@@ -112,6 +121,8 @@ export function montar(rodadas: Rodada[], relatos: any[], avisos: any[], agora: 
     return melhor;
   };
 
+  const noCentro = centro ? noMaisPerto(centro.lat, centro.lon) : null;
+
   type Cel = { ap: Map<string, number>; todos: Set<string>; nc: Map<string, number>; conf: boolean };
   const rel = new Map<string, Cel[]>();
   const apDia = new Map<string, Set<string>[]>();
@@ -120,7 +131,11 @@ export function montar(rodadas: Rodada[], relatos: any[], avisos: any[], agora: 
     if (!x.calc) continue;
     const tx = Date.parse(x.quando), b = blocoDe(tx);
     if (b < 0 || b >= nb || tx > agora) continue;
-    const k = noMaisPerto(x.lat, x.lon);
+    let k: string | null;
+    if (centro){
+      if (!noCentro || distKm(centro.lat, centro.lon, x.lat, x.lon) > centro.km) continue;
+      k = noCentro;
+    } else k = noMaisPerto(x.lat, x.lon);
     if (!k) continue;
     if (!rel.has(k)) rel.set(k, Array.from({ length: nb }, () => ({ ap: new Map(), todos: new Set(), nc: new Map(), conf: false })));
     if (!apDia.has(k)) apDia.set(k, Array.from({ length: nDias }, () => new Set()));
@@ -153,6 +168,7 @@ export function montar(rodadas: Rodada[], relatos: any[], avisos: any[], agora: 
 
   const quadrados: Record<string, any> = {};
   for (const [k, [lat, lon]] of nos) {
+    if (centro && k !== noCentro) continue;
     let p = "", i = "";
     const ii: (string | null)[] = [];
     for (let b = 0; b < nb; b++) {
@@ -190,6 +206,7 @@ export function montar(rodadas: Rodada[], relatos: any[], avisos: any[], agora: 
     dias,
     inicio_utc: new Date(t0).toISOString(),
     horas_bloco: BLOCO_H,
+    centro: centro ? { ...centro, quadrado: noCentro } : null,
     primeiro_bloco_com_previsao: comPrev < 0 ? null : comPrev,
     rodadas_usadas: [...new Set(escolha.filter(Boolean).map(e => e!.r.rodada))].length,
     quadrados,

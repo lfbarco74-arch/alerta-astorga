@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { aplicar } from "../netlify/lib/regras.mts";
-import { montar, classeRelato, diasAte } from "../netlify/lib/retro.mts";
+import { montar, classeRelato, diasAte, distKm } from "../netlify/lib/retro.mts";
 
 const AGORA = Date.parse("2026-12-17T12:30:00Z");          // quinta 9h30 em Brasília
 const B = (dia: string, h: number) => `${dia}T${String(h).padStart(2, "0")}:00+00:00`;
@@ -75,4 +75,19 @@ test("INMET: severidade do aviso que cobre o centro do quadrado no bloco", () =>
   assert.equal(q.i[idx(out, "2026-12-16", 0)], "0");
   assert.equal(q.ii[idx(out, "2026-12-15", 2)], "9");
   assert.equal(out.quadrados["-25.5,-49.5"].i[idx(out, "2026-12-15", 2)], "0");
+});
+
+test("com centro: relatos a até 5 km da cidade, mesmo do outro lado da borda do quadrado", () => {
+  const r0 = ROD("2026-12-10T00:00:00+00:00", [], []);
+  const ast = { lat: -23.2325, lon: -51.6656, km: 5 };
+  const perto = rel(0, "a", { chuva: 3 }, -23.27, -51.66);   // ~4 km ao sul: cai no quadrado de baixo
+  const longe = rel(5, "b", { vento: 3 }, -23.18, -51.70);   // ~7 km: fora do raio
+  assert.ok(distKm(ast.lat, ast.lon, perto.lat, perto.lon) < 5 && distKm(ast.lat, ast.lon, longe.lat, longe.lon) > 5);
+  const out = montar([r0], aplicar([perto, longe]), [], AGORA, 7, ast);
+  assert.deepEqual(Object.keys(out.quadrados), ["-23.0,-51.5"]);
+  const c = out.quadrados["-23.0,-51.5"].r[idx(out, "2026-12-15", 3)];
+  assert.equal(c[0], 1);      // só o relato de 4 km (chuva moderada)
+  assert.equal(c[1], 1);
+  assert.equal(out.relatos.length, 1);
+  assert.equal(out.centro.quadrado, "-23.0,-51.5");
 });
