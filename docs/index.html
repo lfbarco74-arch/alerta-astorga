@@ -70,6 +70,7 @@
   .windy{text-decoration:none;white-space:nowrap}
   .cid-vento{margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.88rem;line-height:1.35}
   .cid-vento .muted{font-size:.78rem}
+  .cid-7d{display:inline-block;margin-top:8px;font-weight:600;color:var(--azul);text-decoration:none}
   .seta-vento{pointer-events:none}
   .seta-vento span{position:absolute;left:50%;top:100%;transform:translate(-50%,-2px);font:600 10px/1 system-ui,sans-serif;color:#1d1b18;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
   /* primeira dobra: cidade + gráfico à esquerda, mapa à direita */
@@ -265,6 +266,7 @@
       <a class="alterna windy" id="topo-windy" href="https://www.windy.com/?-23.2,-51.7,7" target="_blank" rel="noopener" title="Abre a mesma região no Windy">Windy ↗</a>
     </div>
     <a class="small det-link sobre-link" href="sobre.html">sobre o projeto</a>
+    <a class="small det-link" href="ultimos-7-dias.html" id="topo-7d" data-umami-event="abrir-7-dias" data-umami-event-local="topo">últimos 7 dias</a>
     <a class="small det-link" href="painel.html">análise detalhada →</a>
   </header>
 
@@ -277,6 +279,7 @@
       <p class="cid-pot" id="cidade-pot"></p>
       <p class="small cid-txt" id="cidade-txt"></p>
       <p class="cid-vento" id="cidade-vento" hidden></p>
+      <a class="small cid-7d" id="cidade-7d" href="ultimos-7-dias.html" data-umami-event="abrir-7-dias" data-umami-event-local="cidade">Como foi nos últimos 7 dias aqui →</a>
       <div class="graf-cab">
         <span class="small muted">Potencial hora a hora</span>
         <div class="seg mini" id="graf-horas" role="group" aria-label="Período do gráfico">
@@ -694,6 +697,8 @@ function textoCidade(){
   const pot = !GRADE ? "Carregando o potencial…" : !g ? "Fora da área do mapa de potencial" :
     n > 0 ? `${NOMES[n]} de tempestade ${quando}` : semDisparo ? `Ambiente favorável, sem disparo previsto ${quando}` : `Potencial baixo ${quando}`;
   $("cidade-pot").innerHTML = `<span class="ponto"></span>${esc(pot)}`;
+  const r7 = `ultimos-7-dias.html?lat=${c.lat}&lon=${c.lon}&c=${encodeURIComponent(c.nome)}`;
+  $("cidade-7d").href = r7; $("topo-7d").href = r7;
   if (c.carregando){ el.innerHTML = "Calculando a direção de chegada…"; grafico(); return; }
   const seta = c.dir != null
     ? `Se houver temporal, a linha tende a chegar pelo <b>${rosa(c.dir)}</b>${c.pico ? `; ambiente mais favorável por volta das ${hhLocal(c.pico)} (${diaLocal(c.pico)})` : ""}.`

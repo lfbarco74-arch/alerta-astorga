@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Últimos 7 dias — Relato do Tempo</title>
+<meta name="description" content="O que estava previsto e o que as pessoas relataram nos últimos 7 dias, por região do Paraná e do Mato Grosso do Sul. Não é alerta oficial.">
+<link rel="canonical" href="https://relatodotempo.com.br/ultimos-7-dias.html">
+<meta property="og:title" content="Últimos 7 dias — Relato do Tempo">
+<meta property="og:description" content="Previsto × relatado na sua região, dia a dia.">
+<meta property="og:image" content="https://relatodotempo.com.br/img/capa.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/icone-180.png">
+<meta name="theme-color" content="#1d1b18">
+<link rel="icon" href="img/quero-quero.svg" type="image/svg+xml">
+<script>(function(id){if(!id)return;var s=document.createElement("script");s.defer=true;s.src="https://cloud.umami.is/script.js";s.setAttribute("data-website-id",id);s.setAttribute("data-domains","relatodotempo.com.br");document.head.appendChild(s);})("764f7b00-7812-4688-9587-e799927dff73");</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root{
+    --bg:#f4f2ee; --card:#fffdf9; --ink:#1d1b18; --muted:#6b665e; --line:#e3ded5;
+    --c0:#2f8f5b; --c1:#d9a400; --c2:#e06a12; --c3:#c62828; --azul:#2a6fb0; --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#141311; --card:#1d1c19; --ink:#f1ede6; --muted:#a39d93; --line:#3a3733; } }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+  .faixa{position:sticky;top:0;z-index:1200;background:var(--ink);color:var(--bg);font-size:.8rem;line-height:1.35;padding:7px 14px;text-align:center}
+  main{max-width:1320px;margin:0 auto;padding:12px 16px 60px}
+  .muted{color:var(--muted)} .small{font-size:.85rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+  .topo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin-bottom:12px}
+  .topo .volta{font-size:.85rem;text-decoration:none;color:var(--muted);display:block;margin-bottom:2px}
+  h1{font-size:1.35rem;margin:0;line-height:1.2}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+  .busca{margin-left:auto;position:relative;min-width:240px}
+  .busca input{width:100%;font:inherit;font-size:.95rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .legenda{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.82rem;margin-bottom:12px}
+  .legenda .lin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .legenda b{font-weight:700;margin-right:2px}
+  .q{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+  .q.vazio{border:1.5px dashed var(--muted);background:none}
+  /* par de cores: previsto | relatado */
+  .par{display:inline-flex;border-radius:9px;overflow:hidden;border:1px solid var(--line);font-size:.8rem;font-weight:600;line-height:1.2;vertical-align:middle}
+  .par span{padding:5px 8px;min-width:88px;text-align:center;color:#fff}
+  .par span.claro{color:#1d1b18}
+  .par .sem{background:transparent;color:var(--muted);font-weight:500;outline:1.5px dashed var(--muted);outline-offset:-4px;border-radius:8px}
+  .par .nada{background:transparent;color:var(--muted);font-weight:500}
+  .par small{display:block;font-size:.66rem;font-weight:500;opacity:.9;text-transform:uppercase;letter-spacing:.03em}
+  /* celular: cartões por dia */
+  .dias{display:flex;flex-direction:column;gap:10px}
+  .dia{padding:0;overflow:hidden}
+  .dia > button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:6px 10px;width:100%;padding:12px;cursor:pointer}
+  .dia > button:focus-visible{outline:2px solid var(--azul);outline-offset:-2px}
+  .dia .nome{font-weight:700}
+  .dia .tag{font-size:.72rem;font-weight:600;background:var(--bg);border-radius:999px;padding:2px 8px;margin-left:6px;color:var(--muted)}
+  .dia .res{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+  .dia .seta{color:var(--muted);transition:transform .2s}
+  .dia.aberto .seta{transform:rotate(180deg)}
+  .blocos{display:none;border-top:1px solid var(--line);padding:6px 12px 12px}
+  .dia.aberto .blocos{display:block}
+  .bl{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .bl:last-of-type{border-bottom:0}
+  .bl .h{font-size:.82rem;font-weight:600}
+  .bl .h span{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+  .bl .info{grid-column:2;font-size:.78rem;color:var(--muted);line-height:1.35}
+  .inmet{display:inline-block;font-size:.74rem;font-weight:600;border-radius:999px;padding:1px 8px;margin-top:3px;text-decoration:none;border:1px solid}
+  .convite{font-size:.82rem;background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  .vermapa{margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+  /* computador: grade 7 × 4 */
+  .grade7{display:none}
+  .layout{display:block}
+  #painel-mapa{margin-top:12px}
+  #mapa{height:340px;border-radius:12px}
+  .det-titulo{margin:0 0 6px;font-size:1rem}
+  .aviso-vazio{font-size:.9rem}
+  @media (min-width: 900px){
+    .dias{display:none}
+    .grade7{display:block}
+    .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:14px;align-items:start}
+    #painel-mapa{margin-top:0;position:sticky;top:44px}
+    #mapa{height:380px}
+    table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+    th{font-size:.8rem;font-weight:600;color:var(--muted);text-align:center;padding:2px}
+    th.lin{text-align:left;width:92px}
+    th.lin span{display:block;font-weight:400;font-size:.72rem}
+    thead th button{all:unset;cursor:pointer;display:block;width:100%;border-radius:8px;padding:4px 0;color:var(--ink)}
+    thead th button span{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+    thead th.sel button{background:var(--ink);color:var(--bg)} thead th.sel button span{color:var(--bg);opacity:.8}
+    td{padding:0;height:62px;border-radius:9px;overflow:hidden;cursor:pointer;position:relative;border:1px solid var(--line)}
+    td.sel{box-shadow:0 0 0 2px var(--ink)}
+    td.fut{cursor:default;opacity:.35;background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px)}
+    td .meia{height:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;color:#fff}
+    td .meia.claro{color:#1d1b18}
+    td .meia.sem{color:var(--muted);font-weight:500;outline:1.5px dashed var(--muted);outline-offset:-4px;border-radius:7px}
+    td .meia.nada{color:var(--muted);font-weight:500;background:var(--bg)}
+    td .av{position:absolute;top:3px;right:4px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px var(--card)}
+    .rot-linhas{font-size:.74rem;color:var(--muted);margin:4px 4px 0}
+  }
+  .nota{margin-top:16px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .pop{font-size:.85rem;line-height:1.35} .pop b{display:block}
+</style>
+</head>
+<body>
+<div class="faixa" role="note"><b>Não é alerta oficial.</b> Alertas da Defesa Civil por SMS: envie seu CEP para <b>40199</b>. Emergência: <b>199</b> · <b>193</b></div>
+<main>
+  <header class="topo">
+    <div>
+      <a class="volta" href="/">← Relato do Tempo</a>
+      <h1>Últimos 7 dias</h1>
+      <p class="sub" id="sub">Carregando…</p>
+    </div>
+    <div class="busca">
+      <input type="search" id="busca" list="lista-cidades" placeholder="Trocar cidade (PR ou MS)…" autocomplete="off" aria-label="Trocar cidade">
+      <datalist id="lista-cidades"></datalist>
+    </div>
+  </header>
+
+  <div class="card legenda" aria-label="Legenda">
+    <div class="lin"><b>Previsto</b><span class="muted">(potencial do ambiente):</span>
+      <span><i class="q" style="background:var(--c0)"></i>baixo</span><span><i class="q" style="background:var(--c1)"></i>moderado</span>
+      <span><i class="q" style="background:var(--c2)"></i>alto</span><span><i class="q" style="background:var(--c3)"></i>muito alto</span></div>
+    <div class="lin"><b>Relatado</b><span class="muted">(pessoas no local):</span>
+      <span><i class="q" style="background:var(--c0)"></i>tranquilo</span><span><i class="q" style="background:var(--c1)"></i>moderado</span>
+      <span><i class="q" style="background:var(--c2)"></i>forte</span><span><i class="q" style="background:var(--c3)"></i>severo, confirmado</span>
+      <span><i class="q vazio"></i>sem relatos</span></div>
+  </div>
+
+  <div class="layout">
+    <section>
+      <div class="dias" id="dias"></div>
+      <div class="card grade7" id="grade7"></div>
+    </section>
+    <section class="card" id="painel-mapa">
+      <h2 class="det-titulo" id="det-titulo">—</h2>
+      <div id="mapa" role="region" aria-label="Mapa dos relatos do dia"></div>
+      <p class="small muted" id="det-nota" style="margin:8px 0 0"></p>
+    </section>
+  </div>
+
+  <p class="nota" id="nota"></p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const CHAVE_LOCAL = "relatodotempo:ultimo-local";
+const COR = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)"], CLARO = [false, true, false, false];
+const COR_HEX = ["#2f8f5b", "#d9a400", "#e06a12", "#c62828"];
+const PREV = ["baixo", "moderado", "alto", "muito alto"];
+const REL = ["tranquilo", "moderado", "forte", "severo"];
+const BLOCOS = [["Madrugada", "0h–6h"], ["Manhã", "6h–12h"], ["Tarde", "12h–18h"], ["Noite", "18h–24h"]];
+const INMET = [null, ["amarelo", "#b38600"], ["laranja", "#c85a0c"], ["vermelho", "#c62828"]];
+const ROT = {
+  vento: ["vento calmo", "vento fraco", "vento moderado", "vento forte", "vendaval"],
+  chuva: ["sem chuva", "garoa", "chuva fraca", "chuva moderada", "chuva forte", "chuva muito forte"],
+  granizo: ["sem granizo", "granizo pequeno", "granizo médio", "granizo grande"],
+  raios: ["sem trovoada", "trovões ao longe", "raios perto"],
+};
+const EFEITO = {esfriou: "esfriou de repente", alagamento: "alagamento", galhos: "galhos/árvores caídos", estragos: "destelhamento/estrago", sem_energia: "falta de energia"};
+const H = 3600e3, escuro = matchMedia("(prefers-color-scheme: dark)").matches;
+
+/* ---------- cidade ---------- */
+function cidadeInicial(){
+  const u = new URLSearchParams(location.search);
+  const lat = Number(u.get("lat")), lon = Number(u.get("lon"));
+  if (Number.isFinite(lat) && Number.isFinite(lon) && u.get("lat") !== null) return {lat, lon, nome: u.get("c") || "o local escolhido"};
+  try{ const c = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null"); if (c && c.nome) return c; }catch(e){}
+  return {lat: -23.2325, lon: -51.6656, nome: "Astorga"};
+}
+let CIDADE = cidadeInicial(), DADOS = null, DIA_SEL = null, MUNS = null;
+function noDe(lat, lon){
+  const k = (a, o) => `${a.toFixed(1)},${o.toFixed(1)}`;
+  const kk = k(Math.round(lat * 2) / 2, Math.round(lon * 2) / 2);
+  if (DADOS.quadrados[kk]) return kk;
+  let melhor = null, dm = .36 ** 2;
+  for (const q of Object.keys(DADOS.quadrados)){
+    const [a, o] = q.split(",").map(Number), d = (a - lat) ** 2 + (o - lon) ** 2;
+    if (d < dm){ dm = d; melhor = q; }
+  }
+  return melhor;
+}
+
+/* ---------- modelo ---------- */
+function rotuloDia(data, k, n){
+  const d = new Date(data + "T12:00:00-03:00");
+  const sem = d.toLocaleDateString("pt-BR", {weekday: "short", timeZone: "America/Sao_Paulo"}).replace(".", "");
+  const dm = d.toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo"});
+  return {nome: k === n - 1 ? "Hoje" : k === n - 2 ? "Ontem" : sem.charAt(0).toUpperCase() + sem.slice(1), data: dm, curto: `${sem} ${dm}`};
+}
+function resumoDia(pts){
+  if (!pts.length) return "";
+  const mx = f => pts.reduce((m, x) => x[f] != null && x[f] > m ? x[f] : m, -1);
+  const p = [], v = mx("vento"), c = mx("chuva"), g = mx("granizo");
+  if (v >= 0) p.push(ROT.vento[v]);
+  if (c >= 0) p.push(ROT.chuva[c]);
+  if (g >= 1) p.push(ROT.granizo[g]); else if (g === 0) p.push("sem granizo");
+  const ef = [...new Set(pts.flatMap(x => x.efeitos || []))].map(e => EFEITO[e]).filter(Boolean);
+  return [...p, ...ef].join(" · ");
+}
+function modelo(){
+  const q = noDe(CIDADE.lat, CIDADE.lon);
+  if (!q) return null;
+  const Q = DADOS.quadrados[q], t0 = Date.parse(DADOS.inicio_utc), agora = Date.now(), n = DADOS.dias.length;
+  const pts = DADOS.relatos.filter(x => x.q === q);
+  const dias = DADOS.dias.map((data, d) => {
+    const blocos = BLOCOS.map((_, k) => {
+      const b = d * 4 + k, ini = t0 + b * 6 * H, fim = ini + 6 * H;
+      const pc = Q.p[b], r = Q.r ? Q.r[b] : null;
+      return {b, k, ini, fim, comecou: ini <= agora, atual: ini <= agora && agora < fim,
+        p: pc === "-" || pc == null ? null : Number(pc), r, i: Number(Q.i[b] || 0), ii: Q.ii ? Q.ii[b] : null};
+    });
+    const ok = blocos.filter(x => x.comecou);
+    const ps = ok.map(x => x.p).filter(x => x !== null), rs = ok.map(x => x.r && x.r[0]).filter(x => x !== null && x !== undefined);
+    const ptsDia = pts.filter(x => Math.floor(x.b / 4) === d);
+    return {d, data, rot: rotuloDia(data, d, n), blocos, pDia: ps.length ? Math.max(...ps) : null,
+      rDia: rs.length ? Math.max(...rs) : null, ap: Q.ad ? Q.ad[d] : 0, pts: ptsDia, resumo: resumoDia(ptsDia),
+      iDia: Math.max(0, ...ok.map(x => x.i))};
+  });
+  return {q, Q, dias};
+}
+
+/* ---------- desenho ---------- */
+function meia(tipo, v, extra){
+  // tipo "p" (previsto) ou "r" (relatado); v = classe ou null
+  if (v === null || v === undefined){
+    return tipo === "p" ? `<span class="nada">sem previsão gravada</span>` : `<span class="sem">sem relatos</span>`;
+  }
+  return `<span class="${CLARO[v] ? "claro" : ""}" style="background:${COR[v]}"><small>${tipo === "p" ? "previsto" : "relatado"}</small>${(tipo === "p" ? PREV : REL)[v]}${extra || ""}</span>`;
+}
+function par(p, r, ap){
+  return `<span class="par">${meia("p", p)}${meia("r", r, ap ? ` · ${ap} ap.` : "")}</span>`;
+}
+function tagInmet(i, id){
+  if (!i) return "";
+  const [nome, cor] = INMET[i];
+  const html = `Aviso INMET ${nome} em vigor`;
+  return id ? `<a class="inmet" style="color:${cor};border-color:${cor}" href="https://avisos.inmet.gov.br/${encodeURIComponent(id)}" target="_blank" rel="noopener">${html} ↗</a>`
+            : `<span class="inmet" style="color:${cor};border-color:${cor}">${html}</span>`;
+}
+function infoBloco(x){
+  const p = [];
+  if (x.r){
+    const [cor, n, , nc] = x.r;
+    p.push(`${n} aparelho${n > 1 ? "s" : ""}`);
+    if (nc && nc.length) p.push(nc.map(s => `${s}, não confirmado`).join("; "));
+    if (cor === null) p.push("relatos destoaram da região");
+  }
+  return p.join(" · ");
+}
+function htmlBlocos(dia){
+  let h = "";
+  for (const x of dia.blocos){
+    if (!x.comecou) continue;
+    // o aviso do dia já aparece no topo do cartão; no período só quando muda (evita repetir a mesma etiqueta 4 vezes)
+    const info = infoBloco(x), tag = x.i && x.i !== dia.iDia ? tagInmet(x.i, x.ii) : "";
+    h += `<div class="bl"><div class="h">${BLOCOS[x.k][0]}<span>${BLOCOS[x.k][1]}</span></div>
+      <div>${par(x.p, x.r ? x.r[0] : null)}</div>
+      ${info || tag ? `<div class="info">${esc(info)}${info && tag ? "<br>" : ""}${tag}</div>` : ""}</div>`;
+    if (x.atual) h += `<p class="convite">Este período está em andamento. Estava tranquilo aí? Isso também conta: <a href="/">relatar agora</a>.</p>`;
+  }
+  return h;
+}
+function desenharCartoes(m){
+  const el = $("dias");
+  const ordem = [...m.dias].reverse();   // hoje, ontem, …
+  el.innerHTML = ordem.map(d => {
+    const andamento = d.d === m.dias.length - 1;
+    return `<article class="card dia${d.d === DIA_SEL ? " aberto" : ""}" data-d="${d.d}">
+      <button type="button" aria-expanded="${d.d === DIA_SEL}">
+        <span><span class="nome">${esc(d.rot.nome)}</span> <span class="muted small">${esc(d.rot.data)}</span>${andamento ? `<span class="tag">em andamento</span>` : ""}</span>
+        <span class="seta" aria-hidden="true">▾</span>
+        <span style="grid-column:1/-1">${par(d.pDia, d.rDia, d.ap)}</span>
+        ${d.resumo ? `<span class="res">${esc(d.resumo)}</span>` : ""}
+        ${d.iDia ? `<span class="res">${tagInmet(d.iDia, (d.blocos.find(x => x.comecou && x.i === d.iDia) || {}).ii)}</span>` : ""}
+      </button>
+      <div class="blocos">${htmlBlocos(d)}<button type="button" class="vermapa" data-mapa="${d.d}">Ver no mapa</button></div>
+    </article>`;
+  }).join("");
+  el.querySelectorAll(".dia > button").forEach(b => b.addEventListener("click", () => {
+    const art = b.parentElement, d = Number(art.dataset.d), abrir = !art.classList.contains("aberto");
+    art.classList.toggle("aberto", abrir); b.setAttribute("aria-expanded", abrir);
+    if (abrir) selecionar(d, false);
+  }));
+  el.querySelectorAll(".vermapa").forEach(b => b.addEventListener("click", () => {
+    selecionar(Number(b.dataset.mapa), false);
+    $("painel-mapa").scrollIntoView({behavior: "smooth", block: "start"});
+  }));
+}
+function desenharGrade(m){
+  const cab = m.dias.map(d => `<th class="${d.d === DIA_SEL ? "sel" : ""}"><button type="button" data-d="${d.d}">${esc(d.rot.nome)}<span>${esc(d.rot.data)}</span></button></th>`).join("");
+  const linhas = BLOCOS.map((bl, k) => `<tr><th class="lin" scope="row">${bl[0]}<span>${bl[1]}</span></th>` + m.dias.map(d => {
+    const x = d.blocos[k];
+    if (!x.comecou) return `<td class="fut" title="Ainda não chegou"></td>`;
+    const p = x.p, r = x.r ? x.r[0] : null, n = x.r ? x.r[1] : 0;
+    const top = p === null ? `<div class="meia nada">—</div>` : `<div class="meia ${CLARO[p] ? "claro" : ""}" style="background:${COR[p]}">${PREV[p]}</div>`;
+    const bot = r === null || r === undefined ? (n ? `<div class="meia nada">${n} ap.</div>` : `<div class="meia sem">sem relatos</div>`)
+      : `<div class="meia ${CLARO[r] ? "claro" : ""}" style="background:${COR[r]}">${REL[r]} · ${n}</div>`;
+    const av = x.i ? `<i class="av" style="background:${INMET[x.i][1]}" title="Aviso INMET ${INMET[x.i][0]}"></i>` : "";
+    const tit = `${d.rot.curto}, ${bl[0].toLowerCase()}: previsto ${p === null ? "sem previsão gravada" : PREV[p]}; relatado ${r === null || r === undefined ? "sem relatos" : REL[r] + ` (${n} aparelho${n > 1 ? "s" : ""})`}${x.i ? `; aviso INMET ${INMET[x.i][0]}` : ""}`;
+    return `<td class="${d.d === DIA_SEL ? "sel" : ""}" data-d="${d.d}" title="${esc(tit)}">${top}${bot}${av}</td>`;
+  }).join("") + `</tr>`).join("");
+  $("grade7").innerHTML = `<table><thead><tr><th class="lin"></th>${cab}</tr></thead><tbody>${linhas}</tbody></table>
+    <p class="rot-linhas">Em cima, o previsto; embaixo, o relatado (com o número de aparelhos). Horário de Brasília. ● aviso do INMET em vigor.</p>`;
+  $("grade7").querySelectorAll("[data-d]").forEach(e => e.addEventListener("click", () => selecionar(Number(e.dataset.d), true)));
+}
+
+/* ---------- mapa ---------- */
+let M = null, camada = null;
+function mapa(){
+  if (M) return;
+  M = L.map("mapa", {scrollWheelZoom: false, tap: true});
+  L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${escuro ? "Dark_Gray_Base" : "Light_Gray_Base"}/MapServer/tile/{z}/{y}/{x}`, {maxZoom: 16, attribution: "Mapa: Esri"}).addTo(M);
+  L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${escuro ? "Dark_Gray_Reference" : "Light_Gray_Reference"}/MapServer/tile/{z}/{y}/{x}`, {maxZoom: 16}).addTo(M);
+  camada = L.layerGroup().addTo(M);
+}
+function descrever(x){
+  const p = [];
+  if (x.vento != null) p.push(ROT.vento[x.vento]);
+  if (x.chuva != null) p.push(ROT.chuva[x.chuva]);
+  if (x.granizo) p.push(ROT.granizo[x.granizo]);
+  if (x.raios) p.push(ROT.raios[x.raios]);
+  for (const e of x.efeitos || []) if (EFEITO[e]) p.push(EFEITO[e]);
+  return p.join(", ") || "sem detalhes";
+}
+function desenharMapa(m){
+  mapa();
+  camada.clearLayers();
+  const [a, o] = m.q.split(",").map(Number), meio = .25;
+  const ret = L.rectangle([[a - meio, o - meio], [a + meio, o + meio]], {color: escuro ? "#f1ede6" : "#1d1b18", weight: 1.5, dashArray: "5 5", fill: false, interactive: false}).addTo(camada);
+  L.circleMarker([CIDADE.lat, CIDADE.lon], {radius: 6, color: "#fff", weight: 2, fillColor: "#2a6fb0", fillOpacity: 1, interactive: false}).addTo(camada);
+  const dia = m.dias[DIA_SEL];
+  const hora = iso => new Date(iso).toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
+  for (const x of [...dia.pts].sort((p, q) => p.classe - q.classe)){
+    const nc = x.status === "nao_confirmado", ds = x.status === "destoa";
+    L.circleMarker([x.lat, x.lon], {radius: x.status === "confirmado" ? 10 : 8, color: escuro ? "#f1ede6" : "#1d1b18",
+      weight: x.status === "confirmado" ? 3 : 1.5, dashArray: nc ? "3 3" : null, fillColor: COR_HEX[x.classe], fillOpacity: ds ? .3 : .85})
+      .bindPopup(`<div class="pop"><b>${esc(hora(x.quando))}</b>${esc(descrever(x))}${nc ? "<br><i>não confirmado por outras pessoas por perto</i>" : ds ? "<br><i>destoou dos vizinhos</i>" : ""}</div>`)
+      .addTo(camada);
+  }
+  M.fitBounds(ret.getBounds(), {padding: [10, 10]});
+  $("det-titulo").textContent = `${dia.rot.nome === "Hoje" || dia.rot.nome === "Ontem" ? dia.rot.nome + ", " : ""}${dia.rot.curto}`;
+  $("det-nota").innerHTML = dia.pts.length
+    ? `${dia.pts.length} relato${dia.pts.length > 1 ? "s" : ""} de ${dia.ap} aparelho${dia.ap > 1 ? "s" : ""} no quadrado tracejado (posição arredondada a ~1 km). Toque num ponto para ver o que foi relatado.`
+    : `Ninguém relatou neste dia no quadrado tracejado.`;
+}
+
+function selecionar(d, rolar){
+  DIA_SEL = d;
+  const m = modelo();
+  desenharGrade(m);
+  document.querySelectorAll(".dia").forEach(a => {
+    const on = Number(a.dataset.d) === d && a.classList.contains("aberto");
+    a.classList.toggle("aberto", on || (Number(a.dataset.d) === d && !rolar));
+  });
+  desenharMapa(m);
+}
+
+function desenhar(){
+  const m = modelo();
+  if (!m){
+    $("sub").textContent = `${CIDADE.nome}: fora da área do mapa (PR e MS).`;
+    $("dias").innerHTML = $("grade7").innerHTML = "";
+    return;
+  }
+  $("sub").textContent = `Região de ${CIDADE.nome} · quadrado de ~55 km · horário de Brasília`;
+  if (DIA_SEL === null){
+    // começa no dia mais recente com relato; sem relatos, ontem
+    const comRel = m.dias.filter(d => d.pts.length).map(d => d.d);
+    DIA_SEL = comRel.length ? comRel[comRel.length - 1] : m.dias.length - 2;
+  }
+  desenharCartoes(m);
+  desenharGrade(m);
+  desenharMapa(m);
+  const p0 = DADOS.primeiro_bloco_com_previsao;
+  const desde = p0 === null ? null : new Date(Date.parse(DADOS.inicio_utc) + p0 * 6 * H);
+  $("nota").innerHTML = `Como ler: <b>previsto</b> é o potencial de tempestade que o mapa da página inicial mostrava antes de cada período começar (um modelo, ECMWF); <b>relatado</b> é a maior intensidade relatada por pessoas no quadrado, com o número de aparelhos. ` +
+    `Granizo, vendaval, galhos caídos, estragos, alagamento e chuva muito forte só aparecem em vermelho quando confirmados por 3 ou mais aparelhos a até 5 km. ` +
+    (desde ? `A previsão começou a ser gravada em ${desde.toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit"})}, às ${desde.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})}; antes disso aparece "sem previsão gravada". ` : "") +
+    `Alertas oficiais: Defesa Civil e INMET. <a href="sobre.html">Sobre o projeto</a>.`;
+}
+
+/* ---------- busca de cidade ---------- */
+async function municipios(){
+  if (MUNS) return MUNS;
+  const r = await fetch("data/municipios.json");
+  MUNS = (await r.json()).municipios.map(m => ({nome: m[1], lat: m[2], lon: m[3], uf: m[4], rot: `${m[1]} (${m[4]})`}));
+  $("lista-cidades").innerHTML = MUNS.map(m => `<option value="${esc(m.rot)}">`).join("");
+  return MUNS;
+}
+$("busca").addEventListener("focus", municipios, {once: true});
+$("busca").addEventListener("change", async e => {
+  const m = (await municipios()).find(x => x.rot === e.target.value || x.nome.toLowerCase() === e.target.value.trim().toLowerCase());
+  if (!m) return;
+  CIDADE = {lat: m.lat, lon: m.lon, nome: m.nome};
+  try{ localStorage.setItem(CHAVE_LOCAL, JSON.stringify(CIDADE)); }catch(e){}
+  history.replaceState(null, "", `?lat=${m.lat}&lon=${m.lon}&c=${encodeURIComponent(m.nome)}`);
+  DIA_SEL = null; e.target.value = ""; e.target.blur();
+  desenhar();
+});
+
+(async () => {
+  try{
+    const r = await fetch("/api/retrospectiva", {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    DADOS = await r.json();
+    desenhar();
+  }catch(e){
+    $("sub").textContent = "Não foi possível carregar agora. Tente de novo em alguns minutos.";
+  }
+})();
+</script>
+</body>
+</html>
