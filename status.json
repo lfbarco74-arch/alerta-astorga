@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-18T12:37-03:00",
+ "gerado_em": "2026-12-18T13:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
   "nome_24h": "Alerta",
-  "wmaxshear_24h": 591,
+  "wmaxshear_24h": 651,
   "janela_pior": {
    "nivel": 2,
    "nome": "Alerta",
@@ -23,9 +23,9 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 591,
-    "cape": 1610,
-    "cisalhamento_ms": 10.0,
+    "wmaxshear": 651,
+    "cape": 1755,
+    "cisalhamento_ms": 10.5,
     "precip_max_mm_h": 6.4,
     "isoterma0_min_m": 4740
    },
@@ -56,16 +56,16 @@
     },
     "icon_seamless": {
      "nivel": 1,
-     "wmaxshear": 510,
+     "wmaxshear": 649,
      "gatilho_local": true,
-     "gatilho_regional": false,
-     "hora_pico": 35,
+     "gatilho_regional": true,
+     "hora_pico": 36,
      "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3333333333333333,
+    "p_alerta": 0.1568627450980392,
     "p_severo": 0.0
    },
    "inmet": {
@@ -73,12 +73,12 @@
     "id": "56764"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-18T18:00",
-   "fim": "2026-12-19T11:00",
+   "inicio": "2026-12-18T19:00",
+   "fim": "2026-12-19T12:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-19T09:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 301,
+   "direcao_celulas_graus": 303,
    "direcao_linha_graus": 264,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -104,43 +104,43 @@
     "raios": "provável"
    },
    "ingredientes": {
-    "wmaxshear": 332,
-    "cape": 1880,
-    "cisalhamento_ms": 5.6,
+    "wmaxshear": 366,
+    "cape": 2650,
+    "cisalhamento_ms": 5.0,
     "precip_max_mm_h": 1.6,
     "isoterma0_min_m": 4840
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 289,
+     "wmaxshear": 371,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 12,
+     "hora_pico": 18,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 611,
+     "wmaxshear": 529,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 12,
-     "localidade_pico": "icara"
+     "hora_pico": 18,
+     "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 374,
+     "wmaxshear": 360,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 12,
+     "hora_pico": 18,
      "localidade_pico": "tupinamba"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 225,
+     "wmaxshear": 169,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 12,
+     "hora_pico": 17,
      "localidade_pico": "tupinamba"
     }
    },
@@ -154,13 +154,13 @@
     "id": "56735"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-18T12:00",
-   "fim": "2026-12-18T17:00",
-   "hora_pico_local": "12:00",
-   "hora_pico_iso": "2026-12-18T12:00",
+   "inicio": "2026-12-18T13:00",
+   "fim": "2026-12-18T18:00",
+   "hora_pico_local": "18:00",
+   "hora_pico_iso": "2026-12-18T18:00",
    "direcao_celulas": "oeste",
    "direcao_celulas_graus": 286,
-   "direcao_linha_graus": 254,
+   "direcao_linha_graus": 265,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -185,9 +185,9 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 591,
-    "cape": 1610,
-    "cisalhamento_ms": 10.0,
+    "wmaxshear": 651,
+    "cape": 1755,
+    "cisalhamento_ms": 10.5,
     "precip_max_mm_h": 6.4,
     "isoterma0_min_m": 4740
    },
@@ -218,16 +218,16 @@
     },
     "icon_seamless": {
      "nivel": 1,
-     "wmaxshear": 510,
+     "wmaxshear": 649,
      "gatilho_local": true,
-     "gatilho_regional": false,
-     "hora_pico": 35,
+     "gatilho_regional": true,
+     "hora_pico": 36,
      "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3333333333333333,
+    "p_alerta": 0.1568627450980392,
     "p_severo": 0.0
    },
    "inmet": {
@@ -235,12 +235,12 @@
     "id": "56764"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-18T18:00",
-   "fim": "2026-12-19T11:00",
+   "inicio": "2026-12-18T19:00",
+   "fim": "2026-12-19T12:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-19T09:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 301,
+   "direcao_celulas_graus": 303,
    "direcao_linha_graus": 264,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -287,10 +287,10 @@
     },
     "gem_seamless": {
      "nivel": 2,
-     "wmaxshear": 1026,
+     "wmaxshear": 1031,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 59,
+     "hora_pico": 60,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -312,16 +312,16 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.6274509803921569,
-    "p_severo": 0.058823529411764705
+    "p_alerta": 0.5882352941176471,
+    "p_severo": 0.11764705882352941
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56764"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-19T12:00",
-   "fim": "2026-12-20T11:00",
+   "inicio": "2026-12-19T13:00",
+   "fim": "2026-12-20T12:00",
    "hora_pico_local": "19:00",
    "hora_pico_iso": "2026-12-19T19:00",
    "direcao_celulas": "noroeste",
@@ -365,7 +365,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 591,
+   "wmaxshear": 651,
    "perigos": [
     "raios"
    ],
@@ -452,11 +452,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-18T12:00",
-   "wmaxshear": 332,
-   "gatilho": true
-  },
   {
    "hora": "2026-12-18T13:00",
    "wmaxshear": 242,
@@ -691,12 +686,17 @@
    "hora": "2026-12-20T11:00",
    "wmaxshear": 535,
    "gatilho": true
+  },
+  {
+   "hora": "2026-12-20T12:00",
+   "wmaxshear": 507,
+   "gatilho": true
   }
  ],
  "direcao_chegada": "oeste",
  "direcao_graus": 264,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 297,
+ "direcao_celulas_graus": 298,
  "avisos_inmet": [
   {
    "id": "56735",
