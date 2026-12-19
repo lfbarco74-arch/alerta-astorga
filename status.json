@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-19T13:37-03:00",
+ "gerado_em": "2026-12-19T14:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -15,30 +15,26 @@
    ],
    "perigos": [
     "raios",
-    "rajadas fortes / vendaval",
-    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
     "raios": "provável",
-    "rajadas fortes / vendaval": "possível",
-    "granizo": "possível",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
     "wmaxshear": 917,
-    "cape": 1750,
-    "cisalhamento_ms": 13.5,
+    "cape": 2030,
+    "cisalhamento_ms": 12.5,
     "precip_max_mm_h": 7.9,
     "isoterma0_min_m": 4640
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 1,
-     "wmaxshear": 706,
+     "wmaxshear": 694,
      "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": 13,
+     "hora_pico": 14,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -68,7 +64,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.45098039215686275,
+    "p_alerta": 0.47058823529411764,
     "p_severo": 0.09803921568627451
    },
    "inmet": {
@@ -76,13 +72,13 @@
     "id": "56767"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-19T13:00",
-   "fim": "2026-12-19T18:00",
+   "inicio": "2026-12-19T14:00",
+   "fim": "2026-12-19T19:00",
    "hora_pico_local": "14:00",
    "hora_pico_iso": "2026-12-19T14:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 282,
-   "direcao_linha_graus": 263,
+   "direcao_celulas_graus": 281,
+   "direcao_linha_graus": 262,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -102,30 +98,26 @@
    ],
    "perigos": [
     "raios",
-    "rajadas fortes / vendaval",
-    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "perigos_nivel": {
     "raios": "provável",
-    "rajadas fortes / vendaval": "possível",
-    "granizo": "possível",
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
     "wmaxshear": 917,
-    "cape": 1750,
-    "cisalhamento_ms": 13.5,
+    "cape": 2030,
+    "cisalhamento_ms": 12.5,
     "precip_max_mm_h": 7.9,
     "isoterma0_min_m": 4640
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 1,
-     "wmaxshear": 706,
+     "wmaxshear": 694,
      "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": 13,
+     "hora_pico": 14,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -155,7 +147,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.45098039215686275,
+    "p_alerta": 0.47058823529411764,
     "p_severo": 0.09803921568627451
    },
    "inmet": {
@@ -163,13 +155,13 @@
     "id": "56767"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-19T13:00",
-   "fim": "2026-12-19T18:00",
+   "inicio": "2026-12-19T14:00",
+   "fim": "2026-12-19T19:00",
    "hora_pico_local": "14:00",
    "hora_pico_iso": "2026-12-19T14:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 282,
-   "direcao_linha_graus": 263,
+   "direcao_celulas_graus": 281,
+   "direcao_linha_graus": 262,
    "direcao_chegada": "oeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -195,10 +187,10 @@
     "chuva intensa em pouco tempo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 781,
-    "cape": 2205,
+    "wmaxshear": 789,
+    "cape": 2360,
     "cisalhamento_ms": 10.5,
-    "precip_max_mm_h": 2.0,
+    "precip_max_mm_h": 2.4,
     "isoterma0_min_m": 4670
    },
    "por_modelo": {
@@ -220,17 +212,17 @@
     },
     "gfs_seamless": {
      "nivel": 1,
-     "wmaxshear": 686,
+     "wmaxshear": 700,
      "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": 36,
+     "hora_pico": 37,
      "localidade_pico": "tupinamba"
     },
     "icon_seamless": {
      "nivel": 2,
      "wmaxshear": 877,
      "gatilho_local": true,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": 20,
      "localidade_pico": "sede"
     }
@@ -238,19 +230,19 @@
    "prob_ensemble": {
     "membros": 51,
     "p_alerta": 0.3137254901960784,
-    "p_severo": 0.0392156862745098
+    "p_severo": 0.0196078431372549
    },
    "inmet": {
     "severidade": "Severe",
     "id": "56767"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-19T19:00",
-   "fim": "2026-12-20T12:00",
+   "inicio": "2026-12-19T20:00",
+   "fim": "2026-12-20T13:00",
    "hora_pico_local": "04:00",
    "hora_pico_iso": "2026-12-20T04:00",
-   "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 292,
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 293,
    "direcao_linha_graus": 255,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -276,7 +268,7 @@
    },
    "ingredientes": {
     "wmaxshear": 891,
-    "cape": 3030,
+    "cape": 2925,
     "cisalhamento_ms": 10.7,
     "precip_max_mm_h": 9.2,
     "isoterma0_min_m": 4730
@@ -300,11 +292,11 @@
     },
     "gfs_seamless": {
      "nivel": 1,
-     "wmaxshear": 700,
+     "wmaxshear": 601,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 37,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 38,
+     "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 2,
@@ -325,12 +317,12 @@
     "id": "56775"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-20T13:00",
-   "fim": "2026-12-21T12:00",
+   "inicio": "2026-12-20T14:00",
+   "fim": "2026-12-21T13:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-20T18:00",
    "direcao_celulas": "oeste",
-   "direcao_celulas_graus": 267,
+   "direcao_celulas_graus": 266,
    "direcao_linha_graus": 254,
    "direcao_chegada": "oeste",
    "ar_frio": null,
@@ -350,8 +342,6 @@
    "wmaxshear": 905,
    "perigos": [
     "raios",
-    "rajadas fortes / vendaval",
-    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "lat": -23.2325,
@@ -365,8 +355,6 @@
    "wmaxshear": 917,
    "perigos": [
     "raios",
-    "rajadas fortes / vendaval",
-    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "lat": -23.1756,
@@ -380,8 +368,6 @@
    "wmaxshear": 908,
    "perigos": [
     "raios",
-    "rajadas fortes / vendaval",
-    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "lat": -23.1711,
@@ -396,6 +382,7 @@
    "perigos": [
     "raios",
     "rajadas fortes / vendaval",
+    "granizo",
     "chuva intensa em pouco tempo"
    ],
    "lat": -23.2839,
@@ -469,11 +456,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-19T13:00",
-   "wmaxshear": 729,
-   "gatilho": true
-  },
   {
    "hora": "2026-12-19T14:00",
    "wmaxshear": 794,
@@ -708,10 +690,15 @@
    "hora": "2026-12-21T12:00",
    "wmaxshear": 203,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-21T13:00",
+   "wmaxshear": 240,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "oeste",
- "direcao_graus": 263,
+ "direcao_graus": 262,
  "direcao_celulas": "oeste",
  "direcao_celulas_graus": 290,
  "avisos_inmet": [
