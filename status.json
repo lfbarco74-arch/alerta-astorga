@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-22T22:37-03:00",
+ "gerado_em": "2026-12-22T23:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
@@ -17,7 +17,7 @@
    "perigos_nivel": {},
    "ingredientes": {
     "wmaxshear": 578,
-    "cape": 1225,
+    "cape": 1190,
     "cisalhamento_ms": 10.9,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 5390
@@ -33,10 +33,10 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 366,
+     "wmaxshear": 273,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 22,
+     "hora_pico": 23,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -58,7 +58,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.39215686274509803,
+    "p_alerta": 0.35294117647058826,
     "p_severo": 0.0
    },
    "inmet": {
@@ -66,13 +66,13 @@
     "id": "56797"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-22T22:00",
-   "fim": "2026-12-23T03:00",
+   "inicio": "2026-12-22T23:00",
+   "fim": "2026-12-23T04:00",
    "hora_pico_local": "00:00",
    "hora_pico_iso": "2026-12-23T00:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 9,
-   "direcao_linha_graus": 206,
+   "direcao_celulas_graus": 7,
+   "direcao_linha_graus": 203,
    "direcao_chegada": "sudoeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -94,7 +94,7 @@
    "perigos_nivel": {},
    "ingredientes": {
     "wmaxshear": 578,
-    "cape": 1225,
+    "cape": 1190,
     "cisalhamento_ms": 10.9,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 5390
@@ -110,10 +110,10 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 366,
+     "wmaxshear": 273,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 22,
+     "hora_pico": 23,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
@@ -135,7 +135,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.39215686274509803,
+    "p_alerta": 0.35294117647058826,
     "p_severo": 0.0
    },
    "inmet": {
@@ -143,13 +143,13 @@
     "id": "56797"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-22T22:00",
-   "fim": "2026-12-23T03:00",
+   "inicio": "2026-12-22T23:00",
+   "fim": "2026-12-23T04:00",
    "hora_pico_local": "00:00",
    "hora_pico_iso": "2026-12-23T00:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 9,
-   "direcao_linha_graus": 206,
+   "direcao_celulas_graus": 7,
+   "direcao_linha_graus": 203,
    "direcao_chegada": "sudoeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -222,8 +222,8 @@
     "id": "56804"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-23T04:00",
-   "fim": "2026-12-23T21:00",
+   "inicio": "2026-12-23T05:00",
+   "fim": "2026-12-23T22:00",
    "hora_pico_local": "12:00",
    "hora_pico_iso": "2026-12-23T12:00",
    "direcao_celulas": "noroeste",
@@ -296,12 +296,12 @@
     "id": "56804"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-23T22:00",
-   "fim": "2026-12-24T21:00",
+   "inicio": "2026-12-23T23:00",
+   "fim": "2026-12-24T22:00",
    "hora_pico_local": "11:00",
    "hora_pico_iso": "2026-12-24T11:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 343,
+   "direcao_celulas_graus": 342,
    "direcao_linha_graus": 138,
    "direcao_chegada": "sudeste",
    "ar_frio": null,
@@ -420,11 +420,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-22T22:00",
-   "wmaxshear": 465,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-22T23:00",
    "wmaxshear": 482,
@@ -659,10 +654,15 @@
    "hora": "2026-12-24T21:00",
    "wmaxshear": 131,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-24T22:00",
+   "wmaxshear": 112,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "sudoeste",
- "direcao_graus": 206,
+ "direcao_graus": 203,
  "direcao_celulas": "norte",
  "direcao_celulas_graus": 342,
  "avisos_inmet": [
