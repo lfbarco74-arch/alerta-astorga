@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-27T05:07-03:00",
+ "gerado_em": "2026-12-27T05:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 301,
+  "wmaxshear_24h": 218,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,16 +16,16 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 301,
-    "cape": 2650,
-    "cisalhamento_ms": 4.9,
-    "precip_max_mm_h": 0.2,
+    "wmaxshear": 218,
+    "cape": 2415,
+    "cisalhamento_ms": 4.1,
+    "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 4780
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 386,
+     "wmaxshear": 219,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 10,
@@ -70,13 +70,14 @@
    "fim": "2026-12-27T10:00",
    "hora_pico_local": "10:00",
    "hora_pico_iso": "2026-12-27T10:00",
-   "direcao_celulas": "norte",
-   "direcao_celulas_graus": 339,
-   "direcao_linha_graus": 145,
-   "direcao_chegada": "sudeste",
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 327,
+   "direcao_linha_graus": 172,
+   "direcao_chegada": "sul",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
+    "anel270",
     "anel315"
    ]
   }
@@ -92,16 +93,16 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 301,
-    "cape": 2650,
-    "cisalhamento_ms": 4.9,
-    "precip_max_mm_h": 0.2,
+    "wmaxshear": 218,
+    "cape": 2415,
+    "cisalhamento_ms": 4.1,
+    "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 4780
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 386,
+     "wmaxshear": 219,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 10,
@@ -146,13 +147,14 @@
    "fim": "2026-12-27T10:00",
    "hora_pico_local": "10:00",
    "hora_pico_iso": "2026-12-27T10:00",
-   "direcao_celulas": "norte",
-   "direcao_celulas_graus": 339,
-   "direcao_linha_graus": 145,
-   "direcao_chegada": "sudeste",
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 327,
+   "direcao_linha_graus": 172,
+   "direcao_chegada": "sul",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
+    "anel270",
     "anel315"
    ]
   },
@@ -170,8 +172,8 @@
     "raios": "provável"
    },
    "ingredientes": {
-    "wmaxshear": 434,
-    "cape": 2805,
+    "wmaxshear": 382,
+    "cape": 1835,
     "cisalhamento_ms": 6.3,
     "precip_max_mm_h": 6.9,
     "isoterma0_min_m": 4690
@@ -179,10 +181,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 476,
-     "gatilho_local": true,
-     "gatilho_regional": true,
-     "hora_pico": 12,
+     "wmaxshear": 274,
+     "gatilho_local": false,
+     "gatilho_regional": false,
+     "hora_pico": 28,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -222,12 +224,12 @@
    "rotulo": "De 6 a 24 horas",
    "inicio": "2026-12-27T11:00",
    "fim": "2026-12-28T04:00",
-   "hora_pico_local": "14:00",
-   "hora_pico_iso": "2026-12-27T14:00",
+   "hora_pico_local": "17:00",
+   "hora_pico_iso": "2026-12-27T17:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 313,
-   "direcao_linha_graus": 113,
-   "direcao_chegada": "sudeste",
+   "direcao_celulas_graus": 311,
+   "direcao_linha_graus": 108,
+   "direcao_chegada": "leste",
    "ar_frio": {
     "hora_iso": "2026-12-27T18:00",
     "hora_local": "18:00",
@@ -249,15 +251,17 @@
    ],
    "perigos": [
     "raios",
+    "rajadas fortes / vendaval",
     "granizo"
    ],
    "perigos_nivel": {
-    "raios": "provável",
+    "raios": "possível",
+    "rajadas fortes / vendaval": "possível",
     "granizo": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 794,
-    "cape": 1880,
+    "wmaxshear": 815,
+    "cape": 2300,
     "cisalhamento_ms": 14.3,
     "precip_max_mm_h": 3.5,
     "isoterma0_min_m": 4510
@@ -265,10 +269,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 1,
-     "wmaxshear": 601,
-     "gatilho_local": true,
+     "wmaxshear": 790,
+     "gatilho_local": false,
      "gatilho_regional": true,
-     "hora_pico": 48,
+     "hora_pico": 45,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -308,18 +312,13 @@
    "rotulo": "Amanhã (24-48 h)",
    "inicio": "2026-12-28T05:00",
    "fim": "2026-12-29T04:00",
-   "hora_pico_local": "00:00",
-   "hora_pico_iso": "2026-12-29T00:00",
+   "hora_pico_local": "23:00",
+   "hora_pico_iso": "2026-12-28T23:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 333,
+   "direcao_celulas_graus": 332,
    "direcao_linha_graus": 339,
    "direcao_chegada": "norte",
-   "ar_frio": {
-    "hora_iso": "2026-12-28T19:00",
-    "hora_local": "19:00",
-    "queda_c": 2.6,
-    "vento_depois": "leste"
-   },
+   "ar_frio": null,
    "pontos_regionais": [
     "anel000",
     "anel315"
@@ -332,7 +331,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 422,
+   "wmaxshear": 360,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -342,7 +341,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 434,
+   "wmaxshear": 372,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -352,7 +351,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 434,
+   "wmaxshear": 382,
    "perigos": [],
    "lat": -23.1711,
    "lon": -51.6311
@@ -362,7 +361,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 430,
+   "wmaxshear": 364,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -437,58 +436,58 @@
  "serie_horaria": [
   {
    "hora": "2026-12-27T05:00",
-   "wmaxshear": 124,
+   "wmaxshear": 100,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T06:00",
-   "wmaxshear": 130,
+   "wmaxshear": 79,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T07:00",
-   "wmaxshear": 155,
+   "wmaxshear": 82,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T08:00",
-   "wmaxshear": 204,
+   "wmaxshear": 132,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T09:00",
-   "wmaxshear": 240,
+   "wmaxshear": 185,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T10:00",
-   "wmaxshear": 301,
+   "wmaxshear": 218,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T11:00",
-   "wmaxshear": 341,
+   "wmaxshear": 230,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T12:00",
-   "wmaxshear": 408,
+   "wmaxshear": 308,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T13:00",
-   "wmaxshear": 394,
-   "gatilho": true
+   "wmaxshear": 358,
+   "gatilho": false
   },
   {
    "hora": "2026-12-27T14:00",
-   "wmaxshear": 325,
-   "gatilho": true
+   "wmaxshear": 304,
+   "gatilho": false
   },
   {
    "hora": "2026-12-27T15:00",
    "wmaxshear": 315,
-   "gatilho": true
+   "gatilho": false
   },
   {
    "hora": "2026-12-27T16:00",
@@ -502,52 +501,52 @@
   },
   {
    "hora": "2026-12-27T18:00",
-   "wmaxshear": 261,
+   "wmaxshear": 254,
    "gatilho": true
   },
   {
    "hora": "2026-12-27T19:00",
-   "wmaxshear": 247,
+   "wmaxshear": 232,
    "gatilho": true
   },
   {
    "hora": "2026-12-27T20:00",
-   "wmaxshear": 212,
-   "gatilho": true
+   "wmaxshear": 207,
+   "gatilho": false
   },
   {
    "hora": "2026-12-27T21:00",
-   "wmaxshear": 228,
+   "wmaxshear": 218,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T22:00",
-   "wmaxshear": 248,
+   "wmaxshear": 227,
    "gatilho": false
   },
   {
    "hora": "2026-12-27T23:00",
-   "wmaxshear": 239,
+   "wmaxshear": 187,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T00:00",
-   "wmaxshear": 237,
+   "wmaxshear": 169,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T01:00",
-   "wmaxshear": 254,
+   "wmaxshear": 190,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T02:00",
-   "wmaxshear": 213,
+   "wmaxshear": 192,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T03:00",
-   "wmaxshear": 253,
+   "wmaxshear": 222,
    "gatilho": false
   },
   {
@@ -582,104 +581,104 @@
   },
   {
    "hora": "2026-12-28T10:00",
-   "wmaxshear": 371,
+   "wmaxshear": 359,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T11:00",
-   "wmaxshear": 379,
+   "wmaxshear": 330,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T12:00",
-   "wmaxshear": 361,
+   "wmaxshear": 319,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T13:00",
-   "wmaxshear": 348,
+   "wmaxshear": 334,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T14:00",
-   "wmaxshear": 364,
+   "wmaxshear": 374,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T15:00",
-   "wmaxshear": 387,
+   "wmaxshear": 411,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T16:00",
-   "wmaxshear": 489,
+   "wmaxshear": 509,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T17:00",
-   "wmaxshear": 523,
-   "gatilho": false
-  },
-  {
-   "hora": "2026-12-28T18:00",
-   "wmaxshear": 597,
-   "gatilho": false
-  },
-  {
-   "hora": "2026-12-28T19:00",
-   "wmaxshear": 649,
-   "gatilho": true
-  },
-  {
-   "hora": "2026-12-28T20:00",
-   "wmaxshear": 649,
-   "gatilho": true
-  },
-  {
-   "hora": "2026-12-28T21:00",
-   "wmaxshear": 670,
-   "gatilho": true
-  },
-  {
-   "hora": "2026-12-28T22:00",
-   "wmaxshear": 627,
-   "gatilho": true
-  },
-  {
-   "hora": "2026-12-28T23:00",
-   "wmaxshear": 649,
-   "gatilho": true
-  },
-  {
-   "hora": "2026-12-29T00:00",
-   "wmaxshear": 681,
-   "gatilho": true
-  },
-  {
-   "hora": "2026-12-29T01:00",
-   "wmaxshear": 668,
-   "gatilho": false
-  },
-  {
-   "hora": "2026-12-29T02:00",
-   "wmaxshear": 550,
-   "gatilho": false
-  },
-  {
-   "hora": "2026-12-29T03:00",
    "wmaxshear": 521,
    "gatilho": false
   },
   {
+   "hora": "2026-12-28T18:00",
+   "wmaxshear": 595,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-28T19:00",
+   "wmaxshear": 677,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-28T20:00",
+   "wmaxshear": 706,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-28T21:00",
+   "wmaxshear": 732,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-28T22:00",
+   "wmaxshear": 713,
+   "gatilho": true
+  },
+  {
+   "hora": "2026-12-28T23:00",
+   "wmaxshear": 701,
+   "gatilho": true
+  },
+  {
+   "hora": "2026-12-29T00:00",
+   "wmaxshear": 720,
+   "gatilho": true
+  },
+  {
+   "hora": "2026-12-29T01:00",
+   "wmaxshear": 674,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-29T02:00",
+   "wmaxshear": 618,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-29T03:00",
+   "wmaxshear": 580,
+   "gatilho": false
+  },
+  {
    "hora": "2026-12-29T04:00",
-   "wmaxshear": 497,
+   "wmaxshear": 514,
    "gatilho": false
   }
  ],
- "direcao_chegada": "sudeste",
- "direcao_graus": 145,
+ "direcao_chegada": "sul",
+ "direcao_graus": 172,
  "direcao_celulas": "noroeste",
- "direcao_celulas_graus": 321,
+ "direcao_celulas_graus": 316,
  "avisos_inmet": [
   {
    "id": "56864",
