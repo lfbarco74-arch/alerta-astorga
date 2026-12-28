@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-28T09:37-03:00",
+ "gerado_em": "2026-12-28T10:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 221,
+  "wmaxshear_24h": 256,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,19 +16,19 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 221,
-    "cape": 1525,
-    "cisalhamento_ms": 4.6,
+    "wmaxshear": 256,
+    "cape": 1675,
+    "cisalhamento_ms": 4.8,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 4650
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 191,
+     "wmaxshear": 234,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 14,
+     "hora_pico": 15,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -41,19 +41,19 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 251,
+     "wmaxshear": 279,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 14,
+     "hora_pico": 15,
      "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 163,
+     "wmaxshear": 185,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 10,
-     "localidade_pico": "sede"
+     "hora_pico": 15,
+     "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
@@ -66,13 +66,13 @@
     "id": "56897"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-28T09:00",
-   "fim": "2026-12-28T14:00",
-   "hora_pico_local": "13:00",
-   "hora_pico_iso": "2026-12-28T13:00",
+   "inicio": "2026-12-28T10:00",
+   "fim": "2026-12-28T15:00",
+   "hora_pico_local": "15:00",
+   "hora_pico_iso": "2026-12-28T15:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 332,
-   "direcao_linha_graus": 312,
+   "direcao_celulas_graus": 330,
+   "direcao_linha_graus": 317,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -92,19 +92,19 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 221,
-    "cape": 1525,
-    "cisalhamento_ms": 4.6,
+    "wmaxshear": 256,
+    "cape": 1675,
+    "cisalhamento_ms": 4.8,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 4650
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 191,
+     "wmaxshear": 234,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 14,
+     "hora_pico": 15,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -117,19 +117,19 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 251,
+     "wmaxshear": 279,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 14,
+     "hora_pico": 15,
      "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 163,
+     "wmaxshear": 185,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 10,
-     "localidade_pico": "sede"
+     "hora_pico": 15,
+     "localidade_pico": "tupinamba"
     }
    },
    "prob_ensemble": {
@@ -142,13 +142,13 @@
     "id": "56897"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-28T09:00",
-   "fim": "2026-12-28T14:00",
-   "hora_pico_local": "13:00",
-   "hora_pico_iso": "2026-12-28T13:00",
+   "inicio": "2026-12-28T10:00",
+   "fim": "2026-12-28T15:00",
+   "hora_pico_local": "15:00",
+   "hora_pico_iso": "2026-12-28T15:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 332,
-   "direcao_linha_graus": 312,
+   "direcao_celulas_graus": 330,
+   "direcao_linha_graus": 317,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -166,9 +166,9 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 723,
+    "wmaxshear": 631,
     "cape": 1970,
-    "cisalhamento_ms": 11.7,
+    "cisalhamento_ms": 10.0,
     "precip_max_mm_h": 0.1,
     "isoterma0_min_m": 4440
    },
@@ -182,12 +182,12 @@
      "localidade_pico": "sede"
     },
     "gem_seamless": {
-     "nivel": 0,
-     "wmaxshear": 947,
+     "nivel": 1,
+     "wmaxshear": 1036,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 32,
-     "localidade_pico": "santazelia"
+     "hora_pico": 33,
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
@@ -199,10 +199,10 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 748,
+     "wmaxshear": 364,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 26,
+     "hora_pico": 33,
      "localidade_pico": "icara"
     }
    },
@@ -216,13 +216,13 @@
     "id": "56897"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-28T15:00",
-   "fim": "2026-12-29T08:00",
-   "hora_pico_local": "01:00",
-   "hora_pico_iso": "2026-12-29T01:00",
+   "inicio": "2026-12-28T16:00",
+   "fim": "2026-12-29T09:00",
+   "hora_pico_local": "04:00",
+   "hora_pico_iso": "2026-12-29T04:00",
    "direcao_celulas": "noroeste",
    "direcao_celulas_graus": 328,
-   "direcao_linha_graus": 315,
+   "direcao_linha_graus": 303,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -244,9 +244,9 @@
    "ingredientes": {
     "wmaxshear": 1063,
     "cape": 3230,
-    "cisalhamento_ms": 13.5,
+    "cisalhamento_ms": 13.3,
     "precip_max_mm_h": 0.5,
-    "isoterma0_min_m": 4470
+    "isoterma0_min_m": 4600
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -275,27 +275,27 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 800,
+     "wmaxshear": 792,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 45,
-     "localidade_pico": "sede"
+     "hora_pico": 44,
+     "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
     "p_alerta": 0.9215686274509803,
-    "p_severo": 0.1568627450980392
+    "p_severo": 0.09803921568627451
    },
    "inmet": null,
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-29T09:00",
-   "fim": "2026-12-30T08:00",
+   "inicio": "2026-12-29T10:00",
+   "fim": "2026-12-30T09:00",
    "hora_pico_local": "18:00",
    "hora_pico_iso": "2026-12-29T18:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 341,
-   "direcao_linha_graus": 348,
+   "direcao_celulas_graus": 344,
+   "direcao_linha_graus": 347,
    "direcao_chegada": "norte",
    "ar_frio": null,
    "pontos_regionais": [
@@ -310,7 +310,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 709,
+   "wmaxshear": 613,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -320,7 +320,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 709,
+   "wmaxshear": 631,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -330,7 +330,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 723,
+   "wmaxshear": 631,
    "perigos": [],
    "lat": -23.1711,
    "lon": -51.6311
@@ -340,7 +340,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 693,
+   "wmaxshear": 588,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -414,13 +414,8 @@
  ],
  "serie_horaria": [
   {
-   "hora": "2026-12-28T09:00",
-   "wmaxshear": 201,
-   "gatilho": false
-  },
-  {
    "hora": "2026-12-28T10:00",
-   "wmaxshear": 193,
+   "wmaxshear": 188,
    "gatilho": false
   },
   {
@@ -450,12 +445,12 @@
   },
   {
    "hora": "2026-12-28T16:00",
-   "wmaxshear": 294,
+   "wmaxshear": 279,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T17:00",
-   "wmaxshear": 386,
+   "wmaxshear": 343,
    "gatilho": false
   },
   {
@@ -465,67 +460,67 @@
   },
   {
    "hora": "2026-12-28T19:00",
-   "wmaxshear": 543,
+   "wmaxshear": 514,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T20:00",
-   "wmaxshear": 527,
+   "wmaxshear": 485,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T21:00",
-   "wmaxshear": 553,
+   "wmaxshear": 436,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T22:00",
-   "wmaxshear": 559,
+   "wmaxshear": 457,
    "gatilho": false
   },
   {
    "hora": "2026-12-28T23:00",
-   "wmaxshear": 589,
+   "wmaxshear": 441,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T00:00",
-   "wmaxshear": 625,
+   "wmaxshear": 437,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T01:00",
-   "wmaxshear": 643,
+   "wmaxshear": 458,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T02:00",
-   "wmaxshear": 660,
+   "wmaxshear": 479,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T03:00",
-   "wmaxshear": 630,
+   "wmaxshear": 473,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T04:00",
-   "wmaxshear": 528,
+   "wmaxshear": 401,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T05:00",
-   "wmaxshear": 447,
+   "wmaxshear": 366,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T06:00",
-   "wmaxshear": 386,
+   "wmaxshear": 332,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T07:00",
-   "wmaxshear": 369,
+   "wmaxshear": 349,
    "gatilho": false
   },
   {
@@ -560,17 +555,17 @@
   },
   {
    "hora": "2026-12-29T14:00",
-   "wmaxshear": 592,
+   "wmaxshear": 569,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T15:00",
-   "wmaxshear": 597,
+   "wmaxshear": 541,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T16:00",
-   "wmaxshear": 686,
+   "wmaxshear": 674,
    "gatilho": false
   },
   {
@@ -595,12 +590,12 @@
   },
   {
    "hora": "2026-12-29T21:00",
-   "wmaxshear": 803,
+   "wmaxshear": 799,
    "gatilho": false
   },
   {
    "hora": "2026-12-29T22:00",
-   "wmaxshear": 752,
+   "wmaxshear": 712,
    "gatilho": false
   },
   {
@@ -625,37 +620,42 @@
   },
   {
    "hora": "2026-12-30T03:00",
-   "wmaxshear": 582,
+   "wmaxshear": 598,
    "gatilho": false
   },
   {
    "hora": "2026-12-30T04:00",
-   "wmaxshear": 566,
+   "wmaxshear": 545,
    "gatilho": false
   },
   {
    "hora": "2026-12-30T05:00",
-   "wmaxshear": 474,
+   "wmaxshear": 458,
    "gatilho": false
   },
   {
    "hora": "2026-12-30T06:00",
-   "wmaxshear": 450,
+   "wmaxshear": 437,
    "gatilho": false
   },
   {
    "hora": "2026-12-30T07:00",
-   "wmaxshear": 540,
+   "wmaxshear": 510,
    "gatilho": false
   },
   {
    "hora": "2026-12-30T08:00",
-   "wmaxshear": 644,
+   "wmaxshear": 636,
+   "gatilho": false
+  },
+  {
+   "hora": "2026-12-30T09:00",
+   "wmaxshear": 734,
    "gatilho": false
   }
  ],
  "direcao_chegada": "noroeste",
- "direcao_graus": 312,
+ "direcao_graus": 317,
  "direcao_celulas": "noroeste",
  "direcao_celulas_graus": 329,
  "avisos_inmet": [
@@ -681,6 +681,478 @@
   }
  ],
  "avisos_estado": [
+  {
+   "id": "56905",
+   "titulo": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial",
+   "evento": "Baixa Umidade",
+   "severidade": "Moderate",
+   "inicio": "2026-12-27T09:05:00-03:00",
+   "fim": "2026-12-29T18:00:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 27/12/2026 09:05. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.",
+   "link": "https://avisos.inmet.gov.br/56905",
+   "poligonos": [
+    [
+     [
+      -17.916,
+      -51.899
+     ],
+     [
+      -18.459,
+      -51.965
+     ],
+     [
+      -19.746,
+      -51.768
+     ],
+     [
+      -20.159,
+      -51.13
+     ],
+     [
+      -20.509,
+      -50.229
+     ],
+     [
+      -20.736,
+      -50.01
+     ],
+     [
+      -21.064,
+      -49.351
+     ],
+     [
+      -21.31,
+      -48.56
+     ],
+     [
+      -21.678,
+      -48.34
+     ],
+     [
+      -21.943,
+      -47.922
+     ],
+     [
+      -22.33,
+      -47.373
+     ],
+     [
+      -22.35,
+      -46.428
+     ],
+     [
+      -22.065,
+      -45.549
+     ],
+     [
+      -21.555,
+      -43.857
+     ],
+     [
+      -21.105,
+      -42.957
+     ],
+     [
+      -20.509,
+      -42.231
+     ],
+     [
+      -19.622,
+      -41.792
+     ],
+     [
+      -18.917,
+      -41.726
+     ],
+     [
+      -17.937,
+      -41.44
+     ],
+     [
+      -16.931,
+      -40.957
+     ],
+     [
+      -16.194,
+      -40.715
+     ],
+     [
+      -15.581,
+      -40.605
+     ],
+     [
+      -13.795,
+      -40.012
+     ],
+     [
+      -12.404,
+      -39.287
+     ],
+     [
+      -11.803,
+      -38.496
+     ],
+     [
+      -10.531,
+      -37.222
+     ],
+     [
+      -9.189,
+      -36.321
+     ],
+     [
+      -8.146,
+      -35.793
+     ],
+     [
+      -6.665,
+      -35.706
+     ],
+     [
+      -5.835,
+      -36.277
+     ],
+     [
+      -5.244,
+      -37.507
+     ],
+     [
+      -4.938,
+      -38.518
+     ],
+     [
+      -4.587,
+      -39.836
+     ],
+     [
+      -4.5,
+      -40.166
+     ],
+     [
+      -4.368,
+      -41.111
+     ],
+     [
+      -4.522,
+      -42.1
+     ],
+     [
+      -4.653,
+      -42.759
+     ],
+     [
+      -5.025,
+      -42.825
+     ],
+     [
+      -5.572,
+      -42.913
+     ],
+     [
+      -6.359,
+      -43.198
+     ],
+     [
+      -6.926,
+      -43.528
+     ],
+     [
+      -7.362,
+      -44.692
+     ],
+     [
+      -7.798,
+      -45.308
+     ],
+     [
+      -9.145,
+      -45.725
+     ],
+     [
+      -9.666,
+      -45.857
+     ],
+     [
+      -10.574,
+      -45.813
+     ],
+     [
+      -10.984,
+      -46.099
+     ],
+     [
+      -11.652,
+      -46.187
+     ],
+     [
+      -12.404,
+      -46.252
+     ],
+     [
+      -12.962,
+      -46.23
+     ],
+     [
+      -13.219,
+      -46.318
+     ],
+     [
+      -13.496,
+      -47.615
+     ],
+     [
+      -13.475,
+      -48.494
+     ],
+     [
+      -14.669,
+      -48.889
+     ],
+     [
+      -16.004,
+      -49.219
+     ],
+     [
+      -16.72,
+      -50.955
+     ],
+     [
+      -17.246,
+      -51.57
+     ],
+     [
+      -17.916,
+      -51.899
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "56904",
+   "titulo": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
+   "evento": "Onda de Calor",
+   "severidade": "Extreme",
+   "inicio": "2026-12-30T00:00:00-03:00",
+   "fim": "2026-12-30T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 30/12/2026 00:00. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
+   "link": "https://avisos.inmet.gov.br/56904",
+   "poligonos": [
+    [
+     [
+      -8.798,
+      -38.848
+     ],
+     [
+      -7.929,
+      -38.276
+     ],
+     [
+      -7.188,
+      -38.232
+     ],
+     [
+      -7.101,
+      -38.848
+     ],
+     [
+      -7.144,
+      -40.122
+     ],
+     [
+      -7.667,
+      -42.407
+     ],
+     [
+      -7.842,
+      -43.418
+     ],
+     [
+      -8.407,
+      -44.385
+     ],
+     [
+      -9.492,
+      -46.23
+     ],
+     [
+      -9.492,
+      -46.23
+     ],
+     [
+      -10.617,
+      -46.23
+     ],
+     [
+      -11.308,
+      -46.406
+     ],
+     [
+      -11.652,
+      -47.373
+     ],
+     [
+      -11.652,
+      -51.504
+     ],
+     [
+      -11.695,
+      -54.58
+     ],
+     [
+      -11.996,
+      -56.733
+     ],
+     [
+      -12.683,
+      -57.788
+     ],
+     [
+      -13.496,
+      -58.667
+     ],
+     [
+      -16.973,
+      -58.228
+     ],
+     [
+      -17.728,
+      -57.48
+     ],
+     [
+      -18.563,
+      -57.656
+     ],
+     [
+      -19.601,
+      -57.964
+     ],
+     [
+      -20.015,
+      -57.964
+     ],
+     [
+      -20.345,
+      -57.568
+     ],
+     [
+      -21.535,
+      -55.723
+     ],
+     [
+      -22.35,
+      -52.866
+     ],
+     [
+      -23.039,
+      -51.724
+     ],
+     [
+      -23.524,
+      -50.669
+     ],
+     [
+      -23.725,
+      -49.834
+     ],
+     [
+      -23.886,
+      -48.56
+     ],
+     [
+      -23.966,
+      -45.967
+     ],
+     [
+      -23.241,
+      -43.638
+     ],
+     [
+      -23.241,
+      -42.759
+     ],
+     [
+      -23.241,
+      -42.144
+     ],
+     [
+      -22.594,
+      -41.704
+     ],
+     [
+      -22.269,
+      -41.309
+     ],
+     [
+      -22.106,
+      -40.913
+     ],
+     [
+      -21.166,
+      -40.737
+     ],
+     [
+      -20.303,
+      -40.122
+     ],
+     [
+      -19.062,
+      -39.551
+     ],
+     [
+      -18.563,
+      -39.551
+     ],
+     [
+      -17.937,
+      -39.727
+     ],
+     [
+      -15.919,
+      -39.99
+     ],
+     [
+      -15.284,
+      -40.518
+     ],
+     [
+      -14.732,
+      -41.396
+     ],
+     [
+      -14.264,
+      -42.144
+     ],
+     [
+      -13.881,
+      -42.583
+     ],
+     [
+      -12.983,
+      -43.462
+     ],
+     [
+      -11.91,
+      -43.198
+     ],
+     [
+      -10.833,
+      -42.012
+     ],
+     [
+      -10.401,
+      -40.957
+     ],
+     [
+      -9.796,
+      -39.199
+     ],
+     [
+      -8.798,
+      -38.848
+     ]
+    ]
+   ]
+  },
   {
    "id": "56899",
    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -3069,252 +3541,6 @@
      [
       -19.87,
       -57.81
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56881",
-   "titulo": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial",
-   "evento": "Baixa Umidade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-27T09:05:00-03:00",
-   "fim": "2026-12-29T18:00:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 27/12/2026 09:05. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.",
-   "link": "https://avisos.inmet.gov.br/56881",
-   "poligonos": [
-    [
-     [
-      -17.916,
-      -51.899
-     ],
-     [
-      -18.459,
-      -51.965
-     ],
-     [
-      -19.746,
-      -51.768
-     ],
-     [
-      -20.159,
-      -51.13
-     ],
-     [
-      -20.509,
-      -50.229
-     ],
-     [
-      -20.736,
-      -50.01
-     ],
-     [
-      -21.064,
-      -49.351
-     ],
-     [
-      -21.31,
-      -48.56
-     ],
-     [
-      -21.678,
-      -48.34
-     ],
-     [
-      -21.943,
-      -47.922
-     ],
-     [
-      -22.33,
-      -47.373
-     ],
-     [
-      -22.35,
-      -46.428
-     ],
-     [
-      -22.065,
-      -45.549
-     ],
-     [
-      -21.555,
-      -43.857
-     ],
-     [
-      -21.105,
-      -42.957
-     ],
-     [
-      -20.509,
-      -42.231
-     ],
-     [
-      -19.622,
-      -41.792
-     ],
-     [
-      -18.917,
-      -41.726
-     ],
-     [
-      -17.937,
-      -41.44
-     ],
-     [
-      -16.931,
-      -40.957
-     ],
-     [
-      -16.194,
-      -40.715
-     ],
-     [
-      -15.581,
-      -40.605
-     ],
-     [
-      -13.795,
-      -40.012
-     ],
-     [
-      -12.404,
-      -39.287
-     ],
-     [
-      -11.803,
-      -38.496
-     ],
-     [
-      -10.531,
-      -37.222
-     ],
-     [
-      -9.189,
-      -36.321
-     ],
-     [
-      -8.146,
-      -35.793
-     ],
-     [
-      -6.665,
-      -35.706
-     ],
-     [
-      -5.835,
-      -36.277
-     ],
-     [
-      -5.244,
-      -37.507
-     ],
-     [
-      -4.938,
-      -38.518
-     ],
-     [
-      -4.587,
-      -39.836
-     ],
-     [
-      -4.5,
-      -40.166
-     ],
-     [
-      -4.368,
-      -41.111
-     ],
-     [
-      -4.522,
-      -42.1
-     ],
-     [
-      -4.653,
-      -42.759
-     ],
-     [
-      -5.025,
-      -42.825
-     ],
-     [
-      -5.572,
-      -42.913
-     ],
-     [
-      -6.359,
-      -43.198
-     ],
-     [
-      -6.926,
-      -43.528
-     ],
-     [
-      -7.362,
-      -44.692
-     ],
-     [
-      -7.798,
-      -45.308
-     ],
-     [
-      -9.145,
-      -45.725
-     ],
-     [
-      -9.666,
-      -45.857
-     ],
-     [
-      -10.574,
-      -45.813
-     ],
-     [
-      -10.984,
-      -46.099
-     ],
-     [
-      -11.652,
-      -46.187
-     ],
-     [
-      -12.404,
-      -46.252
-     ],
-     [
-      -12.962,
-      -46.23
-     ],
-     [
-      -13.219,
-      -46.318
-     ],
-     [
-      -13.496,
-      -47.615
-     ],
-     [
-      -13.475,
-      -48.494
-     ],
-     [
-      -14.669,
-      -48.889
-     ],
-     [
-      -16.004,
-      -49.219
-     ],
-     [
-      -16.72,
-      -50.955
-     ],
-     [
-      -17.246,
-      -51.57
-     ],
-     [
-      -17.916,
-      -51.899
      ]
     ]
    ]
