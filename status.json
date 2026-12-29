@@ -1,6 +1,6 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-29T17:37-03:00",
+ "gerado_em": "2026-12-29T18:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 2,
@@ -12,22 +12,16 @@
    "nivel_modelos": 1,
    "motivos": [
     "2 de 4 modelos indicam nível 1 ou mais",
-    "94% dos 51 cenários do ECMWF com ambiente de alerta"
+    "96% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
-   "perigos": [
-    "raios",
-    "chuva intensa em pouco tempo"
-   ],
-   "perigos_nivel": {
-    "raios": "possível",
-    "chuva intensa em pouco tempo": "possível"
-   },
+   "perigos": [],
+   "perigos_nivel": {},
    "ingredientes": {
     "wmaxshear": 1035,
     "cape": 3140,
     "cisalhamento_ms": 12.5,
     "precip_max_mm_h": 1.8,
-    "isoterma0_min_m": 4890
+    "isoterma0_min_m": 4880
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -39,10 +33,10 @@
      "localidade_pico": "sede"
     },
     "gem_seamless": {
-     "nivel": 2,
+     "nivel": 1,
      "wmaxshear": 1128,
      "gatilho_local": false,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": 18,
      "localidade_pico": "santazelia"
     },
@@ -65,18 +59,18 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.9411764705882353,
+    "p_alerta": 0.9607843137254902,
     "p_severo": 0.43137254901960786
    },
    "inmet": null,
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-29T17:00",
-   "fim": "2026-12-29T22:00",
+   "inicio": "2026-12-29T18:00",
+   "fim": "2026-12-29T23:00",
    "hora_pico_local": "19:00",
    "hora_pico_iso": "2026-12-29T19:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 351,
-   "direcao_linha_graus": 348,
+   "direcao_celulas_graus": 352,
+   "direcao_linha_graus": 347,
    "direcao_chegada": "norte",
    "ar_frio": {
     "hora_iso": "2026-12-29T19:00",
@@ -98,22 +92,16 @@
    "nivel_modelos": 1,
    "motivos": [
     "2 de 4 modelos indicam nível 1 ou mais",
-    "94% dos 51 cenários do ECMWF com ambiente de alerta"
+    "96% dos 51 cenários do ECMWF com ambiente de alerta"
    ],
-   "perigos": [
-    "raios",
-    "chuva intensa em pouco tempo"
-   ],
-   "perigos_nivel": {
-    "raios": "possível",
-    "chuva intensa em pouco tempo": "possível"
-   },
+   "perigos": [],
+   "perigos_nivel": {},
    "ingredientes": {
     "wmaxshear": 1035,
     "cape": 3140,
     "cisalhamento_ms": 12.5,
     "precip_max_mm_h": 1.8,
-    "isoterma0_min_m": 4890
+    "isoterma0_min_m": 4880
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -125,10 +113,10 @@
      "localidade_pico": "sede"
     },
     "gem_seamless": {
-     "nivel": 2,
+     "nivel": 1,
      "wmaxshear": 1128,
      "gatilho_local": false,
-     "gatilho_regional": true,
+     "gatilho_regional": false,
      "hora_pico": 18,
      "localidade_pico": "santazelia"
     },
@@ -151,18 +139,18 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.9411764705882353,
+    "p_alerta": 0.9607843137254902,
     "p_severo": 0.43137254901960786
    },
    "inmet": null,
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-29T17:00",
-   "fim": "2026-12-29T22:00",
+   "inicio": "2026-12-29T18:00",
+   "fim": "2026-12-29T23:00",
    "hora_pico_local": "19:00",
    "hora_pico_iso": "2026-12-29T19:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 351,
-   "direcao_linha_graus": 348,
+   "direcao_celulas_graus": 352,
+   "direcao_linha_graus": 347,
    "direcao_chegada": "norte",
    "ar_frio": {
     "hora_iso": "2026-12-29T19:00",
@@ -236,12 +224,12 @@
     "id": "56917"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-29T23:00",
-   "fim": "2026-12-30T16:00",
+   "inicio": "2026-12-30T00:00",
+   "fim": "2026-12-30T17:00",
    "hora_pico_local": "09:00",
    "hora_pico_iso": "2026-12-30T09:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 358,
+   "direcao_celulas_graus": 357,
    "direcao_linha_graus": 335,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -303,7 +291,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.803921568627451,
+    "p_alerta": 0.8431372549019608,
     "p_severo": 0.0392156862745098
    },
    "inmet": {
@@ -311,12 +299,12 @@
     "id": "56917"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-30T17:00",
-   "fim": "2026-12-31T16:00",
+   "inicio": "2026-12-30T18:00",
+   "fim": "2026-12-31T17:00",
    "hora_pico_local": "03:00",
    "hora_pico_iso": "2026-12-31T03:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 338,
+   "direcao_celulas_graus": 340,
    "direcao_linha_graus": 309,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
@@ -333,11 +321,7 @@
    "perfil": "urbano",
    "nivel_modelos": 1,
    "wmaxshear": 1014,
-   "perigos": [
-    "raios",
-    "rajadas fortes / vendaval",
-    "granizo"
-   ],
+   "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
   },
@@ -347,11 +331,7 @@
    "perfil": "rural",
    "nivel_modelos": 1,
    "wmaxshear": 1101,
-   "perigos": [
-    "raios",
-    "rajadas fortes / vendaval",
-    "granizo"
-   ],
+   "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
   },
@@ -360,12 +340,8 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 1060,
-   "perigos": [
-    "raios",
-    "rajadas fortes / vendaval",
-    "granizo"
-   ],
+   "wmaxshear": 1013,
+   "perigos": [],
    "lat": -23.1711,
    "lon": -51.6311
   },
@@ -375,11 +351,7 @@
    "perfil": "rural",
    "nivel_modelos": 1,
    "wmaxshear": 1101,
-   "perigos": [
-    "raios",
-    "rajadas fortes / vendaval",
-    "granizo"
-   ],
+   "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
   }
@@ -391,7 +363,7 @@
    "lat": -22.692,
    "lon": -51.6656,
    "a_montante": true,
-   "tempestade_simulada": true
+   "tempestade_simulada": false
   },
   {
    "id": "anel045",
@@ -399,7 +371,7 @@
    "lat": -22.8503,
    "lon": -51.2497,
    "a_montante": true,
-   "tempestade_simulada": true
+   "tempestade_simulada": false
   },
   {
    "id": "anel090",
@@ -451,11 +423,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-29T17:00",
-   "wmaxshear": 889,
-   "gatilho": true
-  },
   {
    "hora": "2026-12-29T18:00",
    "wmaxshear": 994,
@@ -690,10 +657,15 @@
    "hora": "2026-12-31T16:00",
    "wmaxshear": 655,
    "gatilho": false
+  },
+  {
+   "hora": "2026-12-31T17:00",
+   "wmaxshear": 756,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "norte",
- "direcao_graus": 348,
+ "direcao_graus": 347,
  "direcao_celulas": "norte",
  "direcao_celulas_graus": 356,
  "avisos_inmet": [
@@ -2179,252 +2151,6 @@
      [
       -8.798,
       -38.848
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56905",
-   "titulo": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial",
-   "evento": "Baixa Umidade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-27T09:05:00-03:00",
-   "fim": "2026-12-29T18:00:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 27/12/2026 09:05. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.",
-   "link": "https://avisos.inmet.gov.br/56905",
-   "poligonos": [
-    [
-     [
-      -17.916,
-      -51.899
-     ],
-     [
-      -18.459,
-      -51.965
-     ],
-     [
-      -19.746,
-      -51.768
-     ],
-     [
-      -20.159,
-      -51.13
-     ],
-     [
-      -20.509,
-      -50.229
-     ],
-     [
-      -20.736,
-      -50.01
-     ],
-     [
-      -21.064,
-      -49.351
-     ],
-     [
-      -21.31,
-      -48.56
-     ],
-     [
-      -21.678,
-      -48.34
-     ],
-     [
-      -21.943,
-      -47.922
-     ],
-     [
-      -22.33,
-      -47.373
-     ],
-     [
-      -22.35,
-      -46.428
-     ],
-     [
-      -22.065,
-      -45.549
-     ],
-     [
-      -21.555,
-      -43.857
-     ],
-     [
-      -21.105,
-      -42.957
-     ],
-     [
-      -20.509,
-      -42.231
-     ],
-     [
-      -19.622,
-      -41.792
-     ],
-     [
-      -18.917,
-      -41.726
-     ],
-     [
-      -17.937,
-      -41.44
-     ],
-     [
-      -16.931,
-      -40.957
-     ],
-     [
-      -16.194,
-      -40.715
-     ],
-     [
-      -15.581,
-      -40.605
-     ],
-     [
-      -13.795,
-      -40.012
-     ],
-     [
-      -12.404,
-      -39.287
-     ],
-     [
-      -11.803,
-      -38.496
-     ],
-     [
-      -10.531,
-      -37.222
-     ],
-     [
-      -9.189,
-      -36.321
-     ],
-     [
-      -8.146,
-      -35.793
-     ],
-     [
-      -6.665,
-      -35.706
-     ],
-     [
-      -5.835,
-      -36.277
-     ],
-     [
-      -5.244,
-      -37.507
-     ],
-     [
-      -4.938,
-      -38.518
-     ],
-     [
-      -4.587,
-      -39.836
-     ],
-     [
-      -4.5,
-      -40.166
-     ],
-     [
-      -4.368,
-      -41.111
-     ],
-     [
-      -4.522,
-      -42.1
-     ],
-     [
-      -4.653,
-      -42.759
-     ],
-     [
-      -5.025,
-      -42.825
-     ],
-     [
-      -5.572,
-      -42.913
-     ],
-     [
-      -6.359,
-      -43.198
-     ],
-     [
-      -6.926,
-      -43.528
-     ],
-     [
-      -7.362,
-      -44.692
-     ],
-     [
-      -7.798,
-      -45.308
-     ],
-     [
-      -9.145,
-      -45.725
-     ],
-     [
-      -9.666,
-      -45.857
-     ],
-     [
-      -10.574,
-      -45.813
-     ],
-     [
-      -10.984,
-      -46.099
-     ],
-     [
-      -11.652,
-      -46.187
-     ],
-     [
-      -12.404,
-      -46.252
-     ],
-     [
-      -12.962,
-      -46.23
-     ],
-     [
-      -13.219,
-      -46.318
-     ],
-     [
-      -13.496,
-      -47.615
-     ],
-     [
-      -13.475,
-      -48.494
-     ],
-     [
-      -14.669,
-      -48.889
-     ],
-     [
-      -16.004,
-      -49.219
-     ],
-     [
-      -16.72,
-      -50.955
-     ],
-     [
-      -17.246,
-      -51.57
-     ],
-     [
-      -17.916,
-      -51.899
      ]
     ]
    ]
