@@ -1,24 +1,22 @@
 {
  "versao": "0.1",
- "gerado_em": "2026-12-30T20:37-03:00",
+ "gerado_em": "2026-12-30T21:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
-  "nivel_24h": 1,
-  "nome_24h": "Atenção",
-  "wmaxshear_24h": 582,
+  "nivel_24h": 0,
+  "nome_24h": "Normal",
+  "wmaxshear_24h": 437,
   "janela_pior": {
-   "nivel": 1,
-   "nome": "Atenção",
+   "nivel": 0,
+   "nome": "Normal",
    "nivel_modelos": 0,
-   "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
-   ],
+   "motivos": [],
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 582,
-    "cape": 1585,
-    "cisalhamento_ms": 10.3,
+    "wmaxshear": 437,
+    "cape": 880,
+    "cisalhamento_ms": 10.4,
     "precip_max_mm_h": 0.1,
     "isoterma0_min_m": 5130
    },
@@ -33,46 +31,43 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 587,
+     "wmaxshear": 493,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 20,
-     "localidade_pico": "santazelia"
+     "hora_pico": 21,
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 577,
+     "wmaxshear": 380,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 20,
+     "hora_pico": 21,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 232,
+     "wmaxshear": 219,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 20,
+     "hora_pico": 21,
      "localidade_pico": "sede"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3137254901960784,
+    "p_alerta": 0.21568627450980393,
     "p_severo": 0.0
    },
-   "inmet": {
-    "severidade": "Moderate",
-    "id": "56917"
-   },
+   "inmet": null,
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-30T20:00",
-   "fim": "2026-12-31T01:00",
-   "hora_pico_local": "20:00",
-   "hora_pico_iso": "2026-12-30T20:00",
+   "inicio": "2026-12-30T21:00",
+   "fim": "2026-12-31T02:00",
+   "hora_pico_local": "21:00",
+   "hora_pico_iso": "2026-12-30T21:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 336,
-   "direcao_linha_graus": 345,
+   "direcao_celulas_graus": 331,
+   "direcao_linha_graus": 340,
    "direcao_chegada": "norte",
    "ar_frio": null,
    "pontos_regionais": [
@@ -83,18 +78,16 @@
  },
  "janelas": [
   {
-   "nivel": 1,
-   "nome": "Atenção",
+   "nivel": 0,
+   "nome": "Normal",
    "nivel_modelos": 0,
-   "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
-   ],
+   "motivos": [],
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 582,
-    "cape": 1585,
-    "cisalhamento_ms": 10.3,
+    "wmaxshear": 437,
+    "cape": 880,
+    "cisalhamento_ms": 10.4,
     "precip_max_mm_h": 0.1,
     "isoterma0_min_m": 5130
    },
@@ -109,46 +102,43 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 587,
+     "wmaxshear": 493,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 20,
-     "localidade_pico": "santazelia"
+     "hora_pico": 21,
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 577,
+     "wmaxshear": 380,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 20,
+     "hora_pico": 21,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 232,
+     "wmaxshear": 219,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 20,
+     "hora_pico": 21,
      "localidade_pico": "sede"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3137254901960784,
+    "p_alerta": 0.21568627450980393,
     "p_severo": 0.0
    },
-   "inmet": {
-    "severidade": "Moderate",
-    "id": "56917"
-   },
+   "inmet": null,
    "rotulo": "Próximas 6 horas",
-   "inicio": "2026-12-30T20:00",
-   "fim": "2026-12-31T01:00",
-   "hora_pico_local": "20:00",
-   "hora_pico_iso": "2026-12-30T20:00",
+   "inicio": "2026-12-30T21:00",
+   "fim": "2026-12-31T02:00",
+   "hora_pico_local": "21:00",
+   "hora_pico_iso": "2026-12-30T21:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 336,
-   "direcao_linha_graus": 345,
+   "direcao_celulas_graus": 331,
+   "direcao_linha_graus": 340,
    "direcao_chegada": "norte",
    "ar_frio": null,
    "pontos_regionais": [
@@ -206,17 +196,17 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.7058823529411765,
+    "p_alerta": 0.7647058823529411,
     "p_severo": 0.058823529411764705
    },
    "inmet": null,
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2026-12-31T02:00",
-   "fim": "2026-12-31T19:00",
+   "inicio": "2026-12-31T03:00",
+   "fim": "2026-12-31T20:00",
    "hora_pico_local": "10:00",
    "hora_pico_iso": "2026-12-31T10:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 313,
+   "direcao_celulas_graus": 314,
    "direcao_linha_graus": 296,
    "direcao_chegada": "noroeste",
    "ar_frio": {
@@ -232,24 +222,21 @@
    ]
   },
   {
-   "nivel": 2,
-   "nome": "Alerta",
+   "nivel": 1,
+   "nome": "Atenção",
    "nivel_modelos": 1,
    "motivos": [
-    "2 de 4 modelos indicam nível 1 ou mais",
-    "51% dos 51 cenários do ECMWF com ambiente de alerta"
+    "2 de 4 modelos indicam nível 1 ou mais"
    ],
    "perigos": [
-    "raios",
-    "chuva intensa em pouco tempo"
+    "raios"
    ],
    "perigos_nivel": {
-    "raios": "possível",
-    "chuva intensa em pouco tempo": "possível"
+    "raios": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 740,
-    "cape": 2200,
+    "wmaxshear": 711,
+    "cape": 2040,
     "cisalhamento_ms": 10.4,
     "precip_max_mm_h": 1.8,
     "isoterma0_min_m": 4610
@@ -257,10 +244,10 @@
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 1,
-     "wmaxshear": 681,
+     "wmaxshear": 623,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 44,
+     "hora_pico": 45,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
@@ -290,7 +277,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.5098039215686274,
+    "p_alerta": 0.45098039215686275,
     "p_severo": 0.0
    },
    "inmet": {
@@ -298,19 +285,19 @@
     "id": "56933"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2026-12-31T20:00",
-   "fim": "2027-01-01T19:00",
+   "inicio": "2026-12-31T21:00",
+   "fim": "2027-01-01T20:00",
    "hora_pico_local": "23:00",
    "hora_pico_iso": "2026-12-31T23:00",
    "direcao_celulas": "nordeste",
-   "direcao_celulas_graus": 40,
+   "direcao_celulas_graus": 41,
    "direcao_linha_graus": 337,
    "direcao_chegada": "noroeste",
    "ar_frio": {
-    "hora_iso": "2026-12-31T20:00",
-    "hora_local": "20:00",
-    "queda_c": 2.8,
-    "vento_depois": "sul"
+    "hora_iso": "2027-01-01T18:00",
+    "hora_local": "18:00",
+    "queda_c": 3.7,
+    "vento_depois": "nordeste"
    },
    "pontos_regionais": [
     "anel000",
@@ -325,7 +312,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 680,
+   "wmaxshear": 616,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -335,7 +322,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 696,
+   "wmaxshear": 626,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -345,7 +332,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 631,
+   "wmaxshear": 561,
    "perigos": [],
    "lat": -23.1711,
    "lon": -51.6311
@@ -355,7 +342,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 692,
+   "wmaxshear": 622,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -428,11 +415,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2026-12-30T20:00",
-   "wmaxshear": 582,
-   "gatilho": false
-  },
   {
    "hora": "2026-12-30T21:00",
    "wmaxshear": 437,
@@ -667,23 +649,18 @@
    "hora": "2027-01-01T19:00",
    "wmaxshear": 434,
    "gatilho": false
+  },
+  {
+   "hora": "2027-01-01T20:00",
+   "wmaxshear": 408,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "norte",
- "direcao_graus": 345,
+ "direcao_graus": 340,
  "direcao_celulas": "noroeste",
  "direcao_celulas_graus": 322,
  "avisos_inmet": [
-  {
-   "id": "56917",
-   "titulo": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial",
-   "evento": "Baixa Umidade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-30T10:00:00-03:00",
-   "fim": "2026-12-30T21:00:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 30/12/2026 10:00. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.",
-   "link": "https://avisos.inmet.gov.br/56917"
-  },
   {
    "id": "56933",
    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -2574,228 +2551,6 @@
      [
       -25.155,
       -54.426
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56917",
-   "titulo": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial",
-   "evento": "Baixa Umidade",
-   "severidade": "Moderate",
-   "inicio": "2026-12-30T10:00:00-03:00",
-   "fim": "2026-12-30T21:00:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 30/12/2026 10:00. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.",
-   "link": "https://avisos.inmet.gov.br/56917",
-   "poligonos": [
-    [
-     [
-      -3.162,
-      -43.33
-     ],
-     [
-      -3.382,
-      -41.924
-     ],
-     [
-      -3.908,
-      -39.902
-     ],
-     [
-      -4.609,
-      -38.584
-     ],
-     [
-      -5.485,
-      -37.002
-     ],
-     [
-      -6.359,
-      -36.65
-     ],
-     [
-      -7.58,
-      -36.606
-     ],
-     [
-      -9.362,
-      -37.09
-     ],
-     [
-      -10.099,
-      -37.793
-     ],
-     [
-      -11.006,
-      -39.287
-     ],
-     [
-      -11.867,
-      -40.298
-     ],
-     [
-      -13.069,
-      -40.474
-     ],
-     [
-      -14.647,
-      -40.649
-     ],
-     [
-      -16.004,
-      -40.957
-     ],
-     [
-      -17.644,
-      -41.221
-     ],
-     [
-      -19.725,
-      -42.891
-     ],
-     [
-      -20.879,
-      -44.517
-     ],
-     [
-      -22.553,
-      -45.923
-     ],
-     [
-      -23.564,
-      -46.89
-     ],
-     [
-      -23.725,
-      -49.351
-     ],
-     [
-      -23.725,
-      -51.021
-     ],
-     [
-      -23.282,
-      -52.91
-     ],
-     [
-      -21.78,
-      -54.8
-     ],
-     [
-      -20.838,
-      -55.854
-     ],
-     [
-      -20.004,
-      -57.854
-     ],
-     [
-      -19.777,
-      -58.063
-     ],
-     [
-      -19.041,
-      -57.766
-     ],
-     [
-      -19.041,
-      -57.7
-     ],
-     [
-      -18.906,
-      -57.766
-     ],
-     [
-      -18.25,
-      -57.557
-     ],
-     [
-      -18.219,
-      -57.469
-     ],
-     [
-      -17.811,
-      -57.711
-     ],
-     [
-      -17.55,
-      -57.766
-     ],
-     [
-      -17.435,
-      -57.887
-     ],
-     [
-      -17.466,
-      -57.997
-     ],
-     [
-      -17.172,
-      -58.151
-     ],
-     [
-      -16.741,
-      -57.239
-     ],
-     [
-      -16.004,
-      -55.25
-     ],
-     [
-      -15.21,
-      -53.789
-     ],
-     [
-      -14.849,
-      -52.383
-     ],
-     [
-      -14.796,
-      -51.965
-     ],
-     [
-      -14.722,
-      -50.834
-     ],
-     [
-      -14.573,
-      -49.933
-     ],
-     [
-      -14.243,
-      -48.12
-     ],
-     [
-      -13.443,
-      -46.802
-     ],
-     [
-      -12.769,
-      -46.626
-     ],
-     [
-      -11.48,
-      -46.285
-     ],
-     [
-      -10.261,
-      -45.758
-     ],
-     [
-      -8.451,
-      -45.132
-     ],
-     [
-      -7.057,
-      -44.429
-     ],
-     [
-      -4.412,
-      -43.792
-     ],
-     [
-      -3.162,
-      -43.33
      ]
     ]
    ]
