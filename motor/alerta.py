@@ -140,6 +140,23 @@ def manter_anterior(status: dict, agora: datetime, max_horas: float = 12) -> dic
     return novo
 
 
+def avisos_reserva(estado: dict, agora: datetime, max_horas: float = 12) -> tuple[list, list, str | None]:
+    """Se o feed do INMET não respondeu, devolve os avisos da última leitura boa (até 12 h), guardados no
+    cache. O piso oficial não pode sumir só porque o servidor demorou: 'o sistema nunca rebaixa um aviso
+    oficial'. Cada aviso ainda passa pelo filtro de vigência (fim do aviso) antes de valer."""
+    base = estado.get("inmet_ok_em")
+    if not base:
+        return [], [], None
+    try:
+        idade = (agora - datetime.fromisoformat(base)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return [], [], None
+    if idade > max_horas:
+        return [], [], None
+    mun, est = fontes.avisos_do_cache(estado.get("cache_inmet_v3", {}))
+    return mun, est, base
+
+
 def arquivar(status: dict, agora: datetime) -> None:
     """Uma linha por rodada em data/arquivo/AAAA-MM-DD.jsonl: o que o sistema previu, com os ingredientes.
     É a base para medir acertos e recalibrar os limiares mais adiante."""
@@ -243,10 +260,12 @@ def rodar(enviar_telegram: bool = True) -> dict:
             estado.pop(velho, None)
         cache_inmet = estado.setdefault("cache_inmet_v3", {})
         avisos, avisos_estado = fontes.avisos_inmet(CFG["ibge_municipio"], cache_inmet)
-        avisos = sorted((a for a in avisos if _vigente(a, agora)), key=lambda a: a["inicio"])
-        avisos_estado = [a for a in avisos_estado if _vigente(a, agora)]
+        estado["inmet_ok_em"] = agora.isoformat(timespec="minutes")
     except Exception as e:  # noqa: BLE001
-        erros.append(f"INMET: {e}")
+        avisos, avisos_estado, base = avisos_reserva(estado, agora)
+        erros.append(f"INMET: {e}" + (f" (mantidos os avisos da leitura de {base})" if base else ""))
+    avisos = sorted((a for a in avisos if _vigente(a, agora)), key=lambda a: a["inicio"])
+    avisos_estado = [a for a in avisos_estado if _vigente(a, agora)]
 
     janelas, serie, direcao_24h, locs_status, anel_status = [], [], None, [], []
     if horas:

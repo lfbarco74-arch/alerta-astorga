@@ -245,6 +245,19 @@ def avisos_inmet(cod_ibge: str, cache: dict | None = None,
     return do_municipio, do_estado
 
 
+def avisos_do_cache(cache: dict) -> tuple[list[dict], list[dict]]:
+    """Os avisos da última leitura boa do feed, a partir do cache de `avisos_inmet`.
+    Usado quando o RSS do INMET não responde: sem isso, o piso oficial sumia na rodada e o nível caía."""
+    do_municipio, do_estado = [], []
+    for entrada in (cache or {}).values():
+        if not entrada:
+            continue
+        if entrada.get("inclui"):
+            do_municipio.append(entrada["aviso"])
+        do_estado.append({**entrada["aviso"], "poligonos": entrada.get("poligonos", [])})
+    return do_municipio, do_estado
+
+
 def aviso_na_janela(avisos: list[dict], ini: datetime, fim: datetime) -> dict | None:
     """O aviso mais severo cuja vigência cruza a janela."""
     ordem = {"Moderate": 1, "Severe": 2, "Extreme": 3}
