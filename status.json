@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2027-01-01T01:37-03:00",
+ "gerado_em": "2027-01-01T02:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 700,
+  "wmaxshear_24h": 562,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,27 +16,27 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 700,
-    "cape": 1505,
-    "cisalhamento_ms": 12.0,
+    "wmaxshear": 562,
+    "cape": 1050,
+    "cisalhamento_ms": 11.5,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 5000
+    "isoterma0_min_m": 5100
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 907,
+     "wmaxshear": 738,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 1,
+     "hora_pico": 2,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 675,
+     "wmaxshear": 574,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 1,
+     "hora_pico": 2,
      "localidade_pico": "icara"
     },
     "gfs_seamless": {
@@ -49,16 +49,16 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 725,
+     "wmaxshear": 549,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 1,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 3,
+     "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.13725490196078433,
+    "p_alerta": 0.23529411764705882,
     "p_severo": 0.0
    },
    "inmet": {
@@ -66,13 +66,13 @@
     "id": "56943"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2027-01-01T01:00",
-   "fim": "2027-01-01T06:00",
-   "hora_pico_local": "01:00",
-   "hora_pico_iso": "2027-01-01T01:00",
+   "inicio": "2027-01-01T02:00",
+   "fim": "2027-01-01T07:00",
+   "hora_pico_local": "02:00",
+   "hora_pico_iso": "2027-01-01T02:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 12,
-   "direcao_linha_graus": 313,
+   "direcao_celulas_graus": 3,
+   "direcao_linha_graus": 305,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -93,27 +93,27 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 700,
-    "cape": 1505,
-    "cisalhamento_ms": 12.0,
+    "wmaxshear": 562,
+    "cape": 1050,
+    "cisalhamento_ms": 11.5,
     "precip_max_mm_h": 0.0,
-    "isoterma0_min_m": 5000
+    "isoterma0_min_m": 5100
    },
    "por_modelo": {
     "ecmwf_ifs025": {
      "nivel": 0,
-     "wmaxshear": 907,
+     "wmaxshear": 738,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 1,
+     "hora_pico": 2,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 675,
+     "wmaxshear": 574,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 1,
+     "hora_pico": 2,
      "localidade_pico": "icara"
     },
     "gfs_seamless": {
@@ -126,16 +126,16 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 725,
+     "wmaxshear": 549,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 1,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 3,
+     "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.13725490196078433,
+    "p_alerta": 0.23529411764705882,
     "p_severo": 0.0
    },
    "inmet": {
@@ -143,13 +143,13 @@
     "id": "56943"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2027-01-01T01:00",
-   "fim": "2027-01-01T06:00",
-   "hora_pico_local": "01:00",
-   "hora_pico_iso": "2027-01-01T01:00",
+   "inicio": "2027-01-01T02:00",
+   "fim": "2027-01-01T07:00",
+   "hora_pico_local": "02:00",
+   "hora_pico_iso": "2027-01-01T02:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 12,
-   "direcao_linha_graus": 313,
+   "direcao_celulas_graus": 3,
+   "direcao_linha_graus": 305,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
@@ -214,7 +214,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.27450980392156865,
+    "p_alerta": 0.3333333333333333,
     "p_severo": 0.0
    },
    "inmet": {
@@ -222,12 +222,12 @@
     "id": "56943"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2027-01-01T07:00",
-   "fim": "2027-01-02T00:00",
+   "inicio": "2027-01-01T08:00",
+   "fim": "2027-01-02T01:00",
    "hora_pico_local": "20:00",
    "hora_pico_iso": "2027-01-01T20:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 339,
+   "direcao_celulas_graus": 341,
    "direcao_linha_graus": 284,
    "direcao_chegada": "oeste",
    "ar_frio": {
@@ -253,7 +253,7 @@
    "ingredientes": {
     "wmaxshear": 656,
     "cape": 2645,
-    "cisalhamento_ms": 9.4,
+    "cisalhamento_ms": 8.9,
     "precip_max_mm_h": 4.8,
     "isoterma0_min_m": 4520
    },
@@ -284,16 +284,16 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 456,
+     "wmaxshear": 432,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 25,
+     "hora_pico": 36,
      "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.09803921568627451,
+    "p_alerta": 0.058823529411764705,
     "p_severo": 0.0
    },
    "inmet": {
@@ -301,13 +301,13 @@
     "id": "56944"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2027-01-02T01:00",
-   "fim": "2027-01-03T00:00",
-   "hora_pico_local": "10:00",
-   "hora_pico_iso": "2027-01-02T10:00",
+   "inicio": "2027-01-02T02:00",
+   "fim": "2027-01-03T01:00",
+   "hora_pico_local": "11:00",
+   "hora_pico_iso": "2027-01-02T11:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 332,
-   "direcao_linha_graus": 218,
+   "direcao_celulas_graus": 331,
+   "direcao_linha_graus": 215,
    "direcao_chegada": "sudoeste",
    "ar_frio": {
     "hora_iso": "2027-01-02T18:00",
@@ -327,7 +327,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 1,
-   "wmaxshear": 716,
+   "wmaxshear": 710,
    "perigos": [
     "raios"
    ],
@@ -339,7 +339,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 711,
+   "wmaxshear": 702,
    "perigos": [
     "raios"
    ],
@@ -351,7 +351,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 702,
+   "wmaxshear": 676,
    "perigos": [
     "raios"
    ],
@@ -363,7 +363,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 712,
+   "wmaxshear": 689,
    "perigos": [
     "raios"
    ],
@@ -438,11 +438,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2027-01-01T01:00",
-   "wmaxshear": 700,
-   "gatilho": false
-  },
   {
    "hora": "2027-01-01T02:00",
    "wmaxshear": 537,
@@ -677,12 +672,17 @@
    "hora": "2027-01-03T00:00",
    "wmaxshear": 108,
    "gatilho": false
+  },
+  {
+   "hora": "2027-01-03T01:00",
+   "wmaxshear": 172,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "noroeste",
- "direcao_graus": 313,
+ "direcao_graus": 305,
  "direcao_celulas": "norte",
- "direcao_celulas_graus": 351,
+ "direcao_celulas_graus": 349,
  "avisos_inmet": [
   {
    "id": "56943",
