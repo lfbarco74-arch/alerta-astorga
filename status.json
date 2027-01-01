@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2027-01-01T00:37-03:00",
+ "gerado_em": "2027-01-01T01:07-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 738,
+  "wmaxshear_24h": 700,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,36 +16,36 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 738,
-    "cape": 1555,
-    "cisalhamento_ms": 12.3,
+    "wmaxshear": 700,
+    "cape": 1505,
+    "cisalhamento_ms": 12.0,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 5000
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 1,
-     "wmaxshear": 1045,
+     "nivel": 0,
+     "wmaxshear": 907,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 0,
+     "hora_pico": 1,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 751,
+     "wmaxshear": 675,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 0,
-     "localidade_pico": "sede"
+     "hora_pico": 1,
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 507,
+     "wmaxshear": 499,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 0,
-     "localidade_pico": "santazelia"
+     "hora_pico": 2,
+     "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -58,7 +58,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3333333333333333,
+    "p_alerta": 0.13725490196078433,
     "p_severo": 0.0
    },
    "inmet": {
@@ -66,18 +66,19 @@
     "id": "56943"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2027-01-01T00:00",
-   "fim": "2027-01-01T05:00",
-   "hora_pico_local": "00:00",
-   "hora_pico_iso": "2027-01-01T00:00",
+   "inicio": "2027-01-01T01:00",
+   "fim": "2027-01-01T06:00",
+   "hora_pico_local": "01:00",
+   "hora_pico_iso": "2027-01-01T01:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 21,
-   "direcao_linha_graus": 319,
+   "direcao_celulas_graus": 12,
+   "direcao_linha_graus": 313,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
-    "anel045"
+    "anel045",
+    "anel315"
    ]
   }
  },
@@ -92,36 +93,36 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 738,
-    "cape": 1555,
-    "cisalhamento_ms": 12.3,
+    "wmaxshear": 700,
+    "cape": 1505,
+    "cisalhamento_ms": 12.0,
     "precip_max_mm_h": 0.0,
     "isoterma0_min_m": 5000
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 1,
-     "wmaxshear": 1045,
+     "nivel": 0,
+     "wmaxshear": 907,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 0,
+     "hora_pico": 1,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 751,
+     "wmaxshear": 675,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 0,
-     "localidade_pico": "sede"
+     "hora_pico": 1,
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 507,
+     "wmaxshear": 499,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 0,
-     "localidade_pico": "santazelia"
+     "hora_pico": 2,
+     "localidade_pico": "sede"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -134,7 +135,7 @@
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.3333333333333333,
+    "p_alerta": 0.13725490196078433,
     "p_severo": 0.0
    },
    "inmet": {
@@ -142,18 +143,19 @@
     "id": "56943"
    },
    "rotulo": "Próximas 6 horas",
-   "inicio": "2027-01-01T00:00",
-   "fim": "2027-01-01T05:00",
-   "hora_pico_local": "00:00",
-   "hora_pico_iso": "2027-01-01T00:00",
+   "inicio": "2027-01-01T01:00",
+   "fim": "2027-01-01T06:00",
+   "hora_pico_local": "01:00",
+   "hora_pico_iso": "2027-01-01T01:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 21,
-   "direcao_linha_graus": 319,
+   "direcao_celulas_graus": 12,
+   "direcao_linha_graus": 313,
    "direcao_chegada": "noroeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
-    "anel045"
+    "anel045",
+    "anel315"
    ]
   },
   {
@@ -161,7 +163,7 @@
    "nome": "Atenção",
    "nivel_modelos": 1,
    "motivos": [
-    "2 de 4 modelos indicam nível 1 ou mais"
+    "3 de 4 modelos indicam nível 1 ou mais"
    ],
    "perigos": [
     "raios"
@@ -172,7 +174,7 @@
    "ingredientes": {
     "wmaxshear": 725,
     "cape": 2235,
-    "cisalhamento_ms": 10.3,
+    "cisalhamento_ms": 11.0,
     "precip_max_mm_h": 8.4,
     "isoterma0_min_m": 4640
    },
@@ -202,12 +204,12 @@
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
-     "nivel": 0,
-     "wmaxshear": 494,
+     "nivel": 1,
+     "wmaxshear": 531,
      "gatilho_local": true,
      "gatilho_regional": true,
-     "hora_pico": 22,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 24,
+     "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
@@ -220,12 +222,12 @@
     "id": "56943"
    },
    "rotulo": "De 6 a 24 horas",
-   "inicio": "2027-01-01T06:00",
-   "fim": "2027-01-01T23:00",
+   "inicio": "2027-01-01T07:00",
+   "fim": "2027-01-02T00:00",
    "hora_pico_local": "20:00",
    "hora_pico_iso": "2027-01-01T20:00",
-   "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 336,
+   "direcao_celulas": "norte",
+   "direcao_celulas_graus": 339,
    "direcao_linha_graus": 284,
    "direcao_chegada": "oeste",
    "ar_frio": {
@@ -253,7 +255,7 @@
     "cape": 2645,
     "cisalhamento_ms": 9.4,
     "precip_max_mm_h": 4.8,
-    "isoterma0_min_m": 4550
+    "isoterma0_min_m": 4520
    },
    "por_modelo": {
     "ecmwf_ifs025": {
@@ -282,16 +284,16 @@
     },
     "icon_seamless": {
      "nivel": 0,
-     "wmaxshear": 531,
+     "wmaxshear": 456,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 24,
+     "hora_pico": 25,
      "localidade_pico": "icara"
     }
    },
    "prob_ensemble": {
     "membros": 51,
-    "p_alerta": 0.11764705882352941,
+    "p_alerta": 0.09803921568627451,
     "p_severo": 0.0
    },
    "inmet": {
@@ -299,12 +301,12 @@
     "id": "56944"
    },
    "rotulo": "Amanhã (24-48 h)",
-   "inicio": "2027-01-02T00:00",
-   "fim": "2027-01-02T23:00",
+   "inicio": "2027-01-02T01:00",
+   "fim": "2027-01-03T00:00",
    "hora_pico_local": "10:00",
    "hora_pico_iso": "2027-01-02T10:00",
    "direcao_celulas": "noroeste",
-   "direcao_celulas_graus": 333,
+   "direcao_celulas_graus": 332,
    "direcao_linha_graus": 218,
    "direcao_chegada": "sudoeste",
    "ar_frio": {
@@ -325,7 +327,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 1,
-   "wmaxshear": 723,
+   "wmaxshear": 716,
    "perigos": [
     "raios"
    ],
@@ -349,7 +351,7 @@
    "nome": "Içara",
    "perfil": "rural",
    "nivel_modelos": 1,
-   "wmaxshear": 733,
+   "wmaxshear": 702,
    "perigos": [
     "raios"
    ],
@@ -436,11 +438,6 @@
   }
  ],
  "serie_horaria": [
-  {
-   "hora": "2027-01-01T00:00",
-   "wmaxshear": 724,
-   "gatilho": false
-  },
   {
    "hora": "2027-01-01T01:00",
    "wmaxshear": 700,
@@ -675,12 +672,17 @@
    "hora": "2027-01-02T23:00",
    "wmaxshear": 143,
    "gatilho": false
+  },
+  {
+   "hora": "2027-01-03T00:00",
+   "wmaxshear": 108,
+   "gatilho": false
   }
  ],
  "direcao_chegada": "noroeste",
- "direcao_graus": 319,
+ "direcao_graus": 313,
  "direcao_celulas": "norte",
- "direcao_celulas_graus": 352,
+ "direcao_celulas_graus": 351,
  "avisos_inmet": [
   {
    "id": "56943",
