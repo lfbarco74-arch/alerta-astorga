@@ -1,11 +1,11 @@
 {
  "versao": "0.1",
- "gerado_em": "2027-01-02T02:07-03:00",
+ "gerado_em": "2027-01-02T02:37-03:00",
  "pagina_url": "https://relatodotempo.com.br/",
  "resumo": {
   "nivel_24h": 1,
   "nome_24h": "Atenção",
-  "wmaxshear_24h": 420,
+  "wmaxshear_24h": 353,
   "janela_pior": {
    "nivel": 1,
    "nome": "Atenção",
@@ -16,10 +16,10 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 420,
-    "cape": 710,
-    "cisalhamento_ms": 9.4,
-    "precip_max_mm_h": 1.7,
+    "wmaxshear": 353,
+    "cape": 505,
+    "cisalhamento_ms": 8.9,
+    "precip_max_mm_h": 0.5,
     "isoterma0_min_m": 4590
    },
    "por_modelo": {
@@ -33,11 +33,11 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 338,
+     "wmaxshear": 203,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 2,
-     "localidade_pico": "sede"
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
@@ -70,14 +70,14 @@
    "fim": "2027-01-02T07:00",
    "hora_pico_local": "02:00",
    "hora_pico_iso": "2027-01-02T02:00",
-   "direcao_celulas": "norte",
-   "direcao_celulas_graus": 3,
-   "direcao_linha_graus": 250,
-   "direcao_chegada": "oeste",
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 313,
+   "direcao_linha_graus": 242,
+   "direcao_chegada": "sudoeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
-    "anel045",
+    "anel270",
     "anel315"
    ]
   }
@@ -93,10 +93,10 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 420,
-    "cape": 710,
-    "cisalhamento_ms": 9.4,
-    "precip_max_mm_h": 1.7,
+    "wmaxshear": 353,
+    "cape": 505,
+    "cisalhamento_ms": 8.9,
+    "precip_max_mm_h": 0.5,
     "isoterma0_min_m": 4590
    },
    "por_modelo": {
@@ -110,11 +110,11 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 338,
+     "wmaxshear": 203,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 2,
-     "localidade_pico": "sede"
+     "localidade_pico": "icara"
     },
     "gfs_seamless": {
      "nivel": 0,
@@ -147,23 +147,23 @@
    "fim": "2027-01-02T07:00",
    "hora_pico_local": "02:00",
    "hora_pico_iso": "2027-01-02T02:00",
-   "direcao_celulas": "norte",
-   "direcao_celulas_graus": 3,
-   "direcao_linha_graus": 250,
-   "direcao_chegada": "oeste",
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 313,
+   "direcao_linha_graus": 242,
+   "direcao_chegada": "sudoeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
-    "anel045",
+    "anel270",
     "anel315"
    ]
   },
   {
    "nivel": 1,
    "nome": "Atenção",
-   "nivel_modelos": 0,
+   "nivel_modelos": 1,
    "motivos": [
-    "Aviso oficial do INMET: Perigo Potencial (amarelo)"
+    "2 de 4 modelos indicam nível 1 ou mais"
    ],
    "perigos": [
     "raios"
@@ -172,42 +172,42 @@
     "raios": "possível"
    },
    "ingredientes": {
-    "wmaxshear": 567,
+    "wmaxshear": 632,
     "cape": 2610,
-    "cisalhamento_ms": 7.9,
+    "cisalhamento_ms": 8.5,
     "precip_max_mm_h": 1.4,
     "isoterma0_min_m": 4540
    },
    "por_modelo": {
     "ecmwf_ifs025": {
-     "nivel": 0,
+     "nivel": 1,
      "wmaxshear": 586,
      "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": 12,
      "localidade_pico": "sede"
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 548,
+     "wmaxshear": 690,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 16,
+     "hora_pico": 12,
      "localidade_pico": "santazelia"
     },
     "gfs_seamless": {
-     "nivel": 1,
-     "wmaxshear": 592,
-     "gatilho_local": true,
+     "nivel": 0,
+     "wmaxshear": 679,
+     "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 11,
      "localidade_pico": "santazelia"
     },
     "icon_seamless": {
-     "nivel": 0,
+     "nivel": 1,
      "wmaxshear": 511,
      "gatilho_local": false,
-     "gatilho_regional": false,
+     "gatilho_regional": true,
      "hora_pico": 12,
      "localidade_pico": "icara"
     }
@@ -226,13 +226,14 @@
    "fim": "2027-01-03T01:00",
    "hora_pico_local": "12:00",
    "hora_pico_iso": "2027-01-02T12:00",
-   "direcao_celulas": "norte",
-   "direcao_celulas_graus": 341,
-   "direcao_linha_graus": 212,
+   "direcao_celulas": "noroeste",
+   "direcao_celulas_graus": 309,
+   "direcao_linha_graus": 210,
    "direcao_chegada": "sudoeste",
    "ar_frio": null,
    "pontos_regionais": [
     "anel000",
+    "anel270",
     "anel315"
    ]
   },
@@ -244,9 +245,9 @@
    "perigos": [],
    "perigos_nivel": {},
    "ingredientes": {
-    "wmaxshear": 584,
-    "cape": 2180,
-    "cisalhamento_ms": 7.3,
+    "wmaxshear": 523,
+    "cape": 2340,
+    "cisalhamento_ms": 7.4,
     "precip_max_mm_h": 3.1,
     "isoterma0_min_m": 4650
    },
@@ -261,7 +262,7 @@
     },
     "gem_seamless": {
      "nivel": 0,
-     "wmaxshear": 590,
+     "wmaxshear": 726,
      "gatilho_local": false,
      "gatilho_regional": false,
      "hora_pico": 36,
@@ -269,11 +270,11 @@
     },
     "gfs_seamless": {
      "nivel": 0,
-     "wmaxshear": 604,
+     "wmaxshear": 468,
      "gatilho_local": false,
      "gatilho_regional": false,
-     "hora_pico": 37,
-     "localidade_pico": "tupinamba"
+     "hora_pico": 40,
+     "localidade_pico": "santazelia"
     },
     "icon_seamless": {
      "nivel": 0,
@@ -293,21 +294,20 @@
    "rotulo": "Amanhã (24-48 h)",
    "inicio": "2027-01-03T02:00",
    "fim": "2027-01-04T01:00",
-   "hora_pico_local": "12:00",
-   "hora_pico_iso": "2027-01-03T12:00",
+   "hora_pico_local": "14:00",
+   "hora_pico_iso": "2027-01-03T14:00",
    "direcao_celulas": "norte",
-   "direcao_celulas_graus": 356,
-   "direcao_linha_graus": 209,
+   "direcao_celulas_graus": 344,
+   "direcao_linha_graus": 224,
    "direcao_chegada": "sudoeste",
    "ar_frio": {
     "hora_iso": "2027-01-03T18:00",
     "hora_local": "18:00",
-    "queda_c": 3.4,
+    "queda_c": 3.5,
     "vento_depois": "nordeste"
    },
    "pontos_regionais": [
     "anel000",
-    "anel045",
     "anel315"
    ]
   }
@@ -318,7 +318,7 @@
    "nome": "Astorga (sede)",
    "perfil": "urbano",
    "nivel_modelos": 0,
-   "wmaxshear": 534,
+   "wmaxshear": 645,
    "perigos": [],
    "lat": -23.2325,
    "lon": -51.6656
@@ -328,7 +328,7 @@
    "nome": "Santa Zélia",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 570,
+   "wmaxshear": 675,
    "perigos": [],
    "lat": -23.1756,
    "lon": -51.6783
@@ -337,9 +337,11 @@
    "id": "icara",
    "nome": "Içara",
    "perfil": "rural",
-   "nivel_modelos": 0,
-   "wmaxshear": 552,
-   "perigos": [],
+   "nivel_modelos": 1,
+   "wmaxshear": 624,
+   "perigos": [
+    "raios"
+   ],
    "lat": -23.1711,
    "lon": -51.6311
   },
@@ -348,7 +350,7 @@
    "nome": "Tupinambá",
    "perfil": "rural",
    "nivel_modelos": 0,
-   "wmaxshear": 558,
+   "wmaxshear": 628,
    "perigos": [],
    "lat": -23.2839,
    "lon": -51.7683
@@ -368,8 +370,8 @@
    "rumo": 45.0,
    "lat": -22.8503,
    "lon": -51.2497,
-   "a_montante": true,
-   "tempestade_simulada": false
+   "a_montante": false,
+   "tempestade_simulada": true
   },
   {
    "id": "anel090",
@@ -408,7 +410,7 @@
    "rumo": 270.0,
    "lat": -23.2325,
    "lon": -52.2538,
-   "a_montante": false,
+   "a_montante": true,
    "tempestade_simulada": true
   },
   {
@@ -423,127 +425,127 @@
  "serie_horaria": [
   {
    "hora": "2027-01-02T02:00",
-   "wmaxshear": 391,
+   "wmaxshear": 324,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T03:00",
-   "wmaxshear": 335,
+   "wmaxshear": 298,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T04:00",
-   "wmaxshear": 271,
+   "wmaxshear": 247,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T05:00",
-   "wmaxshear": 281,
+   "wmaxshear": 278,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T06:00",
-   "wmaxshear": 262,
+   "wmaxshear": 232,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T07:00",
-   "wmaxshear": 313,
+   "wmaxshear": 245,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T08:00",
-   "wmaxshear": 405,
+   "wmaxshear": 395,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T09:00",
-   "wmaxshear": 461,
+   "wmaxshear": 394,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T10:00",
-   "wmaxshear": 488,
+   "wmaxshear": 484,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T11:00",
-   "wmaxshear": 531,
+   "wmaxshear": 589,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T12:00",
-   "wmaxshear": 513,
+   "wmaxshear": 578,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T13:00",
-   "wmaxshear": 461,
+   "wmaxshear": 556,
    "gatilho": true
   },
   {
    "hora": "2027-01-02T14:00",
-   "wmaxshear": 423,
+   "wmaxshear": 516,
    "gatilho": true
   },
   {
    "hora": "2027-01-02T15:00",
-   "wmaxshear": 386,
-   "gatilho": false
+   "wmaxshear": 436,
+   "gatilho": true
   },
   {
    "hora": "2027-01-02T16:00",
-   "wmaxshear": 327,
-   "gatilho": false
+   "wmaxshear": 404,
+   "gatilho": true
   },
   {
    "hora": "2027-01-02T17:00",
-   "wmaxshear": 296,
+   "wmaxshear": 347,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T18:00",
-   "wmaxshear": 257,
+   "wmaxshear": 308,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T19:00",
-   "wmaxshear": 206,
+   "wmaxshear": 213,
    "gatilho": false
   },
   {
    "hora": "2027-01-02T20:00",
-   "wmaxshear": 111,
-   "gatilho": false
-  },
-  {
-   "hora": "2027-01-02T21:00",
-   "wmaxshear": 122,
-   "gatilho": false
-  },
-  {
-   "hora": "2027-01-02T22:00",
-   "wmaxshear": 107,
-   "gatilho": false
-  },
-  {
-   "hora": "2027-01-02T23:00",
-   "wmaxshear": 153,
-   "gatilho": false
-  },
-  {
-   "hora": "2027-01-03T00:00",
-   "wmaxshear": 144,
-   "gatilho": false
-  },
-  {
-   "hora": "2027-01-03T01:00",
    "wmaxshear": 195,
    "gatilho": false
   },
   {
+   "hora": "2027-01-02T21:00",
+   "wmaxshear": 166,
+   "gatilho": false
+  },
+  {
+   "hora": "2027-01-02T22:00",
+   "wmaxshear": 101,
+   "gatilho": false
+  },
+  {
+   "hora": "2027-01-02T23:00",
+   "wmaxshear": 156,
+   "gatilho": false
+  },
+  {
+   "hora": "2027-01-03T00:00",
+   "wmaxshear": 152,
+   "gatilho": false
+  },
+  {
+   "hora": "2027-01-03T01:00",
+   "wmaxshear": 193,
+   "gatilho": false
+  },
+  {
    "hora": "2027-01-03T02:00",
-   "wmaxshear": 227,
+   "wmaxshear": 241,
    "gatilho": false
   },
   {
@@ -553,119 +555,119 @@
   },
   {
    "hora": "2027-01-03T04:00",
-   "wmaxshear": 215,
+   "wmaxshear": 218,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T05:00",
-   "wmaxshear": 194,
+   "wmaxshear": 186,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T06:00",
-   "wmaxshear": 210,
+   "wmaxshear": 108,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T07:00",
-   "wmaxshear": 258,
+   "wmaxshear": 237,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T08:00",
-   "wmaxshear": 376,
+   "wmaxshear": 317,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T09:00",
-   "wmaxshear": 428,
+   "wmaxshear": 390,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T10:00",
-   "wmaxshear": 477,
+   "wmaxshear": 415,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T11:00",
-   "wmaxshear": 456,
+   "wmaxshear": 398,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T12:00",
-   "wmaxshear": 450,
+   "wmaxshear": 367,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T13:00",
-   "wmaxshear": 447,
+   "wmaxshear": 366,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T14:00",
-   "wmaxshear": 369,
+   "wmaxshear": 348,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T15:00",
-   "wmaxshear": 345,
+   "wmaxshear": 350,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T16:00",
-   "wmaxshear": 329,
+   "wmaxshear": 357,
    "gatilho": true
   },
   {
    "hora": "2027-01-03T17:00",
-   "wmaxshear": 284,
+   "wmaxshear": 302,
    "gatilho": true
   },
   {
    "hora": "2027-01-03T18:00",
-   "wmaxshear": 251,
+   "wmaxshear": 229,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T19:00",
-   "wmaxshear": 252,
+   "wmaxshear": 249,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T20:00",
-   "wmaxshear": 209,
+   "wmaxshear": 195,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T21:00",
-   "wmaxshear": 212,
+   "wmaxshear": 159,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T22:00",
-   "wmaxshear": 175,
+   "wmaxshear": 127,
    "gatilho": false
   },
   {
    "hora": "2027-01-03T23:00",
-   "wmaxshear": 173,
+   "wmaxshear": 153,
    "gatilho": false
   },
   {
    "hora": "2027-01-04T00:00",
-   "wmaxshear": 232,
+   "wmaxshear": 175,
    "gatilho": false
   },
   {
    "hora": "2027-01-04T01:00",
-   "wmaxshear": 184,
+   "wmaxshear": 172,
    "gatilho": false
   }
  ],
- "direcao_chegada": "oeste",
- "direcao_graus": 250,
- "direcao_celulas": "norte",
- "direcao_celulas_graus": 347,
+ "direcao_chegada": "sudoeste",
+ "direcao_graus": 242,
+ "direcao_celulas": "noroeste",
+ "direcao_celulas_graus": 310,
  "avisos_inmet": [
   {
    "id": "56944",
@@ -679,6 +681,610 @@
   }
  ],
  "avisos_estado": [
+  {
+   "id": "56954",
+   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
+   "evento": "Tempestade",
+   "severidade": "Moderate",
+   "inicio": "2027-01-03T00:00:00-03:00",
+   "fim": "2027-01-03T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 03/01/2027 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
+   "link": "https://avisos.inmet.gov.br/56954",
+   "poligonos": [
+    [
+     [
+      -22.35,
+      -52.822
+     ],
+     [
+      -22.594,
+      -51.196
+     ],
+     [
+      -23.403,
+      -50.625
+     ],
+     [
+      -23.282,
+      -49.658
+     ],
+     [
+      -24.407,
+      -49.043
+     ],
+     [
+      -25.562,
+      -48.12
+     ],
+     [
+      -25.205,
+      -47.769
+     ],
+     [
+      -24.527,
+      -46.67
+     ],
+     [
+      -24.087,
+      -45.747
+     ],
+     [
+      -23.805,
+      -44.912
+     ],
+     [
+      -23.524,
+      -44.121
+     ],
+     [
+      -22.958,
+      -44.077
+     ],
+     [
+      -22.228,
+      -44.517
+     ],
+     [
+      -21.207,
+      -45.615
+     ],
+     [
+      -20.262,
+      -46.538
+     ],
+     [
+      -18.896,
+      -46.274
+     ],
+     [
+      -17.183,
+      -45.879
+     ],
+     [
+      -16.847,
+      -45.791
+     ],
+     [
+      -15.03,
+      -45.396
+     ],
+     [
+      -13.753,
+      -44.033
+     ],
+     [
+      -11.953,
+      -44.209
+     ],
+     [
+      -10.055,
+      -44.692
+     ],
+     [
+      -7.232,
+      -45.527
+     ],
+     [
+      -6.075,
+      -48.23
+     ],
+     [
+      -9.492,
+      -49.79
+     ],
+     [
+      -10.142,
+      -50.581
+     ],
+     [
+      -11.523,
+      -51.108
+     ],
+     [
+      -12.383,
+      -51.548
+     ],
+     [
+      -13.838,
+      -52.471
+     ],
+     [
+      -15.115,
+      -54.229
+     ],
+     [
+      -15.538,
+      -54.712
+     ],
+     [
+      -16.805,
+      -55.239
+     ],
+     [
+      -18.521,
+      -55.679
+     ],
+     [
+      -19.849,
+      -55.679
+     ],
+     [
+      -21.351,
+      -55.151
+     ],
+     [
+      -22.025,
+      -54.053
+     ],
+     [
+      -22.35,
+      -52.822
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "56946",
+   "titulo": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
+   "evento": "Onda de Calor",
+   "severidade": "Extreme",
+   "inicio": "2026-12-27T08:45:00-03:00",
+   "fim": "2027-01-02T23:59:00-03:00",
+   "descricao": "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
+   "link": "https://avisos.inmet.gov.br/56946",
+   "poligonos": [
+    [
+     [
+      -10.012,
+      -42.012
+     ],
+     [
+      -9.666,
+      -42.759
+     ],
+     [
+      -9.709,
+      -43.55
+     ],
+     [
+      -9.969,
+      -44.604
+     ],
+     [
+      -10.15,
+      -45.614
+     ],
+     [
+      -10.353,
+      -45.729
+     ],
+     [
+      -10.515,
+      -45.86
+     ],
+     [
+      -10.69,
+      -46.185
+     ],
+     [
+      -10.87,
+      -46.217
+     ],
+     [
+      -11.011,
+      -46.384
+     ],
+     [
+      -11.083,
+      -46.428
+     ],
+     [
+      -11.161,
+      -46.432
+     ],
+     [
+      -11.314,
+      -46.596
+     ],
+     [
+      -11.487,
+      -46.463
+     ],
+     [
+      -11.538,
+      -46.292
+     ],
+     [
+      -11.574,
+      -46.171
+     ],
+     [
+      -11.627,
+      -46.066
+     ],
+     [
+      -11.662,
+      -46.084
+     ],
+     [
+      -11.676,
+      -46.123
+     ],
+     [
+      -11.658,
+      -46.232
+     ],
+     [
+      -11.666,
+      -46.272
+     ],
+     [
+      -11.862,
+      -46.353
+     ],
+     [
+      -11.89,
+      -46.244
+     ],
+     [
+      -11.857,
+      -46.189
+     ],
+     [
+      -11.896,
+      -46.163
+     ],
+     [
+      -11.933,
+      -46.173
+     ],
+     [
+      -11.967,
+      -46.254
+     ],
+     [
+      -11.999,
+      -46.34
+     ],
+     [
+      -12.038,
+      -46.371
+     ],
+     [
+      -12.105,
+      -46.355
+     ],
+     [
+      -12.188,
+      -46.36
+     ],
+     [
+      -12.278,
+      -46.328
+     ],
+     [
+      -12.309,
+      -46.321
+     ],
+     [
+      -12.34,
+      -46.325
+     ],
+     [
+      -12.361,
+      -46.292
+     ],
+     [
+      -12.383,
+      -46.274
+     ],
+     [
+      -12.426,
+      -46.241
+     ],
+     [
+      -12.455,
+      -46.24
+     ],
+     [
+      -12.485,
+      -46.244
+     ],
+     [
+      -12.467,
+      -46.184
+     ],
+     [
+      -12.469,
+      -46.134
+     ],
+     [
+      -12.541,
+      -46.148
+     ],
+     [
+      -12.58,
+      -46.262
+     ],
+     [
+      -12.655,
+      -46.246
+     ],
+     [
+      -12.69,
+      -46.269
+     ],
+     [
+      -12.702,
+      -46.259
+     ],
+     [
+      -12.784,
+      -46.258
+     ],
+     [
+      -12.927,
+      -46.283
+     ],
+     [
+      -12.919,
+      -46.225
+     ],
+     [
+      -12.893,
+      -46.11
+     ],
+     [
+      -12.986,
+      -46.09
+     ],
+     [
+      -13.018,
+      -46.206
+     ],
+     [
+      -13.176,
+      -46.813
+     ],
+     [
+      -13.635,
+      -47.472
+     ],
+     [
+      -13.379,
+      -48.076
+     ],
+     [
+      -13.464,
+      -48.724
+     ],
+     [
+      -13.09,
+      -48.922
+     ],
+     [
+      -13.432,
+      -49.318
+     ],
+     [
+      -13.069,
+      -50.229
+     ],
+     [
+      -12.94,
+      -50.537
+     ],
+     [
+      -13.496,
+      -50.801
+     ],
+     [
+      -14.009,
+      -50.801
+     ],
+     [
+      -14.647,
+      -50.933
+     ],
+     [
+      -15.284,
+      -51.636
+     ],
+     [
+      -15.792,
+      -51.987
+     ],
+     [
+      -16.299,
+      -52.822
+     ],
+     [
+      -16.51,
+      -53.086
+     ],
+     [
+      -16.678,
+      -53.13
+     ],
+     [
+      -17.057,
+      -53.262
+     ],
+     [
+      -17.518,
+      -53.525
+     ],
+     [
+      -18.521,
+      -53.086
+     ],
+     [
+      -19.187,
+      -52.339
+     ],
+     [
+      -20.056,
+      -52.559
+     ],
+     [
+      -21.043,
+      -53.042
+     ],
+     [
+      -21.821,
+      -53.086
+     ],
+     [
+      -22.35,
+      -52.646
+     ],
+     [
+      -22.594,
+      -51.394
+     ],
+     [
+      -22.837,
+      -50.625
+     ],
+     [
+      -22.898,
+      -49.823
+     ],
+     [
+      -23.453,
+      -49.417
+     ],
+     [
+      -24.517,
+      -49.109
+     ],
+     [
+      -24.667,
+      -48.483
+     ],
+     [
+      -25.165,
+      -48.12
+     ],
+     [
+      -25.245,
+      -47.681
+     ],
+     [
+      -24.886,
+      -47.153
+     ],
+     [
+      -24.087,
+      -45.439
+     ],
+     [
+      -23.483,
+      -44.341
+     ],
+     [
+      -23.241,
+      -43.879
+     ],
+     [
+      -23.282,
+      -43.418
+     ],
+     [
+      -23.07,
+      -42.671
+     ],
+     [
+      -22.958,
+      -41.792
+     ],
+     [
+      -22.391,
+      -41.528
+     ],
+     [
+      -21.902,
+      -41.045
+     ],
+     [
+      -21.453,
+      -40.825
+     ],
+     [
+      -21.289,
+      -41.177
+     ],
+     [
+      -21.3,
+      -41.44
+     ],
+     [
+      -21.197,
+      -41.77
+     ],
+     [
+      -20.725,
+      -41.935
+     ],
+     [
+      -19.932,
+      -41.88
+     ],
+     [
+      -18.937,
+      -41.792
+     ],
+     [
+      -18.146,
+      -41.836
+     ],
+     [
+      -16.13,
+      -41.528
+     ],
+     [
+      -14.477,
+      -41.177
+     ],
+     [
+      -13.154,
+      -40.913
+     ],
+     [
+      -12.072,
+      -41.188
+     ],
+     [
+      -10.844,
+      -41.572
+     ],
+     [
+      -10.012,
+      -42.012
+     ]
+    ]
+   ]
+  },
   {
    "id": "56944",
    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -1300,610 +1906,6 @@
      ]
     ]
    ]
-  },
-  {
-   "id": "56946",
-   "titulo": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
-   "evento": "Onda de Calor",
-   "severidade": "Extreme",
-   "inicio": "2026-12-27T08:45:00-03:00",
-   "fim": "2027-01-02T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
-   "link": "https://avisos.inmet.gov.br/56946",
-   "poligonos": [
-    [
-     [
-      -10.012,
-      -42.012
-     ],
-     [
-      -9.666,
-      -42.759
-     ],
-     [
-      -9.709,
-      -43.55
-     ],
-     [
-      -9.969,
-      -44.604
-     ],
-     [
-      -10.15,
-      -45.614
-     ],
-     [
-      -10.353,
-      -45.729
-     ],
-     [
-      -10.515,
-      -45.86
-     ],
-     [
-      -10.69,
-      -46.185
-     ],
-     [
-      -10.87,
-      -46.217
-     ],
-     [
-      -11.011,
-      -46.384
-     ],
-     [
-      -11.083,
-      -46.428
-     ],
-     [
-      -11.161,
-      -46.432
-     ],
-     [
-      -11.314,
-      -46.596
-     ],
-     [
-      -11.487,
-      -46.463
-     ],
-     [
-      -11.538,
-      -46.292
-     ],
-     [
-      -11.574,
-      -46.171
-     ],
-     [
-      -11.627,
-      -46.066
-     ],
-     [
-      -11.662,
-      -46.084
-     ],
-     [
-      -11.676,
-      -46.123
-     ],
-     [
-      -11.658,
-      -46.232
-     ],
-     [
-      -11.666,
-      -46.272
-     ],
-     [
-      -11.862,
-      -46.353
-     ],
-     [
-      -11.89,
-      -46.244
-     ],
-     [
-      -11.857,
-      -46.189
-     ],
-     [
-      -11.896,
-      -46.163
-     ],
-     [
-      -11.933,
-      -46.173
-     ],
-     [
-      -11.967,
-      -46.254
-     ],
-     [
-      -11.999,
-      -46.34
-     ],
-     [
-      -12.038,
-      -46.371
-     ],
-     [
-      -12.105,
-      -46.355
-     ],
-     [
-      -12.188,
-      -46.36
-     ],
-     [
-      -12.278,
-      -46.328
-     ],
-     [
-      -12.309,
-      -46.321
-     ],
-     [
-      -12.34,
-      -46.325
-     ],
-     [
-      -12.361,
-      -46.292
-     ],
-     [
-      -12.383,
-      -46.274
-     ],
-     [
-      -12.426,
-      -46.241
-     ],
-     [
-      -12.455,
-      -46.24
-     ],
-     [
-      -12.485,
-      -46.244
-     ],
-     [
-      -12.467,
-      -46.184
-     ],
-     [
-      -12.469,
-      -46.134
-     ],
-     [
-      -12.541,
-      -46.148
-     ],
-     [
-      -12.58,
-      -46.262
-     ],
-     [
-      -12.655,
-      -46.246
-     ],
-     [
-      -12.69,
-      -46.269
-     ],
-     [
-      -12.702,
-      -46.259
-     ],
-     [
-      -12.784,
-      -46.258
-     ],
-     [
-      -12.927,
-      -46.283
-     ],
-     [
-      -12.919,
-      -46.225
-     ],
-     [
-      -12.893,
-      -46.11
-     ],
-     [
-      -12.986,
-      -46.09
-     ],
-     [
-      -13.018,
-      -46.206
-     ],
-     [
-      -13.176,
-      -46.813
-     ],
-     [
-      -13.635,
-      -47.472
-     ],
-     [
-      -13.379,
-      -48.076
-     ],
-     [
-      -13.464,
-      -48.724
-     ],
-     [
-      -13.09,
-      -48.922
-     ],
-     [
-      -13.432,
-      -49.318
-     ],
-     [
-      -13.069,
-      -50.229
-     ],
-     [
-      -12.94,
-      -50.537
-     ],
-     [
-      -13.496,
-      -50.801
-     ],
-     [
-      -14.009,
-      -50.801
-     ],
-     [
-      -14.647,
-      -50.933
-     ],
-     [
-      -15.284,
-      -51.636
-     ],
-     [
-      -15.792,
-      -51.987
-     ],
-     [
-      -16.299,
-      -52.822
-     ],
-     [
-      -16.51,
-      -53.086
-     ],
-     [
-      -16.678,
-      -53.13
-     ],
-     [
-      -17.057,
-      -53.262
-     ],
-     [
-      -17.518,
-      -53.525
-     ],
-     [
-      -18.521,
-      -53.086
-     ],
-     [
-      -19.187,
-      -52.339
-     ],
-     [
-      -20.056,
-      -52.559
-     ],
-     [
-      -21.043,
-      -53.042
-     ],
-     [
-      -21.821,
-      -53.086
-     ],
-     [
-      -22.35,
-      -52.646
-     ],
-     [
-      -22.594,
-      -51.394
-     ],
-     [
-      -22.837,
-      -50.625
-     ],
-     [
-      -22.898,
-      -49.823
-     ],
-     [
-      -23.453,
-      -49.417
-     ],
-     [
-      -24.517,
-      -49.109
-     ],
-     [
-      -24.667,
-      -48.483
-     ],
-     [
-      -25.165,
-      -48.12
-     ],
-     [
-      -25.245,
-      -47.681
-     ],
-     [
-      -24.886,
-      -47.153
-     ],
-     [
-      -24.087,
-      -45.439
-     ],
-     [
-      -23.483,
-      -44.341
-     ],
-     [
-      -23.241,
-      -43.879
-     ],
-     [
-      -23.282,
-      -43.418
-     ],
-     [
-      -23.07,
-      -42.671
-     ],
-     [
-      -22.958,
-      -41.792
-     ],
-     [
-      -22.391,
-      -41.528
-     ],
-     [
-      -21.902,
-      -41.045
-     ],
-     [
-      -21.453,
-      -40.825
-     ],
-     [
-      -21.289,
-      -41.177
-     ],
-     [
-      -21.3,
-      -41.44
-     ],
-     [
-      -21.197,
-      -41.77
-     ],
-     [
-      -20.725,
-      -41.935
-     ],
-     [
-      -19.932,
-      -41.88
-     ],
-     [
-      -18.937,
-      -41.792
-     ],
-     [
-      -18.146,
-      -41.836
-     ],
-     [
-      -16.13,
-      -41.528
-     ],
-     [
-      -14.477,
-      -41.177
-     ],
-     [
-      -13.154,
-      -40.913
-     ],
-     [
-      -12.072,
-      -41.188
-     ],
-     [
-      -10.844,
-      -41.572
-     ],
-     [
-      -10.012,
-      -42.012
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "56954",
-   "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
-   "evento": "Tempestade",
-   "severidade": "Moderate",
-   "inicio": "2027-01-03T00:00:00-03:00",
-   "fim": "2027-01-03T23:59:00-03:00",
-   "descricao": "INMET publica aviso iniciando em: 03/01/2027 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
-   "link": "https://avisos.inmet.gov.br/56954",
-   "poligonos": [
-    [
-     [
-      -22.35,
-      -52.822
-     ],
-     [
-      -22.594,
-      -51.196
-     ],
-     [
-      -23.403,
-      -50.625
-     ],
-     [
-      -23.282,
-      -49.658
-     ],
-     [
-      -24.407,
-      -49.043
-     ],
-     [
-      -25.562,
-      -48.12
-     ],
-     [
-      -25.205,
-      -47.769
-     ],
-     [
-      -24.527,
-      -46.67
-     ],
-     [
-      -24.087,
-      -45.747
-     ],
-     [
-      -23.805,
-      -44.912
-     ],
-     [
-      -23.524,
-      -44.121
-     ],
-     [
-      -22.958,
-      -44.077
-     ],
-     [
-      -22.228,
-      -44.517
-     ],
-     [
-      -21.207,
-      -45.615
-     ],
-     [
-      -20.262,
-      -46.538
-     ],
-     [
-      -18.896,
-      -46.274
-     ],
-     [
-      -17.183,
-      -45.879
-     ],
-     [
-      -16.847,
-      -45.791
-     ],
-     [
-      -15.03,
-      -45.396
-     ],
-     [
-      -13.753,
-      -44.033
-     ],
-     [
-      -11.953,
-      -44.209
-     ],
-     [
-      -10.055,
-      -44.692
-     ],
-     [
-      -7.232,
-      -45.527
-     ],
-     [
-      -6.075,
-      -48.23
-     ],
-     [
-      -9.492,
-      -49.79
-     ],
-     [
-      -10.142,
-      -50.581
-     ],
-     [
-      -11.523,
-      -51.108
-     ],
-     [
-      -12.383,
-      -51.548
-     ],
-     [
-      -13.838,
-      -52.471
-     ],
-     [
-      -15.115,
-      -54.229
-     ],
-     [
-      -15.538,
-      -54.712
-     ],
-     [
-      -16.805,
-      -55.239
-     ],
-     [
-      -18.521,
-      -55.679
-     ],
-     [
-      -19.849,
-      -55.679
-     ],
-     [
-      -21.351,
-      -55.151
-     ],
-     [
-      -22.025,
-      -54.053
-     ],
-     [
-      -22.35,
-      -52.822
-     ]
-    ]
-   ]
   }
  ],
  "limiares": {
@@ -1936,9 +1938,7 @@
   "pontos": 8,
   "abertura_graus": 60
  },
- "erros": [
-  "INMET: falha ao acessar https://apiprevmet3.inmet.gov.br/avisos/rss...: <urlopen error timed out> (mantidos os avisos da leitura de 2027-01-02T01:37-03:00)"
- ],
+ "erros": [],
  "fontes": [
   "Open-Meteo (CC-BY 4.0): ECMWF IFS, GFS, ICON, GEM e ensemble ECMWF",
   "INMET — avisos meteorológicos (RSS/CAP)"
